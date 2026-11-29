@@ -1,0 +1,42 @@
+{
+ "summary": {
+  "type": "lineup",
+  "title": "Sun 11-29: Wiggins claim won and starting; lineup verified",
+  "status": "done",
+  "headline": "Lineup set and verified on Yahoo. Week 6: 6.61 ± 0.01 of 9 expected cats (6-2-1 so far).",
+  "week": 6,
+  "verdict": "Wiggins starts at Util, Ware (no game) sits. No further add or drop: nothing helps.",
+  "requires_user_yes": false,
+  "metrics": [
+   {"label": "Exp. cats won week 6", "value": 6.61, "se": 0.01, "unit": "cats", "evidence": "simulated", "key": true},
+   {"label": "P(playoffs)", "value": 0.905, "se": 0.003, "unit": "prob", "evidence": "simulated", "key": true},
+   {"label": "P(title)", "value": 0.246, "se": 0.004, "unit": "prob", "evidence": "simulated", "key": true}
+  ],
+  "risks": [
+   "Exp. cats uses availability priors (rest_share 0.25); its SE is simulation error only.",
+   "FG% and TO are lost; steals are tied 33-33 (P(win) .70), FT% .91.",
+   "Season odds vs Saturday (89.6 / 22.2 %) are unpaired runs; cause not isolated."
+  ],
+  "links": [{"label": "Daily log", "path": "docs/daily/2026-11-29.md"}],
+  "rationale": [
+   "- Waiver claim processed 04:22 ET: Aaron Wiggins in, Reed Sheppard out.",
+   "- Plan lp-2026-11-29-601a5bdc4fdd: 10 of mine play today and all 10 start.",
+   "- Two swaps on Yahoo: Clingan Util to C, Wiggins BN to Util, Ware to BN; 14 of 14 slots match.",
+   "- Stream and opportunity tools: no helps verdict (top candidates hurt)."
+  ],
+  "why_now": {
+   "before": "Sat 11-28: Sunday was set in advance with Ware at C; the claim was still pending.",
+   "changed": [
+    {"text": "The claim cleared overnight; Yahoo put Wiggins on the bench.", "kind": "roster"},
+    {"text": "ATL plays today (18:00 ET); MIL does not, so Ware's slot was idle.", "kind": "schedule"}
+   ],
+   "evidence": ["Exp. cats won week 6"]
+  }
+ },
+ "params": {
+  "lineup_plan": "lp-2026-11-29-601a5bdc4fdd", "lineup_record": "la-2026-11-29-21ea4311ca32",
+  "lineup_txn": "txn-ad1c59dabfe74d898958aa0a35150f6b",
+  "matchup_score": "ms-w6-2026-11-29-4ec6bab32adc", "season_sim": "sim-20261129122705-83bd32"
+ },
+ "inputs": {"league_file": "data/manual/league_rosters_2026-27.json", "free_agents": "data/raw/yahoo/free_agents_2026-11-29.json"}
+}
