@@ -61,7 +61,8 @@ is interested in X; details private"). A thread message
 1. Rosters (MANDATORY before any lineup plan — `fantasy lineup plan` exits 2 `stale_capture` on slot data not read
    today ET): in the browser on `https://basketball.fantasysports.yahoo.com/nba/44495`, run the JS in
    `scripts/yahoo/capture_rosters.js` with the browser JS tool; save the raw output to a scratch file (Yahoo's CSP blocks a POST to localhost: move it as a
-   compact text form and check player count + Yahoo-id sum, as on 2026-10-24/25), then
+   compact text form and check player count + Yahoo-id sum, as on 2026-10-24/25; the import normalises team codes
+   (BKN/PHX/CHA → BRK/PHO/CHO), so a sha256 of text rebuilt from an *imported* capture only matches the browser's after mapping them back, 2026-11-25), then
    `fantasy league import-capture --raw <raw.json> --kind rosters --out data/raw/yahoo/league_rosters_$D.json` (fills
    draft_slot, player_ids, capture_date), then `fantasy league sync --capture data/raw/yahoo/league_rosters_$D.json --json`
    (dry diff) and, if it validates, `fantasy league sync --capture data/raw/yahoo/league_rosters_$D.json --write --record-lineup --json` (writes per-team lineup/status maps the lineup tool reads, and records today's actual Yahoo slots for the dashboard's Lineup tab; check `lineup_record.error` is null). Check its
@@ -71,7 +72,7 @@ is interested in X; details private"). A thread message
    `fantasy league score --capture <that file> --save --json` (check `summary.warnings`). The dashboard's This week page
    and `fantasy lineup plan` both read this row. Then refresh the dashboard's opponent lineups:
    `cd web && node scripts/league-state.mjs && cd ..` (commit `web/src/content/league_state.json`).
-2. Free agents: `scripts/yahoo/capture_free_agents.js` (default `N = 150`; runs so far used the top 50) -> `data/raw/yahoo/free_agents_$D.json` (note waiver vs FA status).
+2. Free agents: `scripts/yahoo/capture_free_agents.js` (default `N = 150`; Yahoo can return the same row twice — drop duplicates by Yahoo id, 2026-11-29) -> `data/raw/yahoo/free_agents_$D.json` (note waiver vs FA status).
 3. League transactions page `/nba/44495/transactions` (read the last 24 h; cross-check the sync diff).
 4. Injuries: `fantasy data fetch-injuries --json` (ESPN API + CBS) and Yahoo tags from the capture; disagreements
    (e.g. Yahoo Q vs ESPN healthy) go in the log.
@@ -282,7 +283,7 @@ a plain-language **justification** and **"why now, not before"** (what we decide
 recommendation/score for that player — and what changed since; unmodelled costs such as waiver priority). No `fantasy approval request`: `fantasy txn plan` no longer files approvals
 for these kinds (`policy.AUTONOMY_ON`). Post each move (and today's
 lineup plan, type `lineup`) to the dashboard's **Inbox** tab: write an advice JSON (schema: `docs/research/dashboard_data.md`
-§4, including `rationale` and `why_now`, within the advice-0.3.0 concise limits — title ≤ 70 chars, verdict ≤ 2
+§4, including `rationale` and `why_now`, within the advice-0.3.0 concise limits — title ≤ 70 chars, headline ≤ 120, verdict ≤ 2
 sentences, ≤ 4 short rationale bullets, ≤ 3 changes, ≤ 4 risks, ≤ 6 metrics with ≤ 3 `key: true`; `why_now.changed[].kind` ∈ news|model|roster|schedule|league|other ("information" is rejected, 2026-11-25); examples in `data/advice/`) and `fantasy advise post --file <file> --json`; update status later with
 `fantasy advise status <advice_id> done|rejected|expired --note "..."`. **Execute** a `helps` move right away (agent-run §6,
 re-reading Yahoo first), then post its card with `"requires_user_yes": false`, status `done` and the verification in the
@@ -330,7 +331,7 @@ Injury news for Q/GTD players often lands 30-90 min before tip-off, after the mo
 |---|---|---|---|---|
 | weekend (`fantasy-tipoff-weekend`, Sat/Sun) | 14:30 → ~14:31 | `tipoff-check-weekend` | Weekend early tip-off check (14:30 ET) | afternoon games; **if no game tips before 18:30, append one line "no early games" to the log and exit** (no run, no Yahoo) |
 | early (`fantasy-tipoff`) | 18:30 → ~18:31 | `tipoff-check` | Pre-tip-off check (18:30 ET) | every game not yet started |
-| late (`fantasy-tipoff-late`) | 20:45 → ~20:55 | `tipoff-check-late` | Late tip-off check (20:45 ET) | tips ≥ 21:00 (earlier games are locked) |
+| late (`fantasy-tipoff-late`) | 20:45 → ~20:55 | `tipoff-check-late` | Late tip-off check (20:45 ET) | tips ≥ 21:00 (earlier games are locked); **if none of my players is in a game tipping ≥ 21:00, append one line to the log and exit** (no run, no Yahoo; nothing can change — practice since 2026-11-28) |
 
 1. Orient as §0 with the window's `--agent` (task "tip-off check $D <window>", `--mode live`, `yahoo:browser` lock). Of
    the catch-up block read only today's `docs/daily/$D.md` (decide-at-tip-off pairs, deadlines, open risks).
@@ -357,6 +358,6 @@ Injury news for Q/GTD players often lands 30-90 min before tip-off, after the mo
    `fantasy inseason opportunity --date $D ...` / `fantasy inseason stream --accumulated <morning totals>`; a `helps`
    verdict is executed per §4 before the earlier tip-off of the two players (Yahoo #174), then reported in the Inbox.
    **The stream tool counts an add's games on `--date` even if they already tipped or are Final** (2026-10-31 18:30:
-   Collier +14 pp from UTA's game that was Final at 15:00): before asking, check the candidate's team still has a
-   not-yet-started game this week (ESPN scoreboard) before executing; task filed to fix the tool. Expected value is small (one day of
+   Collier +14 pp from UTA's game that was Final at 15:00): check the candidate's team still has a
+   not-yet-started game this week (ESPN scoreboard) before executing; T-021 fixes the tool. Expected value is small (one day of
    games; a guess, not fitted), so keep it to these triggers.
