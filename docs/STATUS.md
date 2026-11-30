@@ -31,7 +31,9 @@ and verifies lineups (pre-authorised), executes tool-recommended adds/drops with
 1. Daily: scheduled task `fantasy-daily` (07:00 ET; first unattended run 2026-10-20) + tip-off checks (daily-routine §6). Watch its logs (`docs/daily/`) and fix friction.
 2. **Roster (2026-11-29):** waiver claim won 11-29: +Aaron Wiggins −Reed Sheppard (ΔP(title) +1.42 ± 0.19 pp, 3 × 8,000
    paired sims, simulated; `docs/daily/2026-11-27.md`). Leonard O in IL (override 18 games missed = back ~12-13, prior;
-   re-evaluated ~Dec 1). Week 5 won 5-4; week 6 vs Jeffrey's Great Team 6-2-1 into Sunday (final + review Mon 11-30).
+   re-evaluated ~Dec 1). Week 5 won 5-4; week 6 won 7-2 vs Jeffrey's Great Team (review `wr-w6-028ef18955a3`). Week 7 = two weeks
+   (Nov 30–Dec 13) vs Yes it's a mess: 6.86 ± 0.01 of 9 exp. cats on 11-30 (simulated; our schedule counts 64 v 48
+   games, Yahoo lists 47 v 46 — task filed to check Dec 7–13). Season sim 11-30 `sim-20261130122648-f0db74`: 91.4 ± 0.3 % / 25.5 ± 0.4 %.
    One weak `model_gap` (Grayson Allen, 2.5 SE, single seed): watch for a repeat. Open model tasks: T-028, T-031.
    **Weekly audit has not run since 11-09** (11-16 and 11-23 runs stopped at their first tool call; USER_TODO).
 3. Dashboard (2026-10-20): This week (score + both lineups + cat odds, `/week`; week outlook = expected categories won ± SE, not P(win), user decision 2026-11-15), League, Inbox (decisions with Approve =

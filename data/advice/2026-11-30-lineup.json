@@ -1,0 +1,43 @@
+{
+ "summary": {
+  "type": "lineup",
+  "title": "Mon 11-30: lineup verified, no moves; week 6 won 7-2",
+  "status": "done",
+  "headline": "Lineup matches the plan on Yahoo. Week 7 (two weeks, vs Yes it's a mess): 6.86 ± 0.01 of 9 expected cats.",
+  "week": 7,
+  "verdict": "All 7 players with a game today start; nothing to change. No add or drop: nothing helps.",
+  "requires_user_yes": false,
+  "metrics": [
+   {"label": "Exp. cats won week 7", "value": 6.86, "se": 0.01, "unit": "cats", "evidence": "simulated", "key": true},
+   {"label": "P(playoffs)", "value": 0.914, "se": 0.003, "unit": "prob", "evidence": "simulated", "key": true},
+   {"label": "P(title)", "value": 0.255, "se": 0.004, "unit": "prob", "evidence": "simulated", "key": true}
+  ],
+  "risks": [
+   "Exp. cats uses availability priors (rest_share 0.25); its SE is simulation error only.",
+   "Our schedule has 64 v 48 games over the two weeks; Yahoo lists 47 v 46 so far. The edge may be overstated.",
+   "Turnovers are a likely loss (P(win) .06); FG% .43 and FT% .62 are open.",
+   "Season odds vs Sunday (90.5 / 24.6 %) are unpaired runs; cause not isolated."
+  ],
+  "links": [{"label": "Daily log", "path": "docs/daily/2026-11-30.md"}],
+  "rationale": [
+   "- Plan lp-2026-11-30-1a8df035ee57 has no changes: VanVleet, Reid and Ware start; Brunson, Bridges and Clingan have no game.",
+   "- Yahoo re-read 12:26Z: 14 of 14 slots match the plan.",
+   "- Stream and opportunity tools: no helps verdict.",
+   "- Week 6 final 7-2 vs Jeffrey's Great Team; review saved."
+  ],
+  "why_now": {
+   "before": "Sun 11-29: Monday's page mirrored Sunday's slots, with three idle starters.",
+   "changed": [
+    {"text": "Muse reports it swapped VanVleet, Reid and Ware in overnight; the plan agrees with those slots.", "kind": "roster"},
+    {"text": "Week 7 started: a two-week matchup, Nov 30 to Dec 13.", "kind": "schedule"}
+   ],
+   "evidence": ["Exp. cats won week 7"]
+  }
+ },
+ "params": {
+  "lineup_plan": "lp-2026-11-30-1a8df035ee57", "lineup_record": "la-2026-11-30-d93a51a3af70",
+  "matchup_score": "ms-w7-2026-11-30-cb10e811d27a", "season_sim": "sim-20261130122648-f0db74",
+  "week_review": "wr-w6-028ef18955a3"
+ },
+ "inputs": {"league_file": "data/manual/league_rosters_2026-27.json", "free_agents": "data/raw/yahoo/free_agents_2026-11-30.json"}
+}

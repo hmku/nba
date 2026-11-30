@@ -73,7 +73,9 @@ is interested in X; details private"). A thread message
    and `fantasy lineup plan` both read this row. Then refresh the dashboard's opponent lineups:
    `cd web && node scripts/league-state.mjs && cd ..` (commit `web/src/content/league_state.json`).
 2. Free agents: `scripts/yahoo/capture_free_agents.js` (default `N = 150`; Yahoo can return the same row twice — drop duplicates by Yahoo id, 2026-11-29) -> `data/raw/yahoo/free_agents_$D.json` (note waiver vs FA status).
-3. League transactions page `/nba/44495/transactions` (read the last 24 h; cross-check the sync diff).
+3. League transactions page `/nba/44495/transactions` (read the last 24 h; cross-check the sync diff). Name the team of a
+   move from this page or the capture's Yahoo team id, never from memory (2026-11-29 14:30: a Derrick Jones Jr. add by
+   Ed's Extraordinary Team was logged as "Yes it's a mess").
 4. Injuries: `fantasy data fetch-injuries --json` (ESPN API + CBS) and Yahoo tags from the capture; disagreements
    (e.g. Yahoo Q vs ESPN healthy) go in the log.
 4b. News triage (catches trades, waivers, role changes, returns, "indefinite" news the injury feed misses):
