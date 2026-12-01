@@ -1,0 +1,42 @@
+{
+ "summary": {
+  "type": "lineup",
+  "title": "Tue 12-01: lineup verified, no moves; up 6-2 after Monday",
+  "status": "done",
+  "headline": "Lineup matches the plan on Yahoo. Week 7 (vs Yes it's a mess): 6.86 ± 0.01 of 9 expected cats.",
+  "week": 7,
+  "verdict": "All 7 players with a game today start; nothing to change. No add or claim: nothing helps.",
+  "requires_user_yes": false,
+  "metrics": [
+   {"label": "Exp. cats won week 7", "value": 6.86, "se": 0.01, "unit": "cats", "evidence": "simulated", "key": true},
+   {"label": "P(playoffs)", "value": 0.921, "se": 0.003, "unit": "prob", "evidence": "simulated", "key": true},
+   {"label": "P(title)", "value": 0.283, "se": 0.004, "unit": "prob", "evidence": "simulated", "key": true}
+  ],
+  "risks": [
+   "Podziemski is questionable (knee) and starts; decide by 22:00 ET (UTA @ GSW). No bench player has a game today.",
+   "Exp. cats uses availability priors (rest_share 0.25); its SE is simulation error only.",
+   "Turnovers are a likely loss (P(win) .08); FG% .46 and FT% .66 are open.",
+   "Season odds vs Monday (91.4 / 25.5 %) are unpaired runs; cause not isolated."
+  ],
+  "links": [{"label": "Daily log", "path": "docs/daily/2026-12-01.md"}],
+  "rationale": [
+   "- Plan lp-2026-12-01-04784229dd8f has no changes: Brunson, M. Bridges and Clingan start; Fears, Reid and Queen have no game.",
+   "- Yahoo re-read 12:17Z: 14 of 14 slots match the plan.",
+   "- Stream and opportunity tools: no helps verdict.",
+   "- Waiver screens vs dropping Wiggins: P.J. Washington -0.6 ± 0.3 pp, Kuminga -1.1 ± 0.3 pp P(playoffs)."
+  ],
+  "why_now": {
+   "before": "Mon 11-30: Tuesday's page mirrored Monday's slots, with three idle starters.",
+   "changed": [
+    {"text": "Muse reports it swapped Brunson, M. Bridges and Clingan in overnight; the plan agrees with those slots.", "kind": "roster"},
+    {"text": "Kuminga and P.J. Washington reached waivers (Dec 3); neither beats Wiggins for us.", "kind": "league"}
+   ],
+   "evidence": ["Exp. cats won week 7"]
+  }
+ },
+ "params": {
+  "lineup_plan": "lp-2026-12-01-04784229dd8f", "lineup_record": "la-2026-12-01-7cb48e263ead",
+  "matchup_score": "ms-w7-2026-12-01-da92e2bbc045", "season_sim": "sim-20261201122619-e6524b"
+ },
+ "inputs": {"league_file": "data/manual/league_rosters_2026-27.json", "free_agents": "data/raw/yahoo/free_agents_2026-12-01.json"}
+}
