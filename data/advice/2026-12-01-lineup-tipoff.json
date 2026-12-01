@@ -1,0 +1,39 @@
+{
+ "summary": {
+  "type": "lineup",
+  "title": "Tue 12-01 tip-off: VanVleet (rest) moved to IL, verified",
+  "status": "done",
+  "headline": "VanVleet sits tonight (rest); G slot stays empty. Week 7: 6.46 ± 0.01 of 9 expected cats.",
+  "week": 7,
+  "verdict": "VanVleet moved G to IL; Yahoo matches the plan 14 of 14. No add: nothing helps.",
+  "requires_user_yes": false,
+  "metrics": [
+   {"label": "Exp. cats won week 7", "value": 6.46, "se": 0.01, "unit": "cats", "evidence": "simulated", "key": true},
+   {"label": "Exp. cats this morning", "value": 6.86, "se": 0.01, "unit": "cats", "evidence": "simulated", "key": true}
+  ],
+  "risks": [
+   "Podziemski is questionable (knee) and starts; decide by 22:00 ET (UTA @ GSW). No bench player has a game today.",
+   "VanVleet is in IL on Wednesday's page too; the morning run moves him back once his Out tag clears.",
+   "Exp. cats uses availability priors (rest_share 0.25); its SE is simulation error only."
+  ],
+  "links": [{"label": "Daily log", "path": "docs/daily/2026-12-01.md"}],
+  "rationale": [
+   "- VanVleet is Out (rest) for TOR @ HOU (ESPN 19:02Z, Yahoo tag O).",
+   "- Queen, Reid and Fears have no game today, so nobody can take his slot.",
+   "- Plan lp-2026-12-01-ecb9554ae287 puts him in a free IL slot; Yahoo re-read matches 14 of 14.",
+   "- Stream and opportunity tools: no helps verdict. Andrew Wiggins (MIA) is a week-only idea."
+  ],
+  "why_now": {
+   "before": "This morning's plan started VanVleet at G; he had no injury tag.",
+   "changed": [
+    {"text": "Houston ruled VanVleet out for rest at 14:02 ET, after the morning run.", "kind": "news"}
+   ],
+   "evidence": ["Exp. cats won week 7"]
+  }
+ },
+ "params": {
+  "lineup_plan": "lp-2026-12-01-ecb9554ae287", "lineup_record": "la-2026-12-01-b12cec7618fd",
+  "txn": "txn-e507a382314c419a9a332b43e29d5298", "matchup_score": "ms-w7-2026-12-01-da92e2bbc045"
+ },
+ "inputs": {"league_file": "data/manual/league_rosters_2026-27.json", "free_agents": "data/raw/yahoo/free_agents_2026-12-01T2335Z.json"}
+}
