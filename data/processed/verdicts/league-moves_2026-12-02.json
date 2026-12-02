@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-02",
+ "moves": [
+  {
+   "team": "Yeet",
+   "yahoo_team_id": 10,
+   "add": "jakobe-walter",
+   "drop": "caleb-martin",
+   "command": "fantasy sim compare --league-file data/processed/verdicts/league-moves_2026-12-02_premove_league.json --add jakobe-walter --drop aaron-wiggins --sims 4000 --no-save --json",
+   "result": {
+    "ok": true,
+    "sim_version": "season-sim-0.9.0",
+    "team": 1,
+    "n_sims": 4000,
+    "seed": 0,
+    "add": [
+     {
+      "player_id": "jakobe-walter",
+      "name": "Ja'Kobe Walter"
+     }
+    ],
+    "drop": [
+     {
+      "player_id": "aaron-wiggins",
+      "name": "Aaron Wiggins"
+     }
+    ],
+    "p_playoffs": {
+     "before": 0.9097,
+     "after": 0.9153,
+     "delta": 0.0055,
+     "delta_se": 0.003
+    },
+    "p_title": {
+     "before": 0.2945,
+     "after": 0.2812,
+     "delta": -0.0132,
+     "delta_se": 0.0057
+    },
+    "exp_cat_wins": {
+     "before": 91.9467,
+     "after": 92.1689,
+     "delta": 0.2221,
+     "delta_se": 0.0542
+    },
+    "compute_seconds": 11.19,
+    "notes": [
+     "before & after: \u0394 vs a replacement-level pickup: 1 replacement(s) carried from day 0 for Out players; ~72 IL-replacement games/season in total",
+     "before: assumes the roster cap releases Aaron Wiggins from ~2027-02-19 (in 50% of sims)",
+     "after: assumes the roster cap releases Derik Queen from ~2027-02-19 (in 50% of sims)"
+    ],
+    "warnings": [
+     "roster cap (season-sim-0.8.0): teams [1, 2, 3, 5, 6, 7, 8, 9, 10, 11] carry more than 13 players; the surplus (lowest per-game value, not Out) is released when an IL player returns (docs/research/il_replacement.md)",
+     "roster cap (season-sim-0.8.0): teams [1, 2, 3, 5, 6, 7, 8, 9, 10, 11] carry more than 13 players; the surplus (lowest per-game value, not Out) is released when an IL player returns (docs/research/il_replacement.md)"
+    ],
+    "run_id": null
+   },
+   "class": "noise"
+  }
+ ]
+}
