@@ -127,7 +127,11 @@ is interested in X; details private"). A thread message
 ## 2. THINK
 - Lineup: `fantasy lineup plan --date $D --week --save --json` (`--save` stores the plan for the dashboard's Lineup tab; `saved.run_id` = lp-…; a re-run after `--locked`/news saves a new version only if content changed; when you set a future day in advance, also `fantasy lineup plan --date <that day> --save --current-slots <file.json>` — a PATH to `{player_id: slot}` read from that day's Yahoo page, not inline JSON (inline crashed with "File name too long", 2026-11-24); without it the plan exits `stale_capture`) (lineup-0.3.0: exact position-aware assignment, matchup-weighted
   vs this week's opponent; `docs/research/lineup_optimizer.md`). Run it BEFORE the day's first tip-off; after a tip-off
-  pass `--locked <ids of players whose games started>`. The plan uses the newest saved matchup score of the week as banked totals
+  pass `--locked <ids of players whose games started>`.
+  **Schedule check (every run, learned 2026-12-03):** compare the teams of `players[].has_game_today == true` with ESPN's
+  scoreboard for today (`.../nba/scoreboard?dates=YYYYMMDD`). Any mismatch = stale `data/raw/bbref_schedule/` (the
+  10-18 fetch had no NBA Cup-week dates and 2 games a day late): `fantasy sim fetch-schedule --json`, re-plan, re-sim.
+  The plan uses the newest saved matchup score of the week as banked totals
   automatically (lineup-0.3.0): check `accumulated_source.kind == "matchup_score"` and that its `observed_at` is this
   morning; a MID-WEEK or BANKED STATS warning means re-capture (1b). `expected.cat_win_prob` = chance to win each
   category by Sunday (simulated; availability priors). Exit 2 `infeasible_roster`: check `side`. `side: "mine"` = too

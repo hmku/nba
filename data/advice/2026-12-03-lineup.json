@@ -1,0 +1,39 @@
+{
+ "summary": {
+  "type": "lineup",
+  "title": "Thu 12-03: lineup verified, no moves; up 8-1",
+  "status": "done",
+  "headline": "Lineup matches the plan on Yahoo. Week 7 (vs Yes it's a mess): 7.3 of 9 expected cats.",
+  "week": 7,
+  "verdict": "Bailey and Clingan, my only players with a game today, start; nothing to change. No add or claim: nothing helps.",
+  "requires_user_yes": false,
+  "metrics": [
+   {"label": "Exp. cats won week 7", "value": 7.28, "se": 0.01, "unit": "cats", "evidence": "simulated", "key": true},
+   {"label": "P(playoffs)", "value": 0.910, "se": 0.003, "unit": "prob", "evidence": "simulated", "key": true},
+   {"label": "P(title)", "value": 0.264, "se": 0.004, "unit": "prob", "evidence": "simulated", "key": true}
+  ],
+  "risks": [
+   "FG% is a toss-up (.472 v .470, P .47); TO is likely lost (P .11).",
+   "Exp. cats uses availability priors (rest_share 0.25); SE is simulation error only."
+  ],
+  "links": [{"label": "Daily log", "path": "docs/daily/2026-12-03.md"}],
+  "rationale": [
+   "- Plan lp-2026-12-03-90a9aa79b9b1 has no changes; Yahoo re-read 12:19Z: 14 of 14 slots match.",
+   "- Fixed our NBA schedule: it still had 2 games of Dec 2 on Dec 3 and lacked the Cup-week games; refetched.",
+   "- Stream and opportunity tools: no helps verdict (Kuminga only speculative)."
+  ],
+  "why_now": {
+   "before": "Wed 12-02: lineup = plan, up 7-2; Muse set Clingan and Bailey for today overnight.",
+   "changed": [
+    {"text": "Schedule refetched (bbref, 12-03): +28 dated games; season odds re-run on it (unpaired vs 12-02's 90.3 / 29.2).", "kind": "schedule"},
+    {"text": "Jeffrey added Isaiah Jackson; for us he would hurt vs Wiggins (-2.3 ± 0.3 pp P(playoffs)).", "kind": "league"}
+   ],
+   "evidence": ["Exp. cats won week 7"]
+  }
+ },
+ "params": {
+  "lineup_plan": "lp-2026-12-03-90a9aa79b9b1", "lineup_record": "la-2026-12-03-6cd16c302a5f",
+  "matchup_score": "ms-w7-2026-12-03-f2ccac5b15f4", "season_sim": "sim-20261203122804-92d846"
+ },
+ "inputs": {"league_file": "data/manual/league_rosters_2026-27.json", "free_agents": "data/raw/yahoo/free_agents_2026-12-03.json"}
+}
