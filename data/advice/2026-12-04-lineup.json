@@ -1,0 +1,39 @@
+{
+ "summary": {
+  "type": "lineup",
+  "title": "Fri 12-04: lineup verified, no moves; up 8-1",
+  "status": "done",
+  "headline": "Lineup matches the plan on Yahoo. Week 7 (vs Yes it's a mess): 7.4 of 9 expected cats.",
+  "week": 7,
+  "verdict": "Wiggins and Champagnie, my only players with a game today, start; nothing to change. No add or claim: nothing helps.",
+  "requires_user_yes": false,
+  "metrics": [
+   {"label": "Exp. cats won week 7", "value": 7.42, "se": 0.01, "unit": "cats", "evidence": "simulated", "key": true},
+   {"label": "P(playoffs)", "value": 0.905, "se": 0.003, "unit": "prob", "evidence": "simulated", "key": true},
+   {"label": "P(title)", "value": 0.260, "se": 0.004, "unit": "prob", "evidence": "simulated", "key": true}
+  ],
+  "risks": [
+   "FG% is close (.472 v .456, P .56); TO is likely lost (P .07).",
+   "Exp. cats uses availability priors (rest_share 0.25); SE is simulation error only."
+  ],
+  "links": [{"label": "Daily log", "path": "docs/daily/2026-12-04.md"}],
+  "rationale": [
+   "- Plan lp-2026-12-04-2323ace7aec3 has no changes; Yahoo re-read 12:2xZ: 14 of 14 slots match.",
+   "- Stream tool: no recommendation; opportunity top 5 all hurt vs dropping Wiggins.",
+   "- Rival adds (Hield, P.J. Washington) would not help us (hurt / noise)."
+  ],
+  "why_now": {
+   "before": "Thu 12-03: lineup = plan, up 8-1, 7.28 exp. cats.",
+   "changed": [
+    {"text": "Thursday's games banked: still 8-1, FG% lead grew (.472 v .456).", "kind": "league"},
+    {"text": "Waiver Warrior +Hield, Yeet +P.J. Washington: for us -0.9 ± 0.3 / +0.2 ± 0.3 pp P(playoffs) vs Wiggins.", "kind": "league"}
+   ],
+   "evidence": ["Exp. cats won week 7"]
+  }
+ },
+ "params": {
+  "lineup_plan": "lp-2026-12-04-2323ace7aec3", "lineup_record": "la-2026-12-04-664821e28112",
+  "matchup_score": "ms-w7-2026-12-04-f325f841c0de", "season_sim": "sim-20261204122430-a086e7"
+ },
+ "inputs": {"league_file": "data/manual/league_rosters_2026-27.json", "free_agents": "data/raw/yahoo/free_agents_2026-12-04.json"}
+}
