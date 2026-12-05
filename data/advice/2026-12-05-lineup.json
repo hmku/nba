@@ -1,0 +1,41 @@
+{
+ "summary": {
+  "type": "lineup",
+  "title": "Sat 12-05: lineup verified, no moves; up 8-1",
+  "status": "done",
+  "headline": "Lineup matches the plan on Yahoo. Week 7 (vs Yes it's a mess): 7.5 of 9 expected cats.",
+  "week": 7,
+  "verdict": "Clingan, my only player with a game today, starts; nothing to change. No add or claim: Edey and the top free agents all hurt.",
+  "requires_user_yes": false,
+  "metrics": [
+   {"label": "Exp. cats won week 7", "value": 7.46, "unit": "cats", "evidence": "simulated", "key": true},
+   {"label": "P(playoffs)", "value": 0.898, "se": 0.003, "unit": "prob", "evidence": "simulated", "key": true},
+   {"label": "P(title)", "value": 0.252, "se": 0.004, "unit": "prob", "evidence": "simulated", "key": true},
+   {"label": "Edey for Wiggins, ΔP(playoffs)", "value": -0.020, "se": 0.003, "unit": "prob", "evidence": "simulated"}
+  ],
+  "risks": [
+   "Optional: bench Fears/Queen/Reid some days from Mon 12-07 to protect FG%/TO: +0.09 ± 0.01 exp. cats; needs your OK.",
+   "FG% is close (.469 v .450, P .59); TO is likely lost (P .04).",
+   "Exp. cats uses availability priors (rest_share 0.25)."
+  ],
+  "links": [{"label": "Daily log", "path": "docs/daily/2026-12-05.md"}],
+  "rationale": [
+   "- Plan lp-2026-12-05-11510941d268 has no changes; Yahoo re-read: 14 of 14 slots match.",
+   "- Edey (waivers to Dec 7) for Wiggins: -1.7 to -2.3 pp P(playoffs) on 6 paired runs (blend + market), so no claim.",
+   "- Stream tool: no recommendation; opportunity candidates all hurt vs dropping Wiggins."
+  ],
+  "why_now": {
+   "before": "Fri 12-04: lineup = plan, up 8-1, 7.42 exp. cats; Edey drop flagged for evaluation.",
+   "changed": [
+    {"text": "Friday's games banked: still 8-1 (FG% .469 v .450).", "kind": "league"},
+    {"text": "FLAGG dropped Zach Edey; evaluated today: hurts us vs dropping Wiggins.", "kind": "league"}
+   ],
+   "evidence": ["Exp. cats won week 7", "Edey for Wiggins, ΔP(playoffs)"]
+  }
+ },
+ "params": {
+  "lineup_plan": "lp-2026-12-05-11510941d268", "lineup_record": "la-2026-12-05-c2bfcc5a16fa",
+  "matchup_score": "ms-w7-2026-12-05-940411331fd2", "season_sim": "sim-20261205122447-c2dbbb"
+ },
+ "inputs": {"league_file": "data/manual/league_rosters_2026-27.json", "free_agents": "data/raw/yahoo/free_agents_2026-12-05.json"}
+}
