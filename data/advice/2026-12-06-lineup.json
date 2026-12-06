@@ -1,0 +1,40 @@
+{
+ "summary": {
+  "type": "lineup",
+  "title": "Sun 12-06: lineup verified, no moves; up 8-1",
+  "status": "done",
+  "headline": "Lineup matches the plan on Yahoo. Week 7 (vs Yes it's a mess): 7.6 of 9 expected cats.",
+  "week": 7,
+  "verdict": "All six players with games today start; nothing to change. No add or claim: every free-agent move evaluated hurts or is noise.",
+  "requires_user_yes": false,
+  "metrics": [
+   {"label": "Exp. cats won week 7", "value": 7.60, "se": 0.004, "unit": "cats", "evidence": "simulated", "key": true},
+   {"label": "P(playoffs)", "value": 0.899, "se": 0.003, "unit": "prob", "evidence": "simulated", "key": true},
+   {"label": "P(title)", "value": 0.246, "se": 0.004, "unit": "prob", "evidence": "simulated", "key": true}
+  ],
+  "risks": [
+   "Optional: bench Fears/Queen on 12-07, 12-10, 12-13 to protect FG%/TO: +0.10 ± 0.004 exp. cats; needs your OK.",
+   "FG% is close (.473 v .447, P .66); TO is likely lost (P .05).",
+   "Exp. cats uses availability priors (rest_share 0.25)."
+  ],
+  "links": [{"label": "Daily log", "path": "docs/daily/2026-12-06.md"}],
+  "rationale": [
+   "- Plan lp-2026-12-06-c2e719eacff1 has no changes; Yahoo re-read: 14 of 14 slots match.",
+   "- Muse's overnight swap (VanVleet in at G, Fears to bench) already matched today's plan.",
+   "- Stream tool: 8 season-simmed pairs all lower P(playoffs)/P(title); opportunity top 5 noise or speculative."
+  ],
+  "why_now": {
+   "before": "Sat 12-05: lineup = plan, up 8-1, 7.46 exp. cats; no add (Edey hurts).",
+   "changed": [
+    {"text": "Saturday's games banked: still 8-1 (FG% .473 v .447).", "kind": "league"},
+    {"text": "Missi and Poole cleared waivers to FA; neither ranks as a helping move.", "kind": "league"}
+   ],
+   "evidence": ["Exp. cats won week 7"]
+  }
+ },
+ "params": {
+  "lineup_plan": "lp-2026-12-06-c2e719eacff1", "lineup_record": "la-2026-12-06-884581ebc232",
+  "matchup_score": "ms-w7-2026-12-06-dbda6e64078b", "season_sim": "sim-20261206122703-4e8831"
+ },
+ "inputs": {"league_file": "data/manual/league_rosters_2026-27.json", "free_agents": "data/raw/yahoo/free_agents_2026-12-06.json"}
+}
