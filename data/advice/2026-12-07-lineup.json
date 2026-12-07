@@ -1,0 +1,41 @@
+{
+ "summary": {
+  "type": "lineup",
+  "title": "Mon 12-07: 3 swaps set and verified; up 8-1",
+  "status": "done",
+  "headline": "Fears, Queen and Reid start (games today); Brunson, Clingan, Wiggins sit (no game). Week 7: 7.63 of 9 exp. cats.",
+  "week": 7,
+  "verdict": "Lineup set on Yahoo and re-read: 14 of 14 slots match the plan. No add/drop: every free-agent move evaluated hurts or is noise.",
+  "requires_user_yes": false,
+  "metrics": [
+   {"label": "Exp. cats won week 7", "value": 7.63, "se": 0.004, "unit": "cats", "evidence": "simulated", "key": true},
+   {"label": "P(playoffs)", "value": 0.899, "se": 0.003, "unit": "prob", "evidence": "simulated", "key": true},
+   {"label": "P(title)", "value": 0.246, "se": 0.004, "unit": "prob", "evidence": "simulated", "key": true}
+  ],
+  "risks": [
+   "Optional: bench Fears/Queen/Reid on game days to 12-13 (protect FG%/TO): +0.26 ± 0.006 exp. cats; needs your OK.",
+   "FG% is close (.479 v .461, P .67); TO is likely lost (P .04).",
+   "Exp. cats uses availability priors (rest_share 0.25); season odds from the 12-06 sim (rosters unchanged)."
+  ],
+  "links": [{"label": "Daily log", "path": "docs/daily/2026-12-07.md"}],
+  "rationale": [
+   "- Plan lp-2026-12-07-13614c5b2638: only GSW@NOP and CHA@TOR involve my players today.",
+   "- Swaps Fears<->Brunson (PG), Queen<->Clingan (C), Reid<->Wiggins (Util); txn-025bb811a316453b958360ac0283e68e verified.",
+   "- Stream: 8 season-simmed pairs all hurt; opportunity top 5 noise/hurts; Edey (now FA) for Queen: -1.5 ± 0.3 pp P(playoffs)."
+  ],
+  "why_now": {
+   "before": "Sun 12-06: lineup = plan, up 8-1, 7.60 exp. cats; no add.",
+   "changed": [
+    {"text": "New day: Brunson, Clingan, Wiggins have no game, three bench players do.", "kind": "schedule"},
+    {"text": "Edey cleared waivers to FA; season sim says he hurts vs Queen.", "kind": "league"}
+   ],
+   "evidence": ["Exp. cats won week 7"]
+  }
+ },
+ "params": {
+  "lineup_plan": "lp-2026-12-07-13614c5b2638", "lineup_record": "la-2026-12-07-4b5ae894af44",
+  "matchup_score": "ms-w7-2026-12-07-c5749effc4a2", "season_sim": "sim-20261206122703-4e8831",
+  "txn": "txn-025bb811a316453b958360ac0283e68e"
+ },
+ "inputs": {"league_file": "data/manual/league_rosters_2026-27.json", "free_agents": "data/raw/yahoo/free_agents_2026-12-07.json"}
+}
