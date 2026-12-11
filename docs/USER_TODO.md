@@ -150,3 +150,4 @@ _Done 2026-10-19._
 
 ## Done
 - [x] Network allowlist with wildcard domains (2026-10-18).
+- [ ] 2026-12-10: Scheduled tasks were skipped with `sign_in_required` (no daily routine 12-08..12-10, so lineups weren't set those mornings). Keep the Claude desktop app signed in and awake at 07:11 ET.
