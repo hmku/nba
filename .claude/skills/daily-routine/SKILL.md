@@ -128,7 +128,7 @@ is interested in X; details private"). A thread message
 - Lineup: `fantasy lineup plan --date $D --week --save --json` (`--save` stores the plan for the dashboard's Lineup tab; `saved.run_id` = lp-…; a re-run after `--locked`/news saves a new version only if content changed; when you set a future day in advance, also `fantasy lineup plan --date <that day> --save --current-slots <file.json>` — a PATH to `{player_id: slot}` read from that day's Yahoo page, not inline JSON (inline crashed with "File name too long", 2026-11-24); without it the plan exits `stale_capture`) (lineup-0.3.0: exact position-aware assignment, matchup-weighted
   vs this week's opponent; `docs/research/lineup_optimizer.md`). Run it BEFORE the day's first tip-off; after a tip-off
   pass `--locked <ids of players whose games started>`.
-  **Schedule check (every run, learned 2026-12-03):** compare the teams of `players[].has_game_today == true` with ESPN's
+  **Schedule check (every run, learned 2026-12-03; again 2026-12-10: POR@DAL 12-10 missing after the 12-07 refetch — NBA Cup-week games are added late, so refetch on any mismatch):** compare the teams of `players[].has_game_today == true` with ESPN's
   scoreboard for today (`.../nba/scoreboard?dates=YYYYMMDD`). Any mismatch = stale `data/raw/bbref_schedule/` (the
   10-18 fetch had no NBA Cup-week dates and 2 games a day late): `fantasy sim fetch-schedule --json`, re-plan, re-sim.
   The plan uses the newest saved matchup score of the week as banked totals
@@ -166,6 +166,9 @@ is interested in X; details private"). A thread message
   re-plan's `target_slots` benches the suggested player(s) (since lineup-0.4.1 a cycling fixed point returns the best
   visited plan, `fixed_point.picked`; 0.4.0 could return the cycle's other plan and start him).
 - Future days: the plan for tomorrow can be set today (Yahoo accepts future dates), but re-plan each morning.
+  **Safety net (learned 2026-12-10):** no daily run fired 12-08/09 and 12-10's ran at 22:05 ET, so the 12-07 lineup carried
+  over (Brunson/Clingan benched on game days, 1+ start lost). Each morning run therefore also sets TOMORROW's plan in advance
+  (`--date <tomorrow> --save --current-slots <file>` from that day's Yahoo page, §3 procedure); the next run re-plans it.
 - Adds/drops/streams: candidates from the FA capture; evaluate each with paired simulations
   (`fantasy sim compare --league-file data/manual/league_rosters_2026-27.json --add <fa> --drop <mine> --json`: `delta` ± `delta_se`; |delta| < 2·SE = noise; without `--league-file` it uses draft-time rosters and refuses FAs a team drafted then dropped, e.g. Hartenstein 2026-10-26) and, `fantasy inseason stream`
   (below).
