@@ -4,6 +4,7 @@ _Maintained by the lead agent. Agents: add items here when something needs the u
 Draft done 2026-10-19. Pre-draft sections below are history; post-draft items are at the end.
 
 ## Can do from your phone now
+- [ ] **Daily routine did not run 12-08, 12-09, 12-10** (no logs/commits; found by the 12-10 late tip-off check, which itself fired 79 min late). Check the `fantasy-daily` scheduled task / that the Mac was awake and the app open. Lineups for those days were not set by an agent.
 - [x] **Make Muse's league intel private** — applied by Claude via the Supabase connector 2026-10-20 (user-approved); verified: anon key can no longer read chat_note/chat_digest rows or league_snapshots. Was: Supabase → fantasy-nba → SQL Editor → New query, paste the contents of
       `supabase/migrations/20261019120000_private_league_intel.sql` (https://github.com/hmku/nba/blob/main/supabase/migrations/20261019120000_private_league_intel.sql) → Run.
       (Supabase's plugin asks for a confirmation on DROP statements that can't be shown in Claude Code sessions, so agents can't apply it.)
