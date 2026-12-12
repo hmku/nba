@@ -43,6 +43,9 @@ fantasy approval list --status all --json | head -c 4000           # approvals d
 ```
 Also read `docs/STATUS.md` (priorities may have changed) and any `CLAUDE.local.md` instructions. Model or tool changes
 since the last run (new versions in commit messages, e.g. season-sim / lineup) must be mentioned in the final message.
+**Muse may have edited the lineup (learned 2026-12-12):** after a missed run Muse's posts report a "step 2c fallback" under
+which it swaps lineup slots on Yahoo itself (12-08 Wiggins in for Podziemski; 12-09 01:37 ET the reverse for 12-10). Our docs
+describe Muse as read-only, so after any gap read its posts for "SWAP MADE" before explaining a Yahoo state that isn't our plan.
 An approval or a "yes" found here applies only to the exact move it names; anything ambiguous goes back to the user.
 **Advisor suggestions** (`advisor_suggestions`, from the user's read-only GPT advisor; `docs/integrations/advisor.md`): triage
 each new one — reproduce its evidence with the stated command before believing it; then adopt (within your authority:

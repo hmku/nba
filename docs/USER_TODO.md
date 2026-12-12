@@ -152,3 +152,4 @@ _Done 2026-10-19._
 ## Done
 - [x] Network allowlist with wildcard domains (2026-10-18).
 - [ ] 2026-12-10: Scheduled tasks were skipped with `sign_in_required` (no daily routine 12-08..12-10, so lineups weren't set those mornings). Keep the Claude desktop app signed in and awake at 07:11 ET.
+- [ ] **Confirm Muse's lineup fallback is intended (2026-12-12)**: while our runs were down, Muse reported making two lineup swaps on Yahoo itself (12-08 Wiggins in / Podziemski out; overnight 12-09 the reverse, for 12-10) under a "step 2c fallback". Our docs say Muse only reads. If you set that up, tell an agent to document it in `docs/integrations/muse.md`; if not, tell Muse to stop.

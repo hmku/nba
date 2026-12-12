@@ -1,0 +1,73 @@
+{
+ "summary": {
+  "type": "lineup",
+  "title": "Sat 12-12: lineup already optimal; up 7-2, no add",
+  "status": "done",
+  "headline": "9 of 10 starters play today; Sat and Sun lineups match the plan 14/14. No changes needed.",
+  "week": 7,
+  "verdict": "Keep the lineup as set. No add/drop: every move evaluated hurts the season.",
+  "requires_user_yes": false,
+  "metrics": [
+   {
+    "label": "Exp. cats won week 7",
+    "value": 7.14,
+    "unit": "cats",
+    "evidence": "simulated",
+    "key": true,
+    "se": 0.006
+   },
+   {
+    "label": "P(playoffs)",
+    "value": 0.897,
+    "se": 0.003,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   },
+   {
+    "label": "P(title)",
+    "value": 0.249,
+    "se": 0.004,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   }
+  ],
+  "risks": [
+   "Close categories this week: FG% 34%, STL 42%, TO 42% to win (simulated).",
+   "SF slot is empty today (Champagnie idle, no eligible bench player).",
+   "Optional, needs your OK: bench Brunson, Reid (Sat), Queen, Fears (Sun): +0.061 +- 0.006 exp. cats."
+  ],
+  "links": [
+   {
+    "label": "Daily log",
+    "path": "docs/daily/2026-12-12.md"
+   }
+  ],
+  "rationale": [
+   "- Plans lp-2026-12-12-ac591354e385 and lp-2026-12-13-5bf2c39a7f02: no change; Yahoo re-read 12:22Z.",
+   "- Stream: 8 season-simmed pairs all hurt. Walter for Queen: P(playoffs) -0.45 +- 0.35 pp, P(title) -1.6 +- 0.5 pp."
+  ],
+  "why_now": {
+   "before": "Fri 12-11: Sunday was set early; 7.15 exp. cats; no add.",
+   "changed": [
+    {
+     "text": "No lineup change since; Yeet added Poole (we had him as hurts) and dropped Walter (waivers to Dec 14).",
+     "kind": "league"
+    }
+   ],
+   "evidence": [
+    "Exp. cats won week 7"
+   ]
+  }
+ },
+ "params": {
+  "lineup_plan": "lp-2026-12-12-ac591354e385",
+  "matchup_score": "ms-w7-2026-12-12-64cd7c31eb51",
+  "season_sim": "sim-20261212122148-56b6ea"
+ },
+ "inputs": {
+  "league_file": "data/manual/league_rosters_2026-27.json",
+  "free_agents": "data/raw/yahoo/free_agents_2026-12-12.json"
+ }
+}
