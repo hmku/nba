@@ -150,7 +150,7 @@ is interested in X; details private"). A thread message
   modelled as staying there (warning only, lineup-0.4.1; `inseason stream`/`opportunity` too since inseason-0.3.2 — before that they failed `infeasible_roster` on such an opponent, 2026-11-09 Caruso). `--locked` starters with a game today are taken to play
   (P = 1, `params.locked_p_play`); if one was ruled out at tip-off, re-sync so his tag is O. Read `target_slots` (the full
   final state to reach), `changes_vs_current`, `il_moves`, `decide_at_tipoff` (with `swap_with`), `warnings`, and
-  `expected` (report the week as expected cats won of 9 ± SE — `expected.monte_carlo.plans.optimized.expected_cats` ±
+  `expected` (report the week as expected cats won of 9 ± SE — `monte_carlo.plans.optimized.expected_cats` (top-level key of the plan JSON, not under `expected`; path fixed 2026-12-12) ±
   `expected_cats_se`, else `expected.optimized.expected_cats` — with its `availability_assumption`; not P(win), user
   decision 2026-11-15; rest_share 0.25 is a prior).
   For each `decide_at_tipoff` item state its **deadline** (the saved plan's `deadline`: a starting Q player → before his
