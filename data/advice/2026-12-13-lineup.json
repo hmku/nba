@@ -1,0 +1,78 @@
+{
+ "summary": {
+  "type": "lineup",
+  "title": "Sun 12-13: lineup set; up 7-2 on the last day, no add",
+  "status": "done",
+  "headline": "All 4 players with a game start today. Mon 12-14 and Tue 12-15 are also set, verified 14/14.",
+  "week": 7,
+  "verdict": "Keep today's lineup. No add/drop: every move evaluated hurts the season.",
+  "requires_user_yes": false,
+  "metrics": [
+   {
+    "label": "Exp. cats won week 7",
+    "value": 7.21,
+    "unit": "cats",
+    "evidence": "simulated",
+    "key": true,
+    "se": 0.004
+   },
+   {
+    "label": "P(playoffs)",
+    "value": 0.887,
+    "se": 0.003,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   },
+   {
+    "label": "P(title)",
+    "value": 0.244,
+    "se": 0.004,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   }
+  ],
+  "risks": [
+   "Still open today: STL 62%, TO 55%, FG% 4% to win (simulated); the other six are near-certain.",
+   "P(playoffs) is down from 89.7% yesterday (-1.0 +- 0.4 pp, simulated)."
+  ],
+  "links": [
+   {
+    "label": "Daily log",
+    "path": "docs/daily/2026-12-13.md"
+   }
+  ],
+  "rationale": [
+   "- Today: plan lp-2026-12-13-577e09128bdf, no change needed; Yahoo re-read 12:21Z.",
+   "- Monday: 10 players have games and all 10 start (Brunson, Wiggins, Reid in; Jokic, Champagnie idle).",
+   "- Tuesday: Jokic, Champagnie, Clingan start, the only three with games.",
+   "- Stream: 8 season-simmed pairs, none recommended. Opportunity: 5 evaluated, all hurt."
+  ],
+  "why_now": {
+   "before": "Sat 12-12: Sunday was already set; 7.14 exp. cats; no add.",
+   "changed": [
+    {
+     "text": "Week 8 starts Monday with 10 of our players in action, so Monday's lineup was set today.",
+     "kind": "schedule"
+    },
+    {
+     "text": "Christian's Bad Team claimed De'Andre Hunter, whom our tools rated as hurting us.",
+     "kind": "league"
+    }
+   ],
+   "evidence": [
+    "Exp. cats won week 7"
+   ]
+  }
+ },
+ "params": {
+  "lineup_plan": "lp-2026-12-13-577e09128bdf",
+  "matchup_score": "ms-w7-2026-12-13-e0b2a79139e9",
+  "season_sim": "sim-20261213122220-487178"
+ },
+ "inputs": {
+  "league_file": "data/manual/league_rosters_2026-27.json",
+  "free_agents": "data/raw/yahoo/free_agents_2026-12-13.json"
+ }
+}
