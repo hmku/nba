@@ -44,8 +44,8 @@ fantasy approval list --status all --json | head -c 4000           # approvals d
 Also read `docs/STATUS.md` (priorities may have changed) and any `CLAUDE.local.md` instructions. Model or tool changes
 since the last run (new versions in commit messages, e.g. season-sim / lineup) must be mentioned in the final message.
 **Muse may have edited the lineup (learned 2026-12-12):** after a missed run Muse's posts report a "step 2c fallback" under
-which it swaps lineup slots on Yahoo itself (12-08 Wiggins in for Podziemski; 12-09 01:37 ET the reverse for 12-10). Our docs
-describe Muse as read-only, so after any gap read its posts for "SWAP MADE" before explaining a Yahoo state that isn't our plan.
+which it swaps lineup slots on Yahoo itself (12-08 Wiggins in for Podziemski; 12-09 01:37 ET the reverse for 12-10). `docs/integrations/muse.md`
+forbids Muse lineup edits (whether the user wants it is an open USER_TODO question), so after any gap read its posts for "SWAP MADE" before explaining a Yahoo state that isn't our plan.
 An approval or a "yes" found here applies only to the exact move it names; anything ambiguous goes back to the user.
 **Advisor suggestions** (`advisor_suggestions`, from the user's read-only GPT advisor; `docs/integrations/advisor.md`): triage
 each new one — reproduce its evidence with the stated command before believing it; then adopt (within your authority:
@@ -71,7 +71,7 @@ is interested in X; details private"). A thread message
    (dry diff) and, if it validates, `fantasy league sync --capture data/raw/yahoo/league_rosters_$D.json --write --record-lineup --json` (writes per-team lineup/status maps the lineup tool reads, and records today's actual Yahoo slots for the dashboard's Lineup tab; check `lineup_record.error` is null). Check its
    `positions_from_projections` warnings. Record the diff (adds/drops/trades/status changes for all 12 teams) as an `observation` event.
 1b. Matchup score (banked totals; BEFORE the lineup plan): run `scripts/yahoo/capture_matchup.js` in the browser JS
-   tool, save the raw output as `data/raw/yahoo/matchup_${D}T$(date -u +%H%M)Z.json`, check its `problems`, then
+   tool, save the raw output as `data/raw/yahoo/matchup_$(date -u +%FT%H%MZ).json` (UTC date and time, as in §6), check its `problems`, then
    `fantasy league score --capture <that file> --save --json` (check `summary.warnings`). The dashboard's This week page
    and `fantasy lineup plan` both read this row. Then refresh the dashboard's opponent lineups:
    `cd web && node scripts/league-state.mjs && cd ..` (commit `web/src/content/league_state.json`).
@@ -111,7 +111,7 @@ is interested in X; details private"). A thread message
    Mondays have work, but a missed Monday — Mac asleep — is caught up the next run): `fantasy review backlog --json`
    lists completed weeks still missing a final score or a complete review (`[]` = nothing to do). For each entry:
    - `needs_final_score`: read that week's FINAL Yahoo score (step 1b's default page already shows the new week): run
-     `scripts/yahoo/capture_matchup.js` with `WEEK = <N>`, save it as `data/raw/yahoo/matchup_${D}T$(date -u +%H%M)Z_w<N>.json`
+     `scripts/yahoo/capture_matchup.js` with `WEEK = <N>`, save it as `data/raw/yahoo/matchup_$(date -u +%FT%H%MZ)_w<N>.json`
      (its `week` field keeps it out of this week's score; both `games_remaining` 0 = final), then
      **`fantasy league score --capture <that file> --save --json`** — without this the `/week?week=N` page and the week
      strip keep showing the last mid-week read (bug found 2026-11-09: W2 showed 4–5 for a week that ended 3–6).

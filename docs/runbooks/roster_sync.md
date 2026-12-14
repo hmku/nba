@@ -66,7 +66,7 @@ view renders its score table client-side, so the script follows the page's **Tot
 `?date=totals&week=N&mid1=11&mid2=<opp>`, whose HTML still has the full table with FGM/A + games strip; `url` in the
 output names the page read; set `WEEK` in the script for a past week). It returns `{source, captured_at, url, week, teams: [{yahoo_team_id, name, totals:
 {fgm, fga, fg_pct, ftm, fta, ft_pct, fg3m, pts, reb, ast, stl, blk, tov}, cats_won, games_played, games_remaining}],
-problems, diagnostics}`. Save the returned string as `data/raw/yahoo/matchup_<YYYY-MM-DD>T<HHMM>Z.json` (several
+problems, diagnostics}`. Save the returned string as `data/raw/yahoo/matchup_<YYYY-MM-DD>T<HHMM>Z.json` (date and time both UTC; several
 reads a day are normal), then:
 
 ```bash

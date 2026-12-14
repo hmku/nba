@@ -4,7 +4,10 @@ _Maintained by the lead agent. Agents: add items here when something needs the u
 Draft done 2026-10-19. Pre-draft sections below are history; post-draft items are at the end.
 
 ## Can do from your phone now
-- [ ] **Daily routine did not run 12-08, 12-09, 12-10** (no logs/commits; found by the 12-10 late tip-off check, which itself fired 79 min late). Check the `fantasy-daily` scheduled task / that the Mac was awake and the app open. Lineups for those days were not set by an agent.
+- [ ] **Keep the Claude desktop app signed in and the Mac awake (2026-12-10)**: the daily routine did not run on the mornings of
+      12-08, 12-09 and 12-10 (12-09 is recorded as skipped, `sign_in_required`), costing at least one start on 12-10. Runs are back
+      to normal since 12-11. See also "Keep the Mac awake" below.
+- [ ] **Confirm Muse's lineup fallback is intended (2026-12-12)**: while our runs were down, Muse reported making two lineup swaps on Yahoo itself (12-08 Wiggins in / Podziemski out; overnight 12-09 the reverse, for 12-10) under a "step 2c fallback". `docs/integrations/muse.md` forbids that without your explicit request. If you set that up, tell an agent to document it in `docs/integrations/muse.md`; if not, tell Muse to stop.
 - [x] **Make Muse's league intel private** — applied by Claude via the Supabase connector 2026-10-20 (user-approved); verified: anon key can no longer read chat_note/chat_digest rows or league_snapshots. Was: Supabase → fantasy-nba → SQL Editor → New query, paste the contents of
       `supabase/migrations/20261019120000_private_league_intel.sql` (https://github.com/hmku/nba/blob/main/supabase/migrations/20261019120000_private_league_intel.sql) → Run.
       (Supabase's plugin asks for a confirmation on DROP statements that can't be shown in Claude Code sessions, so agents can't apply it.)
@@ -143,13 +146,11 @@ _Done 2026-10-19._
       display is off* on. (A `sudo pmset repeat wakeorpoweron MTWRFSU 06:55:00` wake only covers the morning run, not
       the 14:30 / 18:30 / 20:45 checks.)
 
-- [ ] **Weekly audit task is not actually running (2026-11-30)**: the `fantasy-weekly-audit` runs of 11-16, 11-23 and
-      11-30 (re-checked 12-07) each stopped at its first Bash/Read call ("interrupted for tool use" after ~48 min, 6-7
+- [ ] **Weekly audit task is not actually running (2026-11-30)**: the `fantasy-weekly-audit` runs of 11-16, 11-23,
+      11-30 and 12-07 each stopped at its first Bash/Read call ("interrupted for tool use" after ~48 min, 6-7
       turns; no audit note, no commit) — most likely an unanswered permission prompt (the repo allowlist only covers
       `fantasy` and `python -m pytest`). Open the task's last run in the app, see which command asked, and choose
       "always allow" (or run it once attended). Last real audit: 11-09.
 
 ## Done
 - [x] Network allowlist with wildcard domains (2026-10-18).
-- [ ] 2026-12-10: Scheduled tasks were skipped with `sign_in_required` (no daily routine 12-08..12-10, so lineups weren't set those mornings). Keep the Claude desktop app signed in and awake at 07:11 ET.
-- [ ] **Confirm Muse's lineup fallback is intended (2026-12-12)**: while our runs were down, Muse reported making two lineup swaps on Yahoo itself (12-08 Wiggins in / Podziemski out; overnight 12-09 the reverse, for 12-10) under a "step 2c fallback". Our docs say Muse only reads. If you set that up, tell an agent to document it in `docs/integrations/muse.md`; if not, tell Muse to stop.

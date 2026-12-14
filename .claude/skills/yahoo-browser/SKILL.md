@@ -66,10 +66,10 @@ menu if a URL 404s, then update this table (and say so in your handoff).
 | Pre-Draft Rankings | league home -> My Team -> "Edit Pre-Draft Rankings" (pattern `/nba/44495/<team_id>/prerank`) | unverified | autopick safety net |
 | Draft analysis (ADP) | `https://basketball.fantasysports.yahoo.com/nba/draftanalysis` | unverified | Yahoo ADP / avg round / % drafted |
 | Public pre-rankings | `https://basketball.fantasysports.yahoo.com/nba/public_prerank` | mentioned in data handoff, unverified | Yahoo default ranks |
-| Players | `/nba/44495/players` (filters: status, position, stat type) | unverified | positions eligibility, ownership, free agents |
-| My team | `/nba/44495/<team_id>` (team_id 1..12; find via league home) | unverified | roster, lineup |
-| Transactions | `/nba/44495/transactions` | unverified | add/drop/trade log for verification |
-| Matchup | `/nba/44495/matchup` | unverified | current H2H matchup |
+| Players | `/nba/44495/players` (filters: status, position, stat type) | used daily (`scripts/yahoo/capture_free_agents.js`) | positions eligibility, ownership, free agents |
+| My team | `/nba/44495/11` (mine; other teams 1..12); a date: `/nba/44495/11/team?&date=YYYY-MM-DD` | used daily (daily-routine §3) | roster, lineup |
+| Transactions | `/nba/44495/transactions` | used daily (daily-routine §1.3) | add/drop/trade log for verification |
+| Matchup | `/nba/44495/matchup?mid1=11` | used daily (`scripts/yahoo/capture_matchup.js`) | current H2H matchup |
 | Mock draft lobby | Yahoo Fantasy Basketball -> "Mock Draft" (lobby) | unverified | rehearsals |
 
 Commissioner-only pages (Edit Draft Order etc.) are not ours to change.
