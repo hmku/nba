@@ -153,8 +153,8 @@ function Standings({ sim, nameOf }: { sim: SeasonSim; nameOf: (t: number, f?: st
             <>
               <p>
                 Sorted by expected final regular-season rank. Top 6 make the playoffs (top 2 get a first-round bye); title = wins the
-                3-week playoff bracket. Simulated from the drafted rosters with our projections (season-sim, fitted priors); rosters frozen
-                apart from streaming, so the spread is wider in reality.
+                3-week playoff bracket. Simulated from the current rosters with our projections (season-sim, fitted priors); completed weeks count
+                with their real results. Rosters are frozen apart from streaming, so the spread is wider in reality.
               </p>
               {sim.schedule && sim.schedule.assumedWeeks.length > 0 && (
                 <p className="text-warn">

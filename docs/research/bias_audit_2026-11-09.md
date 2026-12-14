@@ -1,5 +1,7 @@
 # Bias audit after week 3 (2026-11-09)
 
+_Next audit: [weekly_audit_2026-12-14.md](weekly_audit_2026-12-14.md)._
+
 Two read-only audits, 3-week sample (games 10-20..11-08). Scripts in `bias_audit_2026-11-09/`. Standings for teams other than mine are RECONSTRUCTED from ESPN box scores x daily active lineup captures (validated: 5/6 team-weeks within ±1 per stat vs Yahoo-final).
 
 ## Summary

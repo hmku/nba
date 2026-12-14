@@ -146,7 +146,7 @@ _Done 2026-10-19._
       display is off* on. (A `sudo pmset repeat wakeorpoweron MTWRFSU 06:55:00` wake only covers the morning run, not
       the 14:30 / 18:30 / 20:45 checks.)
 
-- [ ] **Weekly audit task is not actually running (2026-11-30)**: the `fantasy-weekly-audit` runs of 11-16, 11-23,
+- [x] **Weekly audit task is running again** (full unattended run 2026-12-14). Was: **not actually running (2026-11-30)**: the `fantasy-weekly-audit` runs of 11-16, 11-23,
       11-30 and 12-07 each stopped at its first Bash/Read call ("interrupted for tool use" after ~48 min, 6-7
       turns; no audit note, no commit) — most likely an unanswered permission prompt (the repo allowlist only covers
       `fantasy` and `python -m pytest`). Open the task's last run in the app, see which command asked, and choose

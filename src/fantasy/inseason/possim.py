@@ -54,7 +54,7 @@ def make_sim(ctx: SimContext, n_sims: int, seed: int, proj_df: pd.DataFrame | No
     """Position-aware simulator from a sim context (optionally with a modified projections frame)."""
     return PositionAwareSimulator(ctx.proj.df if proj_df is None else proj_df, ctx.values, ctx.replacement,
                                   ctx.settings, ctx.nba, ctx.calendar, ctx.matchups,
-                                  SimParams(n_sims=n_sims, seed=seed, **kw))
+                                  SimParams(n_sims=n_sims, seed=seed, **kw), banked=ctx.banked, as_of=ctx.as_of)
 
 
 class PositionAwareSimulator(SeasonSimulator):

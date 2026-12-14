@@ -65,7 +65,7 @@ def league_table(res: SimResult, league: LeagueState) -> list[dict]:
 
 def team_profiles(res: SimResult, league: LeagueState) -> dict:
     """Mean weekly category value per team (regular season) with rank (1 = best; TO lower is better)."""
-    wi = [res.week_index(w) for w in res.regular_weeks]
+    wi = [res.week_index(w) for w in res.regular_weeks or res.playoff_weeks]
     mean = res.totals[:, wi].mean(axis=(0, 1))  # (T, C)
     sgn = _sign(res.cats)
     ranks = (-(mean * sgn)).argsort(axis=0).argsort(axis=0) + 1
@@ -119,7 +119,7 @@ def my_outlook(res: SimResult, league: LeagueState, team: int) -> dict:
     for t in res.team_ids:
         if t == team:
             continue
-        h = head_to_head(res, team, t, res.regular_weeks)
+        h = head_to_head(res, team, t, res.regular_weeks or res.playoff_weeks)
         vs[str(t)] = {"name": league.team_name(t), "p_win_matchup_any_week": _r(h["p_win"], 3),
                       "exp_cats_won": _r(h["exp_cats_won"], 2),
                       "cat_win_rate": {c: _r(p + 0.5 * q, 3) for c, p, q in zip(res.cats, h["cat_win"], h["cat_tie"], strict=True)}}
@@ -197,6 +197,7 @@ def season_summary(res: SimResult, league: LeagueState, team: int | None = None)
         "matchup_schedule": {"source": res.matchups.source,
                              "assumed_weeks": list(getattr(res.matchups, "assumed_weeks", []) or [])},
         "regular_weeks": res.regular_weeks, "playoff_weeks": res.playoff_weeks,
+        "banked_through_week": res.params.get("banked_through_week", 0),
         "params": res.params,
         "my_team": my_outlook(res, league, team),
         "league_table": league_table(res, league),

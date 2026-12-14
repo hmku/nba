@@ -27,7 +27,7 @@ numbers for everyone else):
    eligibility is ignored (2 Util slots make it rarely binding), so usage is slightly optimistic.
    This is a daily cap (stricter than a weekly "10 x days" cap, which almost never binds).
 4. Streaming: each team adds up to `stream_games` replacement-level games per week (default
-   adds_per_week x games_per_add x stream_usage = 6 x 2 x 0.5 = 6), limited by its open starting
+   adds_per_week x games_per_add x stream_usage, per 7 days), limited by its open starting
    slot-days that week. Replacement line = valuation's replacement level.
 4b. IL replacement (default on since season-sim-0.6.0, `il_replacement`; docs/research/il_replacement.md): while a rostered player is in
    an injury spell of at least `il_min_spell_days` days (proxy for Yahoo's "Out" status, which IL slots
@@ -61,6 +61,14 @@ numbers for everyone else):
    44495: yes) the survivors are re-seeded after every round so the top remaining seed plays the
    lowest. A playoff matchup is won by winning more categories; a tie goes to the higher seed
    (`settings.playoff_tiebreak = "higher_seed"`).
+7. Banked results (season-sim-0.10.0, `banked`): in season, `calendar` holds only the weeks after the last one in the
+   real standings (fantasy.league.standings). The records so far are added to the simulated category wins, and the
+   fantasy window of step 2 is the rest of the season, so a player listed out is out *from now* (`as_of`) and the in-season
+   projections' gp (82 x share of the remaining games) applies to the games it was fitted for. The current week is
+   simulated in full from its first day (its partial score is the lineup plan's job).
+   A player out now who has played this season returns by the fitted game-by-game hazards given the games he has
+   missed in a row (`cal.RETURN_HAZARD`); the rest of his missed share is spread over the days after his return, so
+   gp is kept. Players who have not played yet, `out_for_season` and preseason files keep the one day-0 spell of step 2.
 """
 
 from __future__ import annotations
@@ -74,6 +82,7 @@ import numpy as np
 import pandas as pd
 
 from fantasy.league.settings import LeagueSettings
+from fantasy.league.standings import WeekStandings
 from fantasy.model.lines import SEASON_GAMES, STATS
 from fantasy.model.noise import game_var_matrix
 from fantasy.sim import calibration as cal
@@ -109,7 +118,7 @@ class SimParams:
     active: int | None = None  # starting slots per day (default: settings.starting_slots)
     adds_per_week: int | None = None  # default: settings.max_weekly_adds
     games_per_add: float = 2.0
-    stream_usage: float = 0.5  # share of the weekly add budget actually used on streamers
+    stream_usage: float = cal.STREAM_USAGE  # share of the weekly add budget used on streamers (net games; fitted)
     streaming: bool = True
     # IL replacement (default on since 0.6.0; PRIORS except il_rep_availability, docs/research/il_replacement.md): a player in an injury spell of at
     # least il_min_spell_days days is replaced by a replacement-level player for the spell, up to il_slots per team
@@ -160,7 +169,7 @@ class SimResult:
     totals: np.ndarray  # (N, W, T, C) weekly category values
     games: np.ndarray  # (N, W, T) player-games counted (incl. streamers)
     stream_games: np.ndarray  # (N, W, T)
-    cat_wins: np.ndarray  # (N, T) regular-season category wins (ties 0.5)
+    cat_wins: np.ndarray  # (N, T) regular-season category wins (ties 0.5), banked weeks included
     cat_losses: np.ndarray  # (N, T)
     rank: np.ndarray  # (N, T) final regular-season standing, 1 = best
     playoff: np.ndarray  # (N, T) bool
@@ -208,7 +217,12 @@ class SeasonSimulator:
         calendar: list[FantasyWeek],
         matchups: MatchupSchedule,
         params: SimParams | None = None,
+        banked: WeekStandings | None = None,
+        as_of: date | None = None,
     ) -> None:
+        if banked is not None and calendar[0].week <= banked.week:
+            raise ValueError(f"calendar starts at week {calendar[0].week} but week {banked.week} is already banked")
+        self.banked = banked
         self.proj = proj
         self.values = values
         self.replacement = replacement
@@ -247,6 +261,8 @@ class SeasonSimulator:
         # availability U-shaped and ~2-9% below gp/82 in the window)
         self.window_start = float(self.fday_offset[0])
         self.window_days = float(self.fday_offset[-1] - self.fday_offset[0] + 1)
+        # in season: index of the first fantasy day not yet played (current absences run on from here); None = preseason
+        self.today = None if as_of is None else int(np.clip((as_of - self.fdays[0]).days, 0, len(self.fdays) - 1))
         if self.p.stat_sd is not None:
             self._stat_sd_vec = np.full(len(FACTOR_STATS), float(self.p.stat_sd))
         else:
@@ -272,6 +288,16 @@ class SeasonSimulator:
         return game_var_matrix(m)
 
     # ------------------------------------------------------------------ player draws
+    def _current_absence_days(self, rng: np.random.Generator, missed: int, team_row: int) -> np.ndarray:
+        """Days from the window start until a player who is listed out plays again (N,): game-by-game return hazards given
+        the team games he has missed in a row (fitted, `cal.RETURN_HAZARD`), counted from `today`."""
+        today = self.today or 0
+        days = np.append(np.flatnonzero(self.plays[team_row][today:]) + today, int(self.window_days))
+        k = np.searchsorted(cal.RETURN_GAMES, np.arange(1, len(days)), side="right") - 1
+        row = int(np.searchsorted(cal.RETURN_STREAKS, max(missed, 0), side="right")) - 1
+        still_out = np.cumprod(1 - np.array(cal.RETURN_HAZARD[row])[k])  # P(not back by his team's game 1, 2, ...)
+        return days[(rng.random(self.p.n_sims)[:, None] < still_out[None, :]).sum(axis=1)].astype(float)
+
     def _player_arrays(self, pids: list[str]) -> dict[str, np.ndarray]:
         """Per-player season means with season-level error (N, P, S), health (N, P+1, D)."""
         N, P, D = self.p.n_sims, len(pids), len(self.fdays)
@@ -339,6 +365,23 @@ class SeasonSimulator:
             # listed out start the season in their (single) spell: no rotation, no wrap.
             two = (rng.random(N) < self.p.two_spell_prob) & (not out_now)
             u = np.where(two, rng.uniform(0.2, 0.8, N), 1.0)
+            # in season, a player out now who has played this season: current absence from the fitted return hazards given
+            # his missed games; the rest of his missed share is an ordinary spell + rests after he is back (0.10.0)
+            played = float(row.get("games_played") or 0) if pid in df.index else 0.0
+            current = self.today is not None and played > 0 and (status == "out" or pid in self._out_now)
+            if current:
+                streak = row.get("missed_streak")
+                back = self._current_absence_days(rng, int(streak) if pd.notna(streak) else 0, int(team_rows[j]))
+                left = np.maximum(Tw - back, 1e-9)  # days after his return
+                gone = back - float(self.today or 0)
+                ahead = Tw - float(self.today or 0)  # gp is the share of the games from today on
+                q2 = np.clip((q * ahead - gone) / left, 0.0, 1.0)
+                # a long current absence can exceed his drawn missed share: scale the later ones so the mean stays at gp
+                # (late in the season the return hazards alone can exceed the missed share: the mean then falls below gp)
+                q2 *= np.clip((q.mean() * ahead - gone.mean()) / max((q2 * left).mean(), 1e-9), 0.0, 1.0)
+                spell_after = (1 - self.p.rest_share) * q2 * left
+                h2 = 1 - (1 - self.p.rest_share) * q2
+                r_iid = np.clip(1 - (1 - q2) / np.maximum(h2, 1e-9), 0, 1)
             L1, L2 = spell_len * u, spell_len * (1 - u)
             c = 0.0 if out_now else rng.random(N) * Tw
             if yahoo_out:  # draw consumed above so his other draws match a run without the Yahoo status
@@ -348,26 +391,35 @@ class SeasonSimulator:
                 L1 = np.maximum(L1, min(self.p.il_min_spell_days, Tw))
             g = rng.random(N) * np.maximum(Tw - (L1 + L2), 0)
             a1, a2 = c, np.mod(c + L1 + g, Tw)
+            if current:  # day-0 spell [0, back); the later spell sits on the circle of the remaining days [back, Tw)
+                a1, L1, L2 = np.zeros(N), back, spell_after
+                a2 = back + rng.random(N) * left
             if il_start is not None and il_end is not None:
+                wrap_to = back if current else np.zeros(N)  # a spell past the last day continues here
                 for k_, (st_, ln_) in enumerate(((a1, L1), (a2, L2))):
                     # a player listed out now holds his IL slot for his whole first spell, however short (0.8.0)
-                    long_ = (ln_ >= self.p.il_min_spell_days) | (cap_on and k_ == 0 and (out_now or yahoo_out))
+                    long_ = (ln_ >= self.p.il_min_spell_days) | (cap_on and k_ == 0 and (out_now or yahoo_out or current))
                     st_ = np.broadcast_to(st_, (N,))
                     # pieces on the season-day axis: [st, min(st+L, T)) and the wrapped part [0, st+L-T)
                     il_start[:, j, 2 * k_] = np.where(long_, w0 + st_, 0.0)
                     il_end[:, j, 2 * k_] = np.where(long_, w0 + np.minimum(st_ + ln_, Tw), 0.0)
                     over = np.maximum(st_ + ln_ - Tw, 0.0)
-                    il_start[:, j, 2 * k_ + 1] = np.where(long_ & (over > 0), w0, 0.0)
-                    il_end[:, j, 2 * k_ + 1] = np.where(long_ & (over > 0), w0 + over, 0.0)
+                    il_start[:, j, 2 * k_ + 1] = np.where(long_ & (over > 0), w0 + wrap_to, 0.0)
+                    il_end[:, j, 2 * k_ + 1] = np.where(long_ & (over > 0), w0 + wrap_to + over, 0.0)
             a1n, a2n = np.broadcast_to(a1, (N,)), a2
             in_spell = (np.mod(t_w[None, :] - a1n[:, None], Tw) < L1[:, None]) | (
                 np.mod(t_w[None, :] - a2n[:, None], Tw) < L2[:, None])
+            if current:
+                out_d = t_w[None, :] < back[:, None]
+                in_spell = out_d | (np.mod(t_w[None, :] - a2[:, None], left[:, None]) < L2[:, None])
             rest_draw = rng.integers(0, 256, (N, D), dtype=np.uint8)
             healthy = ~in_spell & (rest_draw >= np.round(r_iid * 256)[:, None])
             if self.p.use_playoff_mult and pmult < 1.0 and self.po_days.any():
                 # late-season rest/tanking: extra one-game absences in fantasy playoff weeks
                 extra = rng.integers(0, 256, (N, int(self.po_days.sum())), dtype=np.uint8)
                 healthy[:, self.po_days] &= extra >= round((1.0 - pmult) * 256)
+            if current:  # the hazards are for the first game he PLAYS: no rest or later spell on that day
+                healthy[np.arange(N), np.minimum(back, D - 1).astype(int)] |= back < D
             health[:, j, :] = healthy & self.plays[team_rows[j]][None, :]
         out = {"mu": mu, "health": health}
         if il_start is not None and il_end is not None:
@@ -436,6 +488,7 @@ class SeasonSimulator:
         team_rngs = [np.random.default_rng([self.p.seed, 7_000_003, int(t)]) for t in team_ids]
         noise_i = {s: k for k, s in enumerate(NOISE_STATS)}
         for wi, (d0, d1) in enumerate(self.week_slices):
+            cap_w = self.stream_cap * (d1 - d0) / 7.0  # per 7 days: weeks 7 and 17 are two-week matchups
             H = health[:, :, d0:d1][:, idx, :]  # (N, T, R, d)
             counted = H & (np.cumsum(H, axis=2, dtype=np.int16) <= self.active)
             k = counted.sum(axis=3).astype(np.float64)  # (N, T, R)
@@ -458,11 +511,11 @@ class SeasonSimulator:
                 open_slots = (open_day - g_il_day).sum(axis=2)
                 il_games[:, wi] = g_il
                 il_slot_days[:, wi] = n_il.sum(axis=2)
-                g_s = np.minimum(self.stream_cap, open_slots).astype(np.float64)  # (N, T)
+                g_s = np.minimum(cap_w, open_slots).astype(np.float64)  # (N, T)
                 g_r = g_s + g_il  # replacement-level games: streamers + IL replacements
             else:
                 open_slots = open_day.sum(axis=2)
-                g_s = np.minimum(self.stream_cap, open_slots).astype(np.float64)  # (N, T)
+                g_s = np.minimum(cap_w, open_slots).astype(np.float64)  # (N, T)
                 g_r = g_s
             E = np.einsum("ntr,ntrs->nts", k, muTR) + g_r[..., None] * rep
             V = np.einsum("ntr,ntrs->nts", k, var_g) + g_r[..., None] * self.game_variance(rep)
@@ -583,6 +636,9 @@ class SeasonSimulator:
         week_pos = {w.week: i for i, w in enumerate(self.calendar)}
         wins = np.zeros((N, T))
         losses = np.zeros((N, T))
+        if self.banked is not None:
+            for t, i in tpos.items():
+                wins[:, i], losses[:, i] = self.banked.points(t)
         for w in self.regular_weeks:
             for a, b in self.matchups.weeks.get(w, []):
                 if a not in tpos or b not in tpos:
@@ -606,6 +662,7 @@ class SeasonSimulator:
         champ, runner = self._playoffs(totals, order[:, :n_po], week_pos)
         return SimResult(
             params={**self.p.to_dict(), "active": self.active, "stream_cap_games_per_week": self.stream_cap,
+                    "banked_through_week": self.banked.week if self.banked else 0,
                     "playoff_teams": n_po, "playoff_weeks": self.playoff_weeks, "reseed": self.reseed},
             team_ids=list(team_ids), weeks=self.calendar, regular_weeks=self.regular_weeks,
             playoff_weeks=self.playoff_weeks, cats=[c.key for c in self.cats], totals=totals, games=games,

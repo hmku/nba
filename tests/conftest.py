@@ -25,8 +25,10 @@ def db_url(tmp_path, monkeypatch) -> str:
 @pytest.fixture(autouse=True)
 def _no_repo_league_schedule(monkeypatch, tmp_path) -> None:
     """`fantasy sim` defaults to data/manual/league_schedule.json when it exists; tests stay independent of repo data."""
+    import fantasy.league.standings as standings
     import fantasy.sim.cli as sim_cli
 
+    monkeypatch.setattr(standings, "STANDINGS_PATH", tmp_path / "no_league_standings.json")
     monkeypatch.setattr(sim_cli, "LEAGUE_SCHEDULE_PATH", tmp_path / "no_league_schedule.json")
 
 

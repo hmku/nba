@@ -18,7 +18,7 @@ streaming, standings and the playoff bracket. Code: `src/fantasy/sim/` (`engine.
 | Season-level projection error | per player-sim: volume factor `exp(N(0, vol_sd))` on all counting stats + attempts; per-stat factor `exp(N(0, stat_sds[s]))` on FGA, FTA, 3PM, REB, AST, STL, BLK, TO; additive FG% and FT% shifts. **Fitted (season-sim-0.4.0, `sim_calibration.md`):** vol_sd / FG / FT sd by projected mpg = 0.15 / 0.022 / 0.038 (30+), 0.25 / 0.027 / 0.041 (24-30), 0.33 / 0.033 / 0.049 (<24); stat sds FGA 0.15, FTA 0.28, 3PM 0.37, REB 0.05, AST 0.24, STL 0.06, BLK 0.18, TO 0.16 (0.3.0 priors: 0.08 / 0.08 / 0.015 / 0.03). Makes = attempts × shifted %; PTS = 2·FGM + 3PM + FTM rescaled to projected PTS. | `engine._player_arrays` |
 | Availability | games-played share f ~ Beta(mean gp/82, sd gp_sd/82) (projections' fitted gp / gp_sd; gp_sd ≤ 0 → 12). Missed share 1-f: 75% as injury **spells** (one spell, or with prob 0.5 two spells with a U(0.2, 0.8) split; placed on the **fantasy window as a circle** since season-sim-0.7.0: uniform rotation and a uniform gap between the two spells, a spell past the last fantasy day continues on day 0, so every day is in a spell with probability exactly (1-rest_share)·(1-f) and the realised window missed share is exactly 1-f; `out`/`out_for_season` players start the season in their spell, no wrap — see "Availability timing fix" below), 25% (`rest_share`) as iid one-game rests. If projections carry `playoff_mult` < 1, playoff-week games are additionally missed with prob 1 - playoff_mult. | `engine._player_arrays` |
 | Daily lineup | each day, healthy players whose NBA team plays start in order of projected value until the 10 starting slots are full. Positions ignored (2 Util slots make it rarely binding). This is a *daily* cap; a weekly "10 × game-days" cap almost never binds (13 players × ~0.5 games/day ≈ 6.5 starters/day on average) and would miss the real loss, which happens on heavy days. | `engine.run` |
-| Streaming | each team adds `min(adds_per_week × games_per_add × stream_usage, open starting slot-days)` replacement-level games per week (6 × 2 × 0.5 = 6 by default); replacement line = valuation's replacement level. Same for every team, so it mostly compresses differences and fills injured teams' holes. | `engine.run` |
+| Streaming | each team adds `min(adds_per_week × games_per_add × stream_usage, open starting slot-days)` replacement-level games per week (6 × 2 × 0.22 ≈ 2.6 per 7 days; 6 per week before season-sim-0.10.0); replacement line = valuation's replacement level. Same for every team, so it mostly compresses differences and fills injured teams' holes. | `engine.run` |
 | IL replacement (`il_replacement`, default on since season-sim-0.6.0) | while a rostered player is in an injury spell ≥ `il_min_spell_days` (7, prior) his team carries a replacement-level player (typical-team games × `il_rep_availability` 0.84, fitted: `il_replacement.md`), up to `il_slots` (3) at a time, all teams; fills open slots before streamers. CLI `--il-replacement`. Results: `il_replacement.md`. | `engine.run` |
 | Roster cap (`roster_cap`, default on since season-sim-0.8.0) | 13 non-IL players (settings starters + bench) + up to `il_slots` Out: a team carrying more releases its lowest per-game-value (season-sim-0.9.0; season value before) non-Out player(s) for the rest of the season from the first day they would exceed the cap (e.g. when its IL player returns); IL replacement only fills below 13 healthy non-IL; league-file Yahoo Out players start in a spell. CLI `--no-roster-cap` = 0.7.0. Results: `il_replacement.md` "Roster cap". | `engine._apply_roster_cap` |
 | Weekly totals | given counted games k per player: team attempts and counting stats ~ Normal(Σk·mean, Σk·var(mean)) with the fitted per-game variance var = a·m + b·m² (`fantasy.model.noise`, the one noise model shared with the draft since 0.5.0; the 0.3.0 constant-CV option was deleted); noise drawn at team level, stream keyed by team id, correlated across stats with the fitted within-game correlation (`noise_corr`); makes \| attempts ~ Normal(p_team·A, binomial + mix variance); counts rounded to integers, percentages to 3 decimals (ties happen: ~3% STL/BLK, ~1% PTS). | `engine.run` |
@@ -46,7 +46,8 @@ compute (default 800 sims ≈ 3-4 s), plus ~2 s CLI start-up/valuation.
 | `two_spell_prob`, split U(0.2, 0.8) | 0.5 | same (number of distinct absence spells per season) |
 | `default_gp_sd` (when projections lack gp_sd) | 12 | n/a — fitted gp_sd now exists (`model/availability.py`) |
 | game-to-game variance (was `GAME_CV`, constant CV) | fitted a·m + b·m² since 0.4.0; `model/noise.py` since 0.5.0 | done (`sim_calibration.md` sections 2 and 8) |
-| `stream_usage`, `games_per_add` | 0.5, 2.0 | in-season transaction logs |
+| `stream_usage` | **0.22, fitted** (0.5 prior before 0.10.0) | done on weeks 1-7, see "Banked results"; refit in later audits |
+| `games_per_add` | 2.0 | only the product with `stream_usage` is identified |
 | lineup priority | projected value | in-season lineup data |
 
 Sensitivity on a simulated full draft (`mock-full`: my slot drafted by the optimizer, others by noisy
@@ -64,6 +65,46 @@ ADP; 2,000 sims, seed 0; SE of P(title) ≈ 0.011):
 
 P(playoffs) is robust; P(title) moves by ±0.04-0.07 with the schedule source, the projection-error
 prior and the injury-spell structure — calibrate those before trusting title odds to better than ±5 pp.
+
+## Banked results (season-sim-0.10.0, 2026-12-14; T-018, T-024)
+**Problem.** Until 0.9.0 every in-season run re-played the season from opening night: real records were ignored, and an add or trade was
+credited for weeks already played.
+
+**Change.**
+1. *Records.* `fantasy.league.standings` stores Yahoo's cumulative category W-L-T per completed week (Muse's snapshots; a read is accepted
+   only if names, totals and every scheduled matchup balance). The simulator adds them and plays only the remaining weeks. The
+   current week is simulated in full from its first day.
+2. *Players out now.* The old shortcut put a listed-out player's whole missed share in one spell from the first day. Starting from today,
+   that turned one night of rest into weeks out (caught in review). He now returns by game-by-game hazards given the games he has
+   missed in a row (`cal.RETURN_HAZARD`); the rest of his missed share falls after his return, so the mean stays at `gp` (late in the season it falls below, because the hazards alone exceed the missed share). Players who have not
+   played this season, `out_for_season` and preseason files keep the old rule.
+3. *Net extra games.* `stream_usage` 0.5 (prior) → **0.22 (fitted)**, per 7 days (weeks 7 and 17 are two-week matchups).
+
+**Return hazards** (fitted; `scripts/sim_calibration/listed_out_return.py`; 1,917 player-mornings, 183 players with ≥ 15 mpg, 2026-10-24..12-13;
+bootstrap SE by player 0.02-0.03). P(back at his team's k-th next game, not back before):
+
+| missed in a row | game 1 | 2 | 3-5 | 6-10 | 11+ |
+|---|---|---|---|---|---|
+| 0-1 | 0.23 | 0.23 | 0.11 | 0.09 | 0.05 |
+| 2 | 0.12 | 0.09 | 0.09 | 0.11 | 0.03 |
+| 3-7 | 0.12 | 0.10 | 0.11 | 0.08 | 0.04 |
+| 8+ | 0.06 | 0.06 | 0.05 | 0.04 | 0.02 |
+
+Out-of-sample check is **mixed** (fit through 11-15, mornings after it with 5 known games): closer than the historical absence curve at game 1
+everywhere, too slow for 2-7 missed games (back by game 5: 32 % predicted vs 43 %, 31 % vs 52 %), and much too fast for 8+ (63 % vs 21 %,
+few long absences had ended or started by then). The shipped values use all mornings and match in-sample; refit in later audits. A news return date (e.g. Leonard, 2-3 weeks) is not used.
+
+**Backtest** (`scripts/sim_calibration/banked_backtest.py`, `report_banked_2026-12-13.json`; week-start rosters and projections from git, 10,000 sims,
+42 matchups, 84 team-weeks). Differences paired over matchups; negative = better:
+- All of it at usage 0.5 vs the whole-season sim, weeks 2-7: matchup Brier −0.0058 ± 0.0039, **category Brier −0.0039 ± 0.0019**, squared error of
+  categories won −0.13 ± 0.09.
+- Usage 0.22 vs 0.5, weeks 4-7: no accuracy difference (matchup Brier −0.0005 ± 0.0004). It fixes the level: actual − simulated games per
+  team-week goes from −3.8 ± 0.4 to −0.1 ± 0.4, and is within ±1.3 in every week.
+
+**Caveats.** The hazards and the usage are fitted on the same weeks as the backtest (usage: 0.19 on weeks 1-3, 0.23 on weeks 4-7). 35 of 42
+matchups use reconstructed totals. Usage also absorbs missed lineup days and availability errors: players *not* listed out
+played 91% of their games against 76% simulated, because `gp` spreads future injuries evenly from today. Playoff rounds are not banked: from
+Mar 8 the sim warns and its title odds must not be used.
 
 ## Availability timing fix (season-sim-0.7.0, 2026-10-22)
 **Bug (0.2.0-0.6.0).** Spell starts were min/max of two U(0, free) draws on the NBA-season day axis (Oct 20 - Apr 11,

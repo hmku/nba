@@ -21,4 +21,6 @@ See docs/research/season_simulator.md for the model and docs/research/sim_calibr
 # 0.9.0: lineup priority and roster-cap release order use per-game value (`engine.priority_values`), not season value:
 #        0.8.x ranked an Out star last on his team (season value charges projected absences), benched him behind
 #        everyone on his return and released him (Leonard in 54% of sims, 2026-11-16; il_replacement.md)
-SIM_VERSION = "season-sim-0.9.0"
+# 0.10.0: in season, starts after the last completed week with the real category records banked (T-018); injury spells of
+#        players listed out start this week, not on opening night; moves count only for the weeks left (--no-banked)
+SIM_VERSION = "season-sim-0.10.0"

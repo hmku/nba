@@ -14,6 +14,7 @@ from fantasy.cli_common import emit, fail
 from fantasy.draft import store
 from fantasy.draft.names import NameResolutionError, resolve_player
 from fantasy.league.settings import LeagueSettings, load_settings
+from fantasy.league.standings import load_standings
 from fantasy.model.lines import load_projections
 from fantasy.ops.common import EXIT_USAGE
 from fantasy.sim import SIM_VERSION
@@ -68,6 +69,10 @@ CapOpt = Annotated[bool, typer.Option(
     "--roster-cap/--no-roster-cap",
     help="Enforce 13 non-IL players: surplus (lowest per-game value) released when an IL player returns (default since "
          "season-sim-0.8.0; --no-roster-cap reproduces 0.7.0)")]
+BankedOpt = Annotated[bool, typer.Option(
+    "--banked/--no-banked",
+    help="With --league-file: start after the last completed week in data/manual/league_standings_2026-27.json and bank "
+         "the real category records (default since season-sim-0.10.0; --no-banked re-simulates the whole season)")]
 
 
 
@@ -91,7 +96,7 @@ class _Setup:
 def _setup(
     as_json: bool, draft_id: str | None, league_file: Path | None, complete: bool, my_plan: str, seed: int,
     schedule: Path | None, nba_schedule: Path | None, projections: Path | None, week1_end: str | None,
-    merge_allstar: bool, playoff_teams: int | None, playoff_weeks: str | None,
+    merge_allstar: bool, playoff_teams: int | None, playoff_weeks: str | None, banked: bool = False,
 ) -> _Setup:
     draft, picks = None, []
     if league_file:
@@ -112,7 +117,8 @@ def _setup(
     try:
         ctx = build_context(proj, settings, league.team_ids, schedule_file=schedule, nba_schedule_file=nba_schedule,
                             week1_end=date.fromisoformat(week1_end) if week1_end else None,
-                            merge_allstar=merge_allstar, team_names=league.names)
+                            merge_allstar=merge_allstar, team_names=league.names,
+                            standings=load_standings() if banked and league_file else None)
     except ValueError as e:
         fail(str(e), as_json, exit_code=EXIT_USAGE)
     full = settings.num_rounds
@@ -285,7 +291,7 @@ def season(
     my_plan: MyPlanOpt = "market", team: TeamOpt = None, week1_end: Week1Opt = None, merge_allstar: MergeOpt = True,
     playoff_teams: POTeamsOpt = None, playoff_weeks: POWeeksOpt = None, streaming: StreamOpt = True,
     save: SaveOpt = True, projections: ProjOpt = None, il_replacement: ILOpt = True, il_min_spell_days: ILDaysOpt = 7.0,
-    roster_cap: CapOpt = True,
+    roster_cap: CapOpt = True, banked: BankedOpt = True,
     scenario: Annotated[str | None, typer.Option(
         "--scenario", help='Label stored as summary.scenario, e.g. "post-draft: actual rosters" (dashboard)')] = None,
     as_json: JsonOpt = False,
@@ -294,7 +300,7 @@ def season(
     if my_plan not in ("market", "optimizer"):
         fail("--my-plan must be market or optimizer", as_json, exit_code=EXIT_USAGE)
     st = _setup(as_json, draft_id, league_file, complete_rosters_, my_plan, seed, schedule, nba_schedule,
-                projections, week1_end, merge_allstar, playoff_teams, playoff_weeks)
+                projections, week1_end, merge_allstar, playoff_teams, playoff_weeks, banked)
     params = _params(sims, seed, streaming, il_replacement, il_min_spell_days, roster_cap)
     res = st.ctx.simulator(params).run(st.league)
     t = team or st.league.my_team
@@ -335,13 +341,14 @@ def matchup(
     schedule: SchedOpt = None, nba_schedule: NbaOpt = None, complete_rosters_: CompleteOpt = False,
     team: TeamOpt = None, week1_end: Week1Opt = None, merge_allstar: MergeOpt = True, streaming: StreamOpt = True,
     projections: ProjOpt = None, il_replacement: ILOpt = True, il_min_spell_days: ILDaysOpt = 7.0,
-    roster_cap: CapOpt = True, as_json: JsonOpt = False,
+    roster_cap: CapOpt = True, banked: BankedOpt = True, as_json: JsonOpt = False,
 ) -> None:
     """Week-N matchup breakdown for my team: per-category win probabilities, expected totals, games."""
     st = _setup(as_json, draft_id, league_file, complete_rosters_, "market", seed, schedule, nba_schedule,
-                projections, week1_end, merge_allstar, None, None)
+                projections, week1_end, merge_allstar, None, None, banked)
     if week not in [w.week for w in st.ctx.calendar]:
-        fail(f"week {week} outside the calendar 1..{st.ctx.calendar[-1].week}", as_json, exit_code=EXIT_USAGE)
+        fail(f"week {week} is not simulated (weeks {st.ctx.calendar[0].week}..{st.ctx.calendar[-1].week}; "
+             "--no-banked includes completed weeks)", as_json, exit_code=EXIT_USAGE)
     res = st.ctx.simulator(_params(sims, seed, streaming, il_replacement, il_min_spell_days, roster_cap)).run(st.league)
     t = team or st.league.my_team
     try:
@@ -366,11 +373,11 @@ def compare(
     schedule: SchedOpt = None, nba_schedule: NbaOpt = None, complete_rosters_: CompleteOpt = False,
     team: TeamOpt = None, week1_end: Week1Opt = None, merge_allstar: MergeOpt = True, streaming: StreamOpt = True,
     save: SaveOpt = True, projections: ProjOpt = None, il_replacement: ILOpt = True,
-    il_min_spell_days: ILDaysOpt = 7.0, roster_cap: CapOpt = True, as_json: JsonOpt = False,
+    il_min_spell_days: ILDaysOpt = 7.0, roster_cap: CapOpt = True, banked: BankedOpt = True, as_json: JsonOpt = False,
 ) -> None:
     """Change in P(playoffs)/P(title) for a roster change (add/drop), paired with common random numbers."""
     st = _setup(as_json, draft_id, league_file, complete_rosters_, "market", seed, schedule, nba_schedule,
-                projections, week1_end, merge_allstar, None, None)
+                projections, week1_end, merge_allstar, None, None, banked)
     t = team or st.league.my_team
     adds = [_resolve(x, st, as_json) for x in add.split(",") if x.strip()]
     drops = [_resolve(x, st, as_json) for x in drop.split(",") if x.strip()]

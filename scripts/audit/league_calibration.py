@@ -15,6 +15,7 @@ import os
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -60,8 +61,10 @@ def fetch_reviews(ctx: AuditContext) -> dict[tuple[int, int], dict]:
         return {k: v for k, v in ex.map(one, jobs) if v is not None}
 
 
-def _sim(league_file: Path, proj_file: Path, sims: int, streaming: bool) -> Any:
+def _sim(league_file: Path, proj_file: Path, sims: int, streaming: bool, as_of: date) -> Any:
+    """The simulator as it would have run on `as_of`: earlier weeks banked from the real standings (season-sim-0.10.0)."""
     from fantasy.league.settings import load_settings
+    from fantasy.league.standings import load_standings
     from fantasy.model.lines import load_projections
     from fantasy.sim.context import build_context
     from fantasy.sim.engine import SimParams
@@ -72,7 +75,8 @@ def _sim(league_file: Path, proj_file: Path, sims: int, streaming: bool) -> Any:
     settings = load_settings().model_copy(update={"num_teams": len(league.rosters)})
     sctx = build_context(load_projections(proj_file), settings, league.team_ids,
                          schedule_file=LEAGUE_SCHEDULE_PATH if LEAGUE_SCHEDULE_PATH.exists() else None,
-                         nba_schedule_file=None, week1_end=None, merge_allstar=True, team_names=league.names)
+                         nba_schedule_file=None, week1_end=None, merge_allstar=True, team_names=league.names,
+                         standings=load_standings(), as_of=as_of)
     params = SimParams(n_sims=sims, seed=0, streaming=streaming, il_replacement=True, il_min_spell_days=7.0,
                        roster_cap=True)
     return league, sctx.simulator(params).run(league)
@@ -133,7 +137,7 @@ def run_sims(ctx: AuditContext) -> dict | None:
         lf.write_text(git_text(w.sha, ctx.rosters_path))
         pf.write_text(git_text(w.sha, w.proj_path))
         for mode in ("stream", "nostream"):
-            league, res = _sim(lf, pf, ctx.sims, mode == "stream")
+            league, res = _sim(lf, pf, ctx.sims, mode == "stream", w.start)
             out[mode][str(w.week)] = {"sha": w.sha, "proj": w.proj_path, **week_preds(res, w.week, w.matchups),
                                       "warnings": res.warnings[:5]}
             if mode == "stream" and w is ctx.weeks[0]:
@@ -145,7 +149,7 @@ def run_sims(ctx: AuditContext) -> dict | None:
         lf, pf = inp / "rosters_asof.json", inp / "proj_asof.csv"
         lf.write_text(git_text(ctx.asof_sha, ctx.rosters_path))
         pf.write_text(git_text(ctx.asof_sha, ctx.ins_path if git_exists(ctx.asof_sha, ctx.ins_path) else ctx.proj_path))
-        league, res = _sim(lf, pf, ctx.sims, True)
+        league, res = _sim(lf, pf, ctx.sims, True, ctx.through + timedelta(days=1))
         out["asof"] = {"sha": ctx.asof_sha, "table": season_table(res, league)}
     cache.write_text(json.dumps(out, default=float))
     return json.loads(cache.read_text())
@@ -454,7 +458,7 @@ def run(ctx: AuditContext, skip_sim: bool) -> tuple[list[str], list[dict], dict]
         F.append(finding("team.spread_mean_t2", "calibration", "cats", float(np.mean(tz_ ** 2)), np.sqrt(2 / len(tz_)),
                          "team outcomes spread wider than the sim (manager activity not modelled?)", null=1.0))
         md += [f"### Teams vs the post-draft sim (week-1 start `{pd_['sha']}`, streaming on; as-of sim "
-               f"`{preds.get('asof', {}).get('sha', 'n/a')}` is projection-only — banked results not used)",
+               f"`{preds.get('asof', {}).get('sha', 'n/a')}` banks the real category records)",
                md_table(rows, list(rows[0].keys())),
                f"- Mean t² across teams {np.mean(tz_ ** 2):.2f} (1 if the sim's spread is right; ± {np.sqrt(2 / len(tz_)):.2f})."]
     md += ["- Validation details: " + ", ".join(f"W{v['week']} #{v['team']} max|err| {v['max_abs_err']:.0f}"

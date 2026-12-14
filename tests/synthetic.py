@@ -46,3 +46,9 @@ def make_projections(n: int = 260, seed: int = 7) -> pd.DataFrame:
 def write_projections(path: Path, n: int = 260, seed: int = 7) -> Path:
     make_projections(n, seed).to_csv(path, index=False)
     return path
+
+
+def league_schedule_weeks(sched) -> dict:  # noqa: ANN001
+    """A `MatchupSchedule` with a calendar as the league-schedule JSON document."""
+    return {"source": "test", "weeks": [{"week": w.week, "start": w.start.isoformat(), "end": w.end.isoformat(),
+                                         "matchups": [list(p) for p in sched.weeks[w.week]]} for w in sched.calendar]}

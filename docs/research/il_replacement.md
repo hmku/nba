@@ -187,7 +187,7 @@ Reproduce: `python scripts/il_rep/fit_il_rep.py > scripts/il_rep/report_il_rep.j
 - **Symmetry and pairing.** The model applies to every team. It draws no new random numbers: spell intervals come
   from the existing player-keyed draws, so off/on runs are paired with common random numbers.
 - **Not modelled.** IL adds are not deducted from the 6-add budget. Use is about 0.7 per team-week (see the
-  sanity check), and streaming already uses only 3 of the 6 adds (`stream_usage` 0.5, a prior). Not modelled
+  sanity check), and streaming already uses only part of the 6 adds (`stream_usage` 0.22 since season-sim-0.10.0, fitted; 0.5 before). Not modelled
   either: managers who are slow to fill IL slots, a replacement who is better than replacement level, and
   replacements who must match a position.
 

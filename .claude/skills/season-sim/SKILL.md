@@ -53,6 +53,17 @@ for experiments.
   60 s clock unless already prepared before the pick comes up); the live pick loop stays
   `fantasy draft recommend`.
 
+## In season: banked results (season-sim-0.10.0)
+- With `--league-file`, `season` / `matchup` / `compare` (and `fantasy inseason stream|trade|trade-scan|opportunity`) start
+  after the last completed week in `data/manual/league_standings_2026-27.json`: the real category records are added and
+  only the remaining weeks are simulated, so a move counts only for the weeks left. `--no-banked` = old behaviour.
+- Update it on Mondays: `fantasy league standings --write` (reads Muse's Yahoo standings snapshots; rejects any read whose names,
+  totals or weekly matchups do not balance). A missing week is re-simulated, with a warning in `warnings`.
+- A player listed out returns by fitted hazards given his missed games (not a news return date). After Mar 7 (playoffs) the sim warns:
+  finished playoff rounds are not banked, so don't use P(title) then.
+- `weekly_matchups` starts at the current week, simulated in full: mid-week, the week outlook is the lineup plan's, not the sim's.
+- Odds from before 2026-12-14 (0.9.0 and older) ignore results: don't compare them with newer ones.
+
 ## Caveats to state when reporting
 1. **Optimistic for my team**: same projections as the optimizer; opponents drafted by ADP and never
    manage rosters. Prefer relative statements ("dropping X costs ~1.4 pp playoff odds") over absolute

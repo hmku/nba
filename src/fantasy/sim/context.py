@@ -9,6 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from fantasy.league.settings import LeagueSettings
+from fantasy.league.standings import WeekStandings
 from fantasy.model.lines import ProjectionSet
 from fantasy.model.valuation import ValuationParams, compute_values, market_order
 from fantasy.sim.engine import SeasonSimulator, SimParams
@@ -37,10 +38,12 @@ class SimContext:
     calendar: list[FantasyWeek]
     matchups: MatchupSchedule
     warnings: list[str] = field(default_factory=list)
+    as_of: date | None = None  # in season: the day players listed out now have already missed games up to (engine step 2)
+    banked: WeekStandings | None = None  # real category records; `calendar` holds only the weeks after them
 
     def simulator(self, params: SimParams | None = None) -> SeasonSimulator:
         return SeasonSimulator(self.proj.df, self.values, self.replacement, self.settings, self.nba,
-                               self.calendar, self.matchups, params)
+                               self.calendar, self.matchups, params, banked=self.banked, as_of=self.as_of)
 
     def matchup_info(self) -> dict:
         """Where the weekly pairings come from; `assumed_weeks` are round-robin assumptions, not Yahoo's."""
@@ -55,6 +58,7 @@ class SimContext:
         return {"projections_path": self.proj.path, "projections_sha256": self.proj.sha256,
                 "nba_schedule_source": self.nba.source, "matchup_schedule_source": self.matchups.source,
                 "matchup_assumed_weeks": list(self.matchups.assumed_weeks),
+                "banked_standings": self.banked.to_json() if self.banked else None,
                 "calendar": [{"week": w.week, "start": w.start.isoformat(), "end": w.end.isoformat()}
                              for w in self.calendar]}
 
@@ -71,7 +75,11 @@ def build_context(
     playoff_weeks: list[int] | None = None,
     val_params: ValuationParams | None = None,
     team_names: dict[int, str] | None = None,
+    standings: list[WeekStandings] | None = None,
+    as_of: date | None = None,
 ) -> SimContext:
+    """`standings` (fantasy.league.standings.load_standings): start after the last stored week that ended before `as_of`
+    (default today), with those category records banked. Without it the whole season is simulated (draft tools)."""
     warnings: list[str] = []
     values, _, replacement = compute_values(proj, settings, val_params)
     if nba is None:
@@ -118,5 +126,21 @@ def build_context(
         warnings.append(
             f"Playoff weeks {list(playoff_weeks or settings.playoff_weeks)} and the week calendar are unverified "
             f"(weeks {calendar[0].start}..{calendar[-1].end}); load Yahoo's schedule with --schedule after the draft.")
+    banked, day = None, as_of or date.today()
+    if standings:
+        over = [w.week for w in calendar if w.end < day and w.week < first_po]
+        banked = next((s for s in sorted(standings, key=lambda s: -s.week) if s.week in over), None)
+        if banked is not None and set(banked.records) != set(team_ids):
+            raise ValueError(f"standings teams {sorted(banked.records)} are not the league's teams {sorted(team_ids)}")
+        have = banked.week if banked else 0
+        if over and max(over) > have:
+            warnings.append(f"standings file ends at week {have} but week {max(over)} is over: weeks {have + 1}-{max(over)} are "
+                            "re-simulated (run `fantasy league standings --write`)")
+        calendar = [w for w in calendar if w.week > have]
+        done_po = [w.week for w in calendar if w.week >= first_po and w.end < day]
+        if done_po:
+            warnings.append(f"playoff week(s) {done_po} are over but the simulator cannot bank playoff results: it re-plays the "
+                            "whole bracket, so P(title) and the value of a move are WRONG for this date; do not quote or act on them")
     return SimContext(proj=proj, settings=settings, values=values, replacement=replacement,
-                      market=market_order(values), nba=nba, calendar=calendar, matchups=matchups, warnings=warnings)
+                      market=market_order(values), nba=nba, calendar=calendar, matchups=matchups, warnings=warnings,
+                      banked=banked, as_of=day if standings else None)

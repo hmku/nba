@@ -45,7 +45,7 @@ def main() -> None:
     for i, m in enumerate(moves):
         lf = league_file(m["premove_snapshot"], Path(a.out).with_name(f"premove_{i}.json"))
         for label, proj in m["projections"].items():
-            st = _setup(True, None, lf, False, "market", 0, None, None, Path(proj), None, True, None, None)
+            st = _setup(True, None, lf, False, "market", 0, None, None, Path(proj), None, True, None, None, True)
             alt = st.league.copy()
             t = int(m["slot"])
             for side, adds, drops in m["sides"]:  # [(slot, [adds], [drops])...]

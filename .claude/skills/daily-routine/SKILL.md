@@ -126,6 +126,9 @@ is interested in X; details private"). A thread message
    labels: scores/stats observed; over/under z = model (fitted noise, under-states weekly variance ~15-45% for PTS/FGA/REB);
    expected games = prior-based estimate. Schema: `docs/research/dashboard_data.md` §8.
    Finish with `fantasy review backlog --json` = `[]`; if not (e.g. Yahoo read failed), say so in the log.
+   - **Bank the week** (season-sim-0.10.0): `fantasy league standings --write` (Muse's Yahoo standings, checked; add `--rest` in
+     the cloud) and commit `data/manual/league_standings_2026-27.json`. If it warns that the finished week is missing, the next
+     run retries; until then the sim re-plays that week and says so. Run it before any season sim or `inseason` tool.
 
 ## 2. THINK
 - Lineup: `fantasy lineup plan --date $D --week --save --json` (`--save` stores the plan for the dashboard's Lineup tab; `saved.run_id` = lp-…; a re-run after `--locked`/news saves a new version only if content changed; when you set a future day in advance, also `fantasy lineup plan --date <that day> --save --current-slots <file.json>` — a PATH to `{player_id: slot}` read from that day's Yahoo page, not inline JSON (inline crashed with "File name too long", 2026-11-24); without it the plan exits `stale_capture`) (lineup-0.3.0: exact position-aware assignment, matchup-weighted

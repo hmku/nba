@@ -58,3 +58,22 @@ NOISE_CORR = [
 ]
 
 IL_REP_AVAILABILITY = 0.84  # fitted, docs/research/il_replacement.md "Fit of il_rep_availability"
+
+# Net extra games per team-week beyond the roster itself (season-sim-0.10.0, T-024), as a share of adds_per_week x
+# games_per_add per 7 days. FITTED on 84 team-weeks of league 44495, weeks 1-7 of 2026-27: the value that closes the gap between
+# simulated and counted games: 0.22 (0.19 on weeks 1-3, 0.24 on weeks 4-7; SE ~0.06 by week). Not a pure streaming rate:
+# it absorbs missed lineup days and availability errors, so refit it when either changes (the 0.5 prior was 3.8 +- 0.4
+# games too high). scripts/sim_calibration/banked_backtest.py; docs/research/season_simulator.md "Banked results".
+STREAM_USAGE = 0.22
+
+# Return of a player who is listed out (season-sim-0.10.0, engine `_current_absence_days`): P(back at his team's k-th game from
+# today | not back before), rows = team games missed in a row so far (RETURN_STREAKS, lower bounds), columns = k
+# (RETURN_GAMES, lower bounds). FITTED on 1,917 player-mornings (183 players, 2026-10-24..12-13; SE 0.02-0.03), scripts/sim_calibration/listed_out_return.py.
+RETURN_STREAKS = (0, 2, 3, 8)
+RETURN_GAMES = (1, 2, 3, 6, 11)
+RETURN_HAZARD: tuple[tuple[float, ...], ...] = (
+    (0.230, 0.229, 0.108, 0.090, 0.048),
+    (0.116, 0.090, 0.089, 0.109, 0.031),
+    (0.115, 0.105, 0.114, 0.077, 0.035),
+    (0.061, 0.055, 0.047, 0.035, 0.019),
+)

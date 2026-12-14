@@ -277,6 +277,7 @@ def build_season_fn(cands: list[dict], window_raw: pd.DataFrame, base_raw: pd.Da
     from fantasy.inseason.opportunity import stint_end_day
     from fantasy.inseason.possim import make_sim
     from fantasy.inseason.streamscan import make_stream_season_eval
+    from fantasy.league.standings import load_standings
     from fantasy.sim.context import build_context
 
     if season_sims <= 0:
@@ -295,7 +296,9 @@ def build_season_fn(cands: list[dict], window_raw: pd.DataFrame, base_raw: pd.Da
         sets["market"] = _as_projset(mk, "opportunity-window-market")
     else:
         warnings.append(f"market projections {market_csv} not found: the chain verdict uses the blend set only")
-    ctxs = {k: build_context(v, settings, lg.team_ids, schedule_file=sched, nba=nba) for k, v in sets.items()}
+    banked = load_standings()
+    ctxs = {k: build_context(v, settings, lg.team_ids, schedule_file=sched, nba=nba, standings=banked, as_of=d0)
+            for k, v in sets.items()}
     sims = {k: make_sim(c, season_sims, seed) for k, c in ctxs.items()}
     bases = {k: s.run(lg) for k, s in sims.items()}
     fa_list = list(fas.values())

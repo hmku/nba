@@ -80,7 +80,8 @@ target season; manual overrides can't be replayed, so backtest the baseline only
 - **After every merged model change, refresh everything downstream (user requirement, 2026-10-24)** — before telling
   the user it's done: (1) rebuild projections (`fantasy data build-projections` if the preseason side changed, then
   `fantasy data update-projections`); (2) re-simulate the rest of the season (`fantasy sim season --league-file
-  data/manual/league_rosters_2026-27.json --sims 12000 --scenario "<model change>: actual rosters <date>" --json`);
+  data/manual/league_rosters_2026-27.json --sims 12000 --scenario "post-draft: actual rosters <date>" --json`;
+  the label must start like that: the dashboard skips any other scenario (2026-12-14: a "<model change>: ..." label left the old odds up));
   (3) re-simulate the rest of this week (`fantasy lineup plan --date <today ET> --week --save --json`, on today's
   roster/matchup capture — re-capture first if stale); (4) check the dashboard shows the new runs (League / This week /
   Lineup tabs; `cd web && node scripts/league-state.mjs` if league state changed), and report old → new P(playoffs),
@@ -93,6 +94,9 @@ target season; manual overrides can't be replayed, so backtest the baseline only
   players) and check residuals for every such group; gp-ols-0.1 silently extrapolated to them (−9.5 games).
 - **Censored targets**: outcomes that need future data to be observed (a 0-game season counts only once the player returns)
   are missing from the newest seasons; don't calibrate on them and caveat their bias numbers.
+- **Changing a window moves every anchor in it** (2026-12-14): starting the sim at today instead of opening night turned a one-game absence into
+  weeks out. The week-level Brier backtest did not catch it; a table of simulated vs actual by subgroup (listed out by games missed) did.
+  After any change to the calendar, horizon or status logic, check that table (`scripts/sim_calibration/`).
 - **Selection honesty**: if the specification was chosen on residuals that include the test years, only the coefficients are
   out of sample; say so and quote a deflated gain.
 - Percent categories stay makes/attempts based; never average percentages.

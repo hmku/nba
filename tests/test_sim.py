@@ -256,7 +256,8 @@ def test_streaming_adds_games(ctx):
     on = ctx.simulator(_params(n_sims=100)).run(lg)
     off = ctx.simulator(_params(n_sims=100, streaming=False)).run(lg)
     assert on.games.mean() > off.games.mean()
-    assert on.stream_games.max() <= 6 + 1e-6
+    days = max(len(w.days()) for w in on.weeks)
+    assert on.stream_games.max() <= on.params["stream_cap_games_per_week"] * days / 7 + 1e-4
 
 
 def test_injury_spells_miss_whole_weeks(ctx):
@@ -553,7 +554,8 @@ def test_il_replacement_adds_games_only_during_long_spells(ctx):
     on = sim.run(lg)
     assert on.il_games.sum() > 0
     assert (on.games >= off.games - 1e-4).all()  # IL fills open slots; streaming is still capped
-    assert on.stream_games.max() <= 6 + 1e-6
+    days = max(len(w.days()) for w in on.weeks)
+    assert on.stream_games.max() <= on.params["stream_cap_games_per_week"] * days / 7 + 1e-4
     # independently: recorded spells are >= the threshold and the player is never healthy inside them
     pids = list(dict.fromkeys(p for t in lg.team_ids for p in lg.rosters[t]))
     arr = sim._player_arrays(pids)
@@ -607,7 +609,7 @@ def test_il_replacement_position_aware(ctx):
 def test_il_replacement_is_default_since_0_6_0():
     from fantasy.sim import SIM_VERSION
     assert SimParams().il_replacement is True
-    assert SIM_VERSION == "season-sim-0.9.0"
+    assert SIM_VERSION == "season-sim-0.10.0"
 
 
 # ---------------------------------------------------------------- roster cap (season-sim-0.8.0)

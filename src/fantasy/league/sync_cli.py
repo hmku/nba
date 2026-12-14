@@ -220,5 +220,6 @@ def import_capture(
     emit({"ok": True, "kind": kind, "out": str(dest), **summary}, as_json, f"wrote {dest}: {summary}")
 
 
-# registers `league score` on `app`
+# registers `league score` and `league standings` on `app`
 from fantasy.league import matchup_cli as _matchup_cli  # noqa: E402,F401
+from fantasy.league import standings_cli as _standings_cli  # noqa: E402,F401

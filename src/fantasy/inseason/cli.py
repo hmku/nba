@@ -77,9 +77,10 @@ def _stale_vs_inseason(path: Path, blend_path: str | Path) -> bool:
 
 
 def _proj_sets(ctx, st, lg, sched, market: Path | None, stress: Path | None, no_alt: bool,
-               warnings: list[str]) -> tuple[dict, dict]:
+               warnings: list[str], as_of: date) -> tuple[dict, dict]:
     """{name: SimContext} for blend (= ctx) + market + stress (when the files exist), and their input info."""
     from fantasy.data.provenance import REPO_ROOT
+    from fantasy.league.standings import load_standings
     from fantasy.model.lines import load_projections
     from fantasy.sim.context import build_context
 
@@ -107,7 +108,8 @@ def _proj_sets(ctx, st, lg, sched, market: Path | None, stress: Path | None, no_
                 warnings.append(f"stress projections {path} were built from the preseason base while the blend is "
                                 "in-season: reported as 'stress_preseason' (sensitivity only), excluded from the "
                                 "'helps under every set' rule")
-            out[name] = build_context(pr, st, lg.team_ids, schedule_file=sched, nba=ctx.nba)
+            out[name] = build_context(pr, st, lg.team_ids, schedule_file=sched, nba=ctx.nba, standings=load_standings(),
+                                      as_of=as_of)
             info[name] = {"path": str(path), "sha256": pr.sha256}
         else:
             warnings.append(f"{name} projections {path} not found (`fantasy data alt-projections {recipe} --out "
@@ -211,6 +213,7 @@ def stream_cmd(
     from fantasy.inseason.freeagents import load_free_agents, realistic_refills
     from fantasy.inseason.streamscan import StreamParams, scan_streams
     from fantasy.league.settings import load_settings
+    from fantasy.league.standings import load_standings
     from fantasy.lineup.cli import LEAGUE_FILE, YAHOO_DIR, newest_capture
     from fantasy.lineup.plan import generic_per_game_values
     from fantasy.lineup.players import load_team
@@ -254,7 +257,7 @@ def stream_cmd(
     fas, w3 = load_free_agents(Path(fa_path), d0)
     taken = {p for ps in lg.rosters.values() for p in ps}
     fas = [f for f in fas if f.player_id not in taken]
-    ctx = build_context(proj, st, lg.team_ids, schedule_file=sched, nba=nba)
+    ctx = build_context(proj, st, lg.team_ids, schedule_file=sched, nba=nba, standings=load_standings(), as_of=d0)
     drops = None
     if drop.strip():
         from fantasy.draft.names import NameResolutionError, resolve_player
@@ -275,7 +278,7 @@ def stream_cmd(
         from fantasy.inseason.possim import make_sim
         from fantasy.inseason.streamscan import make_stream_season_eval
 
-        ctxs, sets_info = _proj_sets(ctx, st, lg, sched, market_projections, stress_projections, no_alt, pre_warn)
+        ctxs, sets_info = _proj_sets(ctx, st, lg, sched, market_projections, stress_projections, no_alt, pre_warn, d0)
         chain_pool = [p for p in realistic_refills(fas, ctx.values["value"].to_dict()) if p not in taken]
         season_eval = make_stream_season_eval({k: make_sim(c, season_sims, seed) for k, c in ctxs.items()}, lg, me_id,
                                               chain_pool, fw.end, chain_k, stint_days,
@@ -416,6 +419,7 @@ TRADE_LABELS = {
 def _trade_inputs(league_file: Path | None, schedule: Path | None, projections: Path | None, free_agents: Path | None,
                   day: str, market: Path | None, stress: Path | None, no_alt: bool) -> dict:
     from fantasy.league.settings import load_settings
+    from fantasy.league.standings import load_standings
     from fantasy.lineup.cli import LEAGUE_FILE, YAHOO_DIR
     from fantasy.model.lines import load_projections
     from fantasy.sim.context import build_context
@@ -427,10 +431,10 @@ def _trade_inputs(league_file: Path | None, schedule: Path | None, projections: 
     st = load_settings().model_copy(update={"num_teams": len(lg.rosters)})
     sched = schedule or LEAGUE_SCHEDULE_PATH
     proj = load_projections(projections)
-    ctx = build_context(proj, st, lg.team_ids, schedule_file=sched)
-    warnings = list(ctx.warnings)
-    ctxs, info = _proj_sets(ctx, st, lg, sched, market, stress, no_alt, warnings)
     d0 = date.fromisoformat(day) if day else date.today()
+    ctx = build_context(proj, st, lg.team_ids, schedule_file=sched, standings=load_standings(), as_of=d0)
+    warnings = list(ctx.warnings)
+    ctxs, info = _proj_sets(ctx, st, lg, sched, market, stress, no_alt, warnings, d0)
     fa_path: Path | None = free_agents or next(iter(sorted(YAHOO_DIR.glob("free_agents_*.json"), reverse=True)), None)
     taken = {p for ps in lg.rosters.values() for p in ps}
     pools = {k: _fa_pool(fa_path, d0, c.values, taken, warnings if k == "blend" else []) for k, c in ctxs.items()}
