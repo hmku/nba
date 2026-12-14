@@ -221,3 +221,27 @@ def test_injury_feed_age_window(tmp_path, monkeypatch):
     assert feed is not None and feed.set_index("player_id").loc["p-one", "status"] == "out"
     assert I.load_injury_feed("2026-11-10")[0] is None  # stale
     assert I.load_injury_feed("2026-10-30")[0] is None  # fetched after as_of: would leak the future
+
+
+def test_still_out_overlay(tmp_path, monkeypatch):
+    """A player the feed dropped (G League rehab assignment) stays out until the overlay expires; a feed row wins."""
+    import json
+
+    import fantasy.model.projections as P
+    from fantasy.data import provenance
+
+    (tmp_path / "espn").mkdir()
+    (tmp_path / "espn" / "injuries.json").write_text(json.dumps({"injuries": [{"displayName": "AAA", "injuries": [
+        {"athlete": {"displayName": "P One", "team": {"abbreviation": "AAA"}}, "status": "Day-To-Day",
+         "details": {"type": "Ankle"}, "date": "2026-12-01T00:00Z", "shortComment": "gtd"}]}]}))
+    (tmp_path / I.STILL_OUT_FILE).write_text(
+        "# comment\nname,status,injury_note,until,source\nP One,out,x,2026-12-10,s\nP Two,out,\"knee, rehab\",2026-12-02,s\n")
+    monkeypatch.setattr(provenance, "RAW_DIR", tmp_path)
+    monkeypatch.setattr(P, "MANUAL_DIR", tmp_path)
+    monkeypatch.setattr(provenance, "read_provenance", lambda p: {"fetched_at": "2026-12-02T10:00:00Z"})
+    feed, note = I.load_injury_feed("2026-12-02")
+    st = feed.set_index("player_id")["status"]
+    assert st["p-two"] == "out" and st["p-one"] != "out" and len(feed) == 2
+    assert "p-two" in note and "p-one" not in note
+    feed, note = I.load_injury_feed("2026-12-03")  # expired
+    assert list(feed["player_id"]) == ["p-one"] and "overlay" not in note

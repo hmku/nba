@@ -214,6 +214,14 @@ is interested in X; details private"). A thread message
   a Q in IL, evaluate drop pairs only. Moving him out of IL (into an empty or idle slot) is a lineup move within the
   standing authorisation. Also: an approved add sits unexecuted until the next run (Shead, approved 20:53 ET 10-31, was
   taken at 02:09 ET), so since autonomy a tip-off run executes a `helps` add itself instead of asking.
+- **A blank tag on an IL player is not a clearance (learned 2026-12-14):** Yahoo AND ESPN's feed both dropped Leonard's O
+  when Toronto put him on a G League rehab assignment, although he was still 1-2+ weeks away. Read his latest news
+  (ESPN/Rotowire items, Yahoo player news) before dropping anyone for him. Still out → add a dated row to
+  `data/manual/still_out_2026_27.csv` (`until` = day before the earliest reported return), re-run
+  `fantasy data update-projections`, then plan/stream/sim as usual: the planner keeps him in IL as O with a warning.
+  Without the row the projections call him healthy, the sim spreads his missed games over the season (P(title) 14.8 % vs
+  21.4 % in the same 2,000-sim stream baseline) and dropping him looks neutral instead of −5 pp. While untagged in IL
+  Yahoo probably blocks adds (#845, as for Q/P). Each run: re-check every row; delete it once he is cleared.
 - **Yahoo ids in payloads** (approvals, txns) are copied from today's capture or the player's `href` on Yahoo, never typed
   from memory (2026-10-24: a Champagnie approval got Jalen Williams's id 6702; had to file a corrected one).
 - Streams/trades: `fantasy inseason stream|trade|trade-scan` (inseason-0.3.0, quant-reviewed): realistic chain (stream stint then k-th FA), base includes the best free move, realistic refill, schedule-neutral delta, three projection sets (blend/market/stress), seed-averaged. Present only `helps` verdicts as recommendations; `speculative` = mention as an idea.

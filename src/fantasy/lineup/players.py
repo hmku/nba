@@ -168,6 +168,12 @@ def roster_from_records(
                             f"using projections ({'|'.join(pos)}, {team}) -- check eligibility on Yahoo")
         status = normalize_status(r["status"]) if "status" in r else (
             normalize_status(row["status"]) if row is not None else None)
+        if status is None and r.get("slot") == "IL" and row is not None and "status" in row.index:
+            feed = normalize_status(row["status"])
+            if feed in IL_TAGS:  # Yahoo blanks the tag on a G League rehab assignment; he is still out
+                status = feed
+                warnings.append(f"{pid}: in IL with no Yahoo tag but the projections say {row['status']}: planned as "
+                                f"{feed} (stays in IL). Yahoo refuses adds while he is untagged in IL")
         out.append(RosterPlayer(
             player_id=pid, name=str(r.get("name") or (row["name"] if row is not None else pid)), positions=pos,
             team=team, status=status, slot=r.get("slot"), gp=float(row["gp"]) if row is not None else 0.0,

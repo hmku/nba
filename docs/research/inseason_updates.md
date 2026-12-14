@@ -100,6 +100,8 @@ not comparable in level — fewer remaining games now.)
   out/gtd is cleared once he has played. `playoff_mult` is renormalised to the remaining calendar (same
   playoff/other-week ratio, decoded with the consumers' 3/20 share). `gp_sd` floored at 0.5. ESPN rows whose names map
   to one `player_id` from several ESPN ids are warned about and deduplicated to one row per game.
+  Since 2026-12-14 `data/manual/still_out_2026_27.csv` adds dated rows for injured players the feed dropped (G League
+  rehab assignment; Leonard): a feed row wins, rows expire after `until`. Data overlay, no model version change.
 
 ## 2. Per-game stats (fitted)
 **Minutes (since `ros-proj-0.5.0`):** projected mpg comes from the recency-weighted minutes model

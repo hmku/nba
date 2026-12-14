@@ -584,6 +584,9 @@ def _sha(path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+STILL_OUT_FILE = "still_out_2026_27.csv"
+
+
 def load_injury_feed(as_of: str) -> tuple[pd.DataFrame | None, str]:
     """Current ESPN injury report (`fantasy data fetch-injuries`) as (player_id, status, injury_note), or None when it
     is missing or older than INJURY_FEED_MAX_AGE_DAYS before `as_of`; plus a note for the meta.
@@ -614,9 +617,28 @@ def load_injury_feed(as_of: str) -> tuple[pd.DataFrame | None, str]:
     inj = parse_espn(path)
     if inj.empty:
         return inj.assign(status=[], injury_note=[]), f"injury feed {fetched}: empty"
+    still = load_still_out(as_of)
     inj["status"] = [model_status(a, b) for a, b in zip(inj["status"], inj["fantasy_status"], strict=True)]
     inj["injury_note"] = (inj["injury"].astype(str) + ": " + inj["comment"].astype(str).str[:120]).str.strip(": ")
-    return inj[["player_id", "status", "injury_note"]], f"injury feed fetched {fetched}"
+    feed, note = inj[["player_id", "status", "injury_note"]], f"injury feed fetched {fetched}"
+    still = still[~still["player_id"].isin(feed["player_id"])]  # the feed's own row wins
+    if not still.empty:
+        feed = pd.concat([feed, still], ignore_index=True)
+        note += f"; still out by manual overlay ({STILL_OUT_FILE}): {', '.join(still['player_id'])}"
+    return feed, note
+
+
+def load_still_out(as_of: str) -> pd.DataFrame:
+    """Manual overlay (player_id, status, injury_note) of injured players the ESPN feed dropped, active while
+    `as_of` <= `until`. ESPN and Yahoo blank a player on a G League rehab assignment (Leonard, 2026-12-14); read as
+    "healthy", his missed games get spread over the whole season in the simulator instead of one current spell."""
+    from fantasy.model.projections import load_manual
+
+    df = load_manual(STILL_OUT_FILE)
+    cols = ["player_id", "status", "injury_note"]
+    if df.empty or "until" not in df.columns:
+        return pd.DataFrame(columns=cols)
+    return df.loc[df["until"].str.strip() >= as_of, cols].reset_index(drop=True)
 
 
 def playoff_share_remaining(as_of: str) -> tuple[float, float]:
