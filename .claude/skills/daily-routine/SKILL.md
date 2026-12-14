@@ -354,7 +354,7 @@ Injury news for Q/GTD players often lands 30-90 min before tip-off, after the mo
    ET). Players whose game has started are locked on Yahoo: list their ids for `--locked` (OUR player ids, e.g. `kelel-ware`, not Yahoo ids — 10274 errored 2026-11-21), just report them.
 3. READ: `fantasy data fetch-injuries --json`, plus each not-yet-started game's ESPN injury list
    (`.../nba/summary?event=<id>`); re-capture rosters per §1.1 (`--record-lineup`; tags change in the afternoon; save as
-   `league_rosters_${D}T<HHMM>Z.json`). **Do not re-capture the matchup** once any of today's games has started (a
+   `league_rosters_$(date -u +%FT%H%MZ).json` — UTC date AND time: after 19:00 ET the UTC date is tomorrow's; `${D}T0157Z` overwrote the previous night's late capture, 2026-12-13). **Do not re-capture the matchup** once any of today's games has started (a
    same-day read counts started games as banked AND remaining — `banked_checks`); the morning read stays the banked total.
    Skip §1.2-1.6 unless the FA trigger (step 8) fires.
 4. THINK: §2 lineup plan with `--locked <ids>` and `--save`. Rule: a player ruled Out must not occupy a starting slot if a
@@ -365,7 +365,7 @@ Injury news for Q/GTD players often lands 30-90 min before tip-off, after the mo
 6. A Q player whose news will only come after this run (e.g. a 22:00 tip, no report yet): say so with the exact deadline
    (his team's tip-off, ET) in the log and the final message; the next window re-checks.
 7. LOG: append a ≤ 8-line section with the window's heading (ran HH:MM–HH:MM, news found, changes + verification, open
-   risks), §5 end/commit (paths: `docs/daily/$D.md`, `data/raw/yahoo/league_rosters_${D}T*Z.json`). Final message ≤ 5
+   risks), §5 end/commit (paths: `docs/daily/$D.md`, the new `data/raw/yahoo/league_rosters_*Z.json`). Final message ≤ 5
    lines: changes (verified or not), who was ruled in/out, anything still undecided with its deadline.
 8. FA trigger (early and weekend windows only; not late — too little time and the user is likely asleep): only if (a) one
    of my starters is newly Out and no bench player with a not-yet-started game can replace him, or (b) a ≥ 28-mpg player
