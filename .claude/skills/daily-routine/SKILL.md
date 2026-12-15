@@ -177,7 +177,9 @@ is interested in X; details private"). A thread message
   (`--date <tomorrow> --save --current-slots <file>` from that day's Yahoo page, §3 procedure); the next run re-plans it.
   **Editing a future day also rewrites later days not set on their own (2026-12-13):** setting Mon 12-14 copied its slots onto
   Tue 12-15 and benched Jokić/Champagnie on a game day. After setting tomorrow, re-read the day after; if it now differs from
-  its own plan, plan and set that day too (last edited day = latest date).
+  its own plan, plan and set that day too (last edited day = latest date). In practice this cascades to Sunday
+  (2026-12-15: Wed..Sun each needed 2-3 swaps after setting Wed, ~20 min); stop at the week's last day and say in the log
+  that next Monday still carries Sunday's copy.
 - Adds/drops/streams: candidates from the FA capture; evaluate each with paired simulations
   (`fantasy sim compare --league-file data/manual/league_rosters_2026-27.json --add <fa> --drop <mine> --json`: `delta` ± `delta_se`; |delta| < 2·SE = noise; without `--league-file` it uses draft-time rosters and refuses FAs a team drafted then dropped, e.g. Hartenstein 2026-10-26) and, `fantasy inseason stream`
   (below).
