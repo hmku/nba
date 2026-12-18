@@ -1,0 +1,33 @@
+{
+ "summary": {
+  "type": "add_drop",
+  "title": "Wiggins to IL; open spot left empty for now",
+  "status": "idea",
+  "headline": "Aaron Wiggins is out Saturday (Achilles), so he moved to IL. One active spot and the F slot on Sat/Sun are open.",
+  "week": 8,
+  "verdict": "No add made: our season test does not clear any free agent. Kispert or Dort is the idea for Sat/Sun.",
+  "requires_user_yes": false,
+  "metrics": [
+   {"label": "Week 8 gain, Kispert (Sat + Sun)", "value": 0.35, "se": 0.01, "unit": "cats", "evidence": "simulated", "key": true},
+   {"label": "P(title) change, Kispert in open spot", "value": -0.028, "se": 0.0075, "unit": "prob", "evidence": "simulated", "key": true},
+   {"label": "Exp. cats won week 8, no add", "value": 4.91, "se": 0.01, "unit": "cats", "evidence": "simulated", "key": true}
+  ],
+  "risks": [
+   "Wiggins could return Sunday; moving him back would then need the open spot.",
+   "If the spot stays empty, the F slot scores nothing on Sat and Sun."
+  ],
+  "links": [{"label": "Daily log", "path": "docs/daily/2026-12-18.md"}],
+  "rationale": [
+   "- Kispert and Dort (ATL) each play Sat and Sun and would fill the empty F slot.",
+   "- The title-odds drop assumes a follow-up add after the weekend; if a replacement-level player follows instead, the change is +0.1 ± 0.4 pp.",
+   "- The morning run re-checks this before Saturday's ORL@ATL tip (19:00 ET)."
+  ],
+  "why_now": {
+   "before": "This morning Wiggins was Q and due to start Sat and Sun, so there was no open spot.",
+   "changed": [{"text": "Wiggins ruled out for Saturday (Brad Rowland via ESPN, 12-18); Yahoo tag Q to O.", "kind": "news"}],
+   "evidence": ["Week 8 gain, Kispert (Sat + Sun)"]
+  }
+ },
+ "params": {"lineup_plan": "lp-2026-12-18-c38dfa486e39", "txn": "txn-6b8d4d8f1a994335878e728375ee2f2e"},
+ "inputs": {"league_file": "data/manual/league_rosters_2026-27.json", "free_agents": "data/raw/yahoo/free_agents_2026-12-18T2332Z.json", "stream": "data/processed/verdicts/stream_2026-12-18T2332Z.json"}
+}
