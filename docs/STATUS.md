@@ -30,11 +30,11 @@ and verifies lineups (pre-authorised), executes tool-recommended adds/drops with
 0. **Autonomy (2026-10-31, user decision):** adds/drops/claims need no approval any more (trades still do) — agents execute tool-recommended moves in a live run and report them in the Inbox (`policy.AUTONOMY_ON`, CLAUDE.md safety rules, daily-routine §4).
 1. Daily: scheduled task `fantasy-daily` (07:00 ET; first unattended run 2026-10-20) + tip-off checks (daily-routine §6). Watch its logs (`docs/daily/`) and fix friction.
 2. **Roster (2026-11-29):** waiver claim won 11-29: +Aaron Wiggins −Reed Sheppard (ΔP(title) +1.42 ± 0.19 pp, 3 × 8,000
-   paired sims, simulated; `docs/daily/2026-11-27.md`). Leonard O in IL (2-3 more weeks per
-   Shams 12-09; his return forces a drop). Week 5 won 5-4; week 6 won 7-2 vs Jeffrey's Great Team (review `wr-w6-028ef18955a3`). Week 7 = two weeks
+   paired sims, simulated; `docs/daily/2026-11-27.md`). Leonard O in IL: knee surgery, out until at least the All-Star break
+   (Marc Stein via Rotowire 12-17; ESPN return date 2027-02-26); his return forces a drop. Week 5 won 5-4; week 6 won 7-2 vs Jeffrey's Great Team (review `wr-w6-028ef18955a3`). Week 7 = two weeks
    (Nov 30–Dec 13) vs Yes it's a mess: won 7-2 (review `wr-w7-f42f3024572a`). Week 8 (Dec 14-20) vs Haagen Daz Center:
-   5.51 ± 0.01 exp. cats (12-14, simulated). Leonard's Yahoo/ESPN tag went blank 12-14 (G League assignment) but he is not
-   cleared: keep him in IL, see `data/manual/still_out_2026_27.csv` (expires 12-21; delete when cleared, then choose the drop). Mon 12-14 + Tue 12-15 lineups set in advance. No daily run on the mornings of 12-08..12-10
+   5.51 ± 0.01 exp. cats (12-14, simulated). Leonard's fallback
+   row in `data/manual/still_out_2026_27.csv` now runs to 2027-02-25: keep him in IL until cleared. Mon 12-14 + Tue 12-15 lineups set in advance. No daily run on the mornings of 12-08..12-10
    (`sign_in_required`, USER_TODO); each morning run now also sets tomorrow's lineup (daily-routine §2). NBA schedule
    refetched 12-03 and 12-10 (Cup-week games are added late); the games-count gap vs Yahoo's strip is still T-032.
    Ratio bench 12-13 expired without a yes. Season sim: see Latest run above.

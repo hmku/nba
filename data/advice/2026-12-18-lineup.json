@@ -1,0 +1,82 @@
+{
+ "summary": {
+  "type": "lineup",
+  "title": "Fri 12-18: lineup already right; Leonard out until February",
+  "status": "done",
+  "headline": "Leonard (knee surgery) is out until at least the All-Star break. Yahoo matches our plan; 10 starters play tonight.",
+  "week": 8,
+  "verdict": "No change needed: Leonard stays in IL. No free agent helps; the best adds cost title odds.",
+  "requires_user_yes": false,
+  "metrics": [
+   {
+    "label": "Exp. cats won week 8",
+    "value": 4.75,
+    "unit": "cats",
+    "evidence": "simulated",
+    "key": true,
+    "se": 0.01
+   },
+   {
+    "label": "P(playoffs)",
+    "value": 0.96,
+    "se": 0.002,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   },
+   {
+    "label": "P(title)",
+    "value": 0.225,
+    "se": 0.004,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   }
+  ],
+  "risks": [
+   "A. Wiggins (Achilles, Q) starts Sat and Sun; no bench player has a game either day, so no swap exists if he sits.",
+   "Our sim brings Leonard back too early; with him removed, title odds are 21.5% instead of 22.5%.",
+   "FG% and TO are nearly lost this week (2% and 0% to win)."
+  ],
+  "links": [
+   {
+    "label": "Daily log",
+    "path": "docs/daily/2026-12-18.md"
+   }
+  ],
+  "rationale": [
+   "- Leonard sits in an IL slot, so keeping him costs nothing; dropping him would not open an active spot.",
+   "- John Collins (off waivers today) for Queen: title odds -1.5 ± 0.6 pp; for Wiggins -1.2 ± 0.5 pp (simulated).",
+   "- Without Leonard on the roster the Collins verdicts are the same."
+  ],
+  "why_now": {
+   "before": "Thu 12-17: 4-5, 5.23 exp. cats; Leonard expected back around 12-22.",
+   "changed": [
+    {
+     "text": "Leonard had arthroscopic knee surgery (Marc Stein via Rotowire, 12-17).",
+     "kind": "news"
+    },
+    {
+     "text": "Wiggins left Thursday's game with Achilles tendinitis.",
+     "kind": "news"
+    },
+    {
+     "text": "Thursday's games: BLK now ours, PTS slipped to 334-339; exp. cats down to 4.75.",
+     "kind": "league"
+    }
+   ],
+   "evidence": [
+    "Exp. cats won week 8"
+   ]
+  }
+ },
+ "params": {
+  "lineup_plan": "lp-2026-12-18-d6f056377cd8",
+  "matchup_score": "ms-w8-2026-12-18-8234602ba4ce",
+  "season_sim": "sim-20261218121512-1190a8"
+ },
+ "inputs": {
+  "league_file": "data/manual/league_rosters_2026-27.json",
+  "free_agents": "data/raw/yahoo/free_agents_2026-12-18.json"
+ }
+}
