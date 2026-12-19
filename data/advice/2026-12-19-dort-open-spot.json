@@ -1,0 +1,75 @@
+{
+ "summary": {
+  "type": "add_drop",
+  "title": "Idea: add Dort to the empty slot before 19:00 ET",
+  "status": "idea",
+  "headline": "Luguentz Dort (free agent, ATL) plays Sat and Sun and would fill our empty forward slot. No drop needed.",
+  "week": 8,
+  "verdict": "Not executed: he helps this week, but the season effect is within noise, so our rule does not recommend it. Your call.",
+  "requires_user_yes": true,
+  "metrics": [
+   {
+    "label": "Week 8 gain, Dort (2 games)",
+    "value": 0.46,
+    "se": 0.01,
+    "unit": "cats",
+    "evidence": "simulated",
+    "key": true
+   },
+   {
+    "label": "P(title) change",
+    "value": 0.0035,
+    "se": 0.0036,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   },
+   {
+    "label": "P(playoffs) change",
+    "value": 0.0,
+    "se": 0.0025,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   }
+  ],
+  "risks": [
+   "If Wiggins is cleared, he needs the open spot, so Dort would be dropped.",
+   "Uses 1 of 6 weekly adds (0 used)."
+  ],
+  "links": [
+   {
+    "label": "Daily log",
+    "path": "docs/daily/2026-12-19.md"
+   }
+  ],
+  "rationale": [
+   "- The slot scores nothing on Sat and Sun if left empty.",
+   "- The season figures assume he is swapped for another free agent after Sunday."
+  ],
+  "why_now": {
+   "before": "Until Fri evening Wiggins was due to start both days.",
+   "changed": [
+    {
+     "text": "Wiggins was ruled out for Saturday and moved to IL, opening a spot.",
+     "kind": "news"
+    },
+    {
+     "text": "We now trail 4-5, with several categories close.",
+     "kind": "league"
+    }
+   ],
+   "evidence": [
+    "Week 8 gain, Dort (2 games)"
+   ]
+  }
+ },
+ "params": {
+  "lineup_plan": "lp-2026-12-19-a1b5cc9f0126"
+ },
+ "inputs": {
+  "league_file": "data/manual/league_rosters_2026-27.json",
+  "free_agents": "data/raw/yahoo/free_agents_2026-12-19.json",
+  "stream": "data/processed/verdicts/stream_2026-12-19.json"
+ }
+}

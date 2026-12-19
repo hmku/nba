@@ -63,7 +63,7 @@ is interested in X; details private"). A thread message
 ## 1. READ (sync)
 1. Rosters (MANDATORY before any lineup plan — `fantasy lineup plan` exits 2 `stale_capture` on slot data not read
    today ET): in the browser on `https://basketball.fantasysports.yahoo.com/nba/44495`, run the JS in
-   `scripts/yahoo/capture_rosters.js` with the browser JS tool; save the raw output to a scratch file (Yahoo's CSP blocks a POST to localhost: move it as a
+   `scripts/yahoo/capture_rosters.js` with the browser JS tool; save the raw output to a scratch file (easiest, 2026-12-19: keep rosters + free agents on `window` and return both in one `JSON.stringify`, ~78 KB; a result that large is auto-saved to a local `tool-results/*.json` whose path is printed, so parse that file; smaller results: Yahoo's CSP blocks a POST to localhost: move it as a
    compact text form and check player count + Yahoo-id sum, as on 2026-10-24/25; the import normalises team codes
    (BKN/PHX/CHA → BRK/PHO/CHO), so a sha256 of text rebuilt from an *imported* capture only matches the browser's after mapping them back, 2026-11-25), then
    `fantasy league import-capture --raw <raw.json> --kind rosters --out data/raw/yahoo/league_rosters_$D.json` (fills
