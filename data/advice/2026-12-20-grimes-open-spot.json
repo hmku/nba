@@ -1,0 +1,36 @@
+{
+ "summary": {
+  "type": "add_drop",
+  "title": "Done: Brunson to IL, added Quentin Grimes (no drop)",
+  "status": "done",
+  "headline": "Brunson (wrist) is out Monday, so he moved to IL; Quentin Grimes (FA, LAL) took the freed spot and starts at G Monday.",
+  "week": 9,
+  "verdict": "Week-only move: helps week 9, season odds unchanged within noise. Verified on Yahoo.",
+  "requires_user_yes": false,
+  "metrics": [
+   {"label": "Week 9 gain, Grimes", "value": 0.41, "se": 0.01, "unit": "cats", "evidence": "simulated", "key": true},
+   {"label": "P(playoffs) change", "value": 0.003, "se": 0.0014, "unit": "prob", "evidence": "simulated", "key": true},
+   {"label": "P(title) change", "value": 0.0005, "se": 0.0037, "unit": "prob", "evidence": "simulated", "key": true}
+  ],
+  "risks": [
+   "When Brunson returns (ESPN estimate Dec 23) someone active must be dropped, likely Grimes.",
+   "Season deltas assume Grimes keeps the spot all season (overstated); the week gain is the reliable number.",
+   "Used 2 of 6 week-8 adds (counts in week 8, which ends tonight)."
+  ],
+  "links": [{"label": "Daily log", "path": "docs/daily/2026-12-20.md"}],
+  "rationale": [
+   "- Brunson won't play Monday at CLE (ESPN, 22:45Z): IL frees an active spot for his absence.",
+   "- Grimes plays Monday vs IND and fills the G slot that would otherwise be empty Monday.",
+   "- The stream tool also suggested Grimes for A. Wiggins (drop); not done: it keeps Wiggins and the season gain there is unclear."
+  ],
+  "why_now": {
+   "before": "This morning there was no open active spot, and Grimes for Wiggins was noise (P(title) -0.4 ± 0.5 pp).",
+   "changed": [
+    {"text": "Brunson was ruled out for Monday at 17:45 ET, freeing a spot via IL.", "kind": "news"}
+   ],
+   "evidence": ["Week 9 gain, Grimes"]
+  }
+ },
+ "params": {"lineup_plan": "lp-2026-12-21-844931aae78b", "txns": ["txn-fc9cda1cbe4d4a539f914585e8ed96a0", "txn-904649cfdd3244e3b57e83a258c3d474", "txn-4ffa74547a534a0b8f38b9ded91f304b"]},
+ "inputs": {"league_file": "data/manual/league_rosters_2026-27.json", "free_agents": "data/raw/yahoo/free_agents_2026-12-20T1932Z.json", "stream": "data/processed/verdicts/stream_2026-12-20T2340Z.json"}
+}
