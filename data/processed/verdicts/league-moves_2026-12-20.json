@@ -1,0 +1,54 @@
+{
+ "command": "fantasy sim compare --league-file data/processed/verdicts/league-moves_2026-12-20_premove_league.json --add nic-claxton --drop derik-queen --sims 4000 --no-save",
+ "results": {
+  "nic-claxton": {
+   "ok": true,
+   "sim_version": "season-sim-0.10.0",
+   "team": 1,
+   "n_sims": 4000,
+   "seed": 0,
+   "add": [
+    {
+     "player_id": "nic-claxton",
+     "name": "Nic Claxton"
+    }
+   ],
+   "drop": [
+    {
+     "player_id": "derik-queen",
+     "name": "Derik Queen"
+    }
+   ],
+   "p_playoffs": {
+    "before": 0.959,
+    "after": 0.9507,
+    "delta": -0.0083,
+    "delta_se": 0.0024
+   },
+   "p_title": {
+    "before": 0.2182,
+    "after": 0.1915,
+    "delta": -0.0267,
+    "delta_se": 0.0054
+   },
+   "exp_cat_wins": {
+    "before": 90.6994,
+    "after": 90.1693,
+    "delta": -0.5301,
+    "delta_se": 0.0412
+   },
+   "compute_seconds": 11.8,
+   "notes": [
+    "before: assumes the roster cap releases Aaron Wiggins from ~2027-02-06 (in 43% of sims)",
+    "before: \u0394 vs a replacement-level pickup: 1 replacement(s) carried from day 0 for Out players; ~48 IL-replacement games/season in total",
+    "after: assumes the roster cap releases Nic Claxton from ~2027-02-08 (in 41% of sims)",
+    "after: \u0394 vs a replacement-level pickup: 1 replacement(s) carried from day 0 for Out players; ~49 IL-replacement games/season in total"
+   ],
+   "warnings": [
+    "roster cap (season-sim-0.8.0): teams [1, 2, 3, 5, 6, 7, 8, 9, 10, 11] carry more than 13 players; the surplus (lowest per-game value, not Out) is released when an IL player returns (docs/research/il_replacement.md)",
+    "roster cap (season-sim-0.8.0): teams [1, 2, 3, 5, 6, 7, 8, 9, 10, 11] carry more than 13 players; the surplus (lowest per-game value, not Out) is released when an IL player returns (docs/research/il_replacement.md)"
+   ],
+   "run_id": null
+  }
+ }
+}

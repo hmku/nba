@@ -1,0 +1,83 @@
+{
+ "summary": {
+  "type": "add_drop",
+  "title": "Idea: add John Collins to the empty slot before 20:00 ET",
+  "status": "idea",
+  "headline": "John Collins (free agent, DET) plays tonight at BOS and would fill our empty forward slot. No drop needed.",
+  "week": 8,
+  "verdict": "Not executed: he helps this week and next, but not the season odds, so our rule does not recommend it. Your call.",
+  "requires_user_yes": true,
+  "metrics": [
+   {
+    "label": "Week 8 gain, Collins (1 game)",
+    "value": 0.45,
+    "se": 0.01,
+    "unit": "cats",
+    "evidence": "simulated",
+    "key": true
+   },
+   {
+    "label": "P(title) change",
+    "value": -0.0005,
+    "se": 0.0037,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   },
+   {
+    "label": "P(playoffs) change",
+    "value": -0.0045,
+    "se": 0.0026,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   },
+   {
+    "label": "Week 9 gain, Collins (4 games)",
+    "value": 0.27,
+    "se": 0.01,
+    "unit": "cats",
+    "evidence": "simulated",
+    "key": false
+   }
+  ],
+  "risks": [
+   "Our active spot closes when A. Wiggins returns (ESPN estimate Jan 10); someone must then be dropped.",
+   "Uses 1 of 6 weekly adds (0 used)."
+  ],
+  "links": [
+   {
+    "label": "Daily log",
+    "path": "docs/daily/2026-12-20.md"
+   }
+  ],
+  "rationale": [
+   "- The forward slot scores nothing tonight if left empty; we trail 4-5 with PTS at 546-545.",
+   "- Holding him for 20 days instead: P(title) -0.2, -1.1 and -0.5 pp (each ± 0.5) on three seeds."
+  ],
+  "why_now": {
+   "before": "Saturday's idea was Dort; it expired at 19:00 ET and was not executed.",
+   "changed": [
+    {
+     "text": "Wiggins will be re-evaluated in 10-14 days, so the spot stays open for weeks.",
+     "kind": "news"
+    },
+    {
+     "text": "Saturday's late games put us behind in REB (202-221) and BLK (19-24), which Collins helps.",
+     "kind": "league"
+    }
+   ],
+   "evidence": [
+    "Week 8 gain, Collins (1 game)"
+   ]
+  }
+ },
+ "params": {
+  "lineup_plan": "lp-2026-12-20-c8b430e52782"
+ },
+ "inputs": {
+  "league_file": "data/manual/league_rosters_2026-27.json",
+  "free_agents": "data/raw/yahoo/free_agents_2026-12-20.json",
+  "stream": "data/processed/verdicts/stream_2026-12-20.json"
+ }
+}
