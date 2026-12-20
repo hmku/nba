@@ -172,6 +172,31 @@ def test_scan_streams_opponent_untagged_player_in_il(ctx, proj_path):
     assert rep["n_pairs_scanned"] >= 1
 
 
+def test_scan_streams_il_drop_needs_a_free_active_spot(ctx, proj_path):
+    """2026-12-20: 13 healthy + 2 IL; dropping an IL player frees no active spot, yet he was the week_only drop."""
+    df, ids = ctx.proj.df, list(ctx.values.index)
+    me = _players(ids[1:27:2], df, "AAA")
+    il = [RosterPlayer(x, str(df.loc[x, "name"]), parse_positions(df.loc[x, "positions"]), "AAA", "O", "IL", 40.0)
+          for x in ids[-2:]]  # lowest season values: the old default drops
+    opp = _players(ids[2:27:2], df, "BBB")
+    days = [date(2026, 11, 2)]
+    nba = NBASchedule(games=[(days[0], "AAA", "BBB")], source="t")
+    fas = [FreeAgent(ids[0], "Good", "AAA", parse_positions(df.loc[ids[0], "positions"]), None, None, "player")]
+    generic = generic_per_game_values(load_projections(proj_path), ctx.settings)
+
+    def scan(players, **kw):
+        return scan_streams(df, ctx.settings, nba, players, opp, fas, days, generic, ctx.values["value"],
+                            StreamParams(week_sims=0, season_top=0), season_eval=None, **kw)
+
+    il_ids = {p.player_id for p in il}
+    rep = scan([*me, *il])
+    assert rep["roster"]["free_spots"] == 0 and rep["n_pairs_scanned"] == 3
+    assert not il_ids & {r["drop"] for r in rep["pairs"]}
+    asked = scan([*me, *il], drops=[il[0].player_id])  # explicit request: reported, not scanned
+    assert asked["roster"]["infeasible_drops"] == [il[0].player_id] and asked["n_pairs_scanned"] == 0
+    assert None in {r["drop"] for r in scan([*me[1:], *il])["pairs"]}  # open active spot: no drop needed
+
+
 # ---------------------------------------------------------------- trade scan
 def test_enumerate_and_fa_refill():
     lg = LeagueState(rosters={1: list("abc"), 2: list("def"), 3: list("ghi")}, my_team=1, source="t")

@@ -27,7 +27,10 @@ Decision rule (`decision_rule` in the output): recommend a pair only when its *s
 F_k, k = `chain_k`) beats noise under EVERY projection set (ΔP(playoffs) or ΔP(title) > 2 paired SE, neither < -2 SE)
 and the stream is not significantly worse than the direct move (stream_vs_direct >= -2 SE); the season sim includes
 this week. A pair whose only significant gain is this week's ΔP(win) is listed under `week_only` with its season
-ΔP(title) lower bound, never recommended.
+ΔP(title) lower bound (a live run executes it too, `policy.WEEK_ONLY_AUTONOMOUS`).
+
+Roster legality (inseason-0.3.3, 2026-12-20): only drops that free an ACTIVE spot are scanned. Dropping a player who sits
+in IL while all active spots are full leaves no room for a healthy add; 0.3.2 listed such pairs under `week_only`.
 """
 
 from __future__ import annotations
@@ -281,8 +284,17 @@ def scan_streams(
     free_spots = roster_cap - (len(me_players) - min(n_il_ok, slots.n_il))
     val = season_value
     mine = [p.player_id for p in me_players]
+
+    def frees_spot(x: RosterPlayer) -> bool:
+        """Dropping x leaves room for a healthy add (an IL player's drop does not when the active spots are full)."""
+        il_left = min(n_il_ok - int(x.il_eligible), slots.n_il)
+        return roster_cap - (len(me_players) - 1 - il_left) > 0
+
+    no_room = {p.player_id for p in me_players if not frees_spot(p)}
     if drops is None:
-        drops = sorted(mine, key=lambda p: float(val.get(p, -99.0)))[: params.n_drops]
+        drops = sorted((p for p in mine if p not in no_room), key=lambda p: float(val.get(p, -99.0)))[: params.n_drops]
+    infeasible_drops = [d for d in drops if d in no_room]  # explicitly requested only
+    drops = [d for d in drops if d not in no_room]
     drop_opts: list[str | None] = [*drops, *([None] if free_spots > 0 else [])]
     repl_value = float(val.iloc[min(len(val) - 1, settings.num_teams * settings.num_rounds)])
 
@@ -368,7 +380,8 @@ def scan_streams(
                      "method": "analytic normal model (lineup-0.2.0): my matchup-aware lineup vs the opponent's "
                                "generic best-players lineup"},
         "category_weights": {k: round(v["weight"], 4) for k, v in base.state.to_dict().items()},
-        "roster": {"size": len(me_players), "free_spots": free_spots, "drop_candidates": [
+        "roster": {"size": len(me_players), "free_spots": free_spots, "infeasible_drops": infeasible_drops,
+                   "drop_candidates": [
             {"player_id": d, "name": str(df.loc[d, "name"]) if d in df.index else d,
              "season_value": round(float(val.get(d, np.nan)), 3)} for d in drops]},
         "adds": {"max_weekly": settings.max_weekly_adds, "used": adds_used, "remaining": remaining,

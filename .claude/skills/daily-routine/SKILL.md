@@ -221,6 +221,10 @@ is interested in X; details private"). A thread message
   a Q in IL, evaluate drop pairs only. Moving him out of IL (into an empty or idle slot) is a lineup move within the
   standing authorisation. Also: an approved add sits unexecuted until the next run (Shead, approved 20:53 ET 10-31, was
   taken at 02:09 ET), so since autonomy a tip-off run executes a `helps` add itself instead of asking.
+- **Check that the drop frees an active spot before executing any pair (learned 2026-12-20):** with all 13 active spots full,
+  dropping an IL player leaves no room for a healthy add. `inseason stream` 0.3.2 still listed "Missi for A. Wiggins (IL)" as
+  `week_only`, which autonomy would have tried. Since 0.3.3 it scans only drops that free a spot (`roster.infeasible_drops` =
+  explicitly requested ones it skipped). `sim compare` does not check this.
 - **A blank tag on an IL player is not a clearance (learned 2026-12-14):** Yahoo AND ESPN's feed both dropped Leonard's O
   when Toronto put him on a G League rehab assignment, although he was still 1-2+ weeks away. Read his latest news
   (ESPN/Rotowire items, Yahoo player news) before dropping anyone for him. Still out → add a dated row to

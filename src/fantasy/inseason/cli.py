@@ -289,6 +289,8 @@ def stream_cmd(
     rep = scan_streams(proj.df, st, nba, me, opp, fas, days, generic_per_game_values(proj, st), ctx.values["value"],
                        params, drops, acc.get("me"), acc.get("opp"), season_eval, adds_used)
     warnings = w1 + w2 + w3 + pre_warn
+    if bad := rep["roster"]["infeasible_drops"]:
+        warnings.append(f"not evaluated, dropping them frees no active roster spot: {', '.join(bad)}")
     if d0 > fw.start and accumulated is None:
         warnings.append(f"mid-week without --accumulated: stats banked {fw.start}..{d0 - timedelta(days=1)} assumed 0")
     out: dict[str, Any] = {
