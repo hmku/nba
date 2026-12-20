@@ -6,6 +6,9 @@ Rules (most restrictive wins):
   must still hold the relevant lock, plan the txn, verify on Yahoo, and tell the user in the dashboard Inbox
   afterwards). User decision 2026-10-31: "you dont need approvals to do any actions ... just let me know in
   the inbox but dont wait for me to give permission"; same day: "keep trades behind approval for now".
+- `week_only` add/drops (this week's gain beyond 2 SE, season ΔP(playoffs) and ΔP(title) both > -2 SE) are
+  executed like `helps` ones while WEEK_ONLY_AUTONOMOUS (user decision 2026-12-20: "yes, make week-only adds
+  without asking"). The verdict gate lives in the skills (daily-routine §4); this flag records the decision.
 - trades always require an *approved* human approval.
 - with `AUTONOMY_ON = False` adds/drops require an approved approval again (the pre-2026-10-31 rule).
 - any unknown kind still requires an *approved* human approval (conservative default).
@@ -18,6 +21,8 @@ LIVE_ALLOWED = frozenset({"lineup", "draft_pick"})
 AUTONOMOUS = frozenset({"drop", "add_drop", "add"})  # trades stay gated (user, 2026-10-31)
 KNOWN_KINDS = LIVE_ALLOWED | AUTONOMOUS | {"trade"}
 AUTONOMY_ON = True  # set False to go back to approval-gated adds/drops
+# Execute `week_only` moves too (user, 2026-12-20); False = they go back to being ideas needing the user's yes.
+WEEK_ONLY_AUTONOMOUS = True
 
 
 def _no_approval_needed(kind: str) -> bool:

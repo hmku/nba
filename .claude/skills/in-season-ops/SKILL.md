@@ -68,7 +68,7 @@ while `AUTONOMY_ON`) and the user's standing authorisations (2026-10-20 lineup/I
   procedure in `daily-routine` §3. Never move a player whose game has started (locked). Never use Yahoo's
   "Start Active Players".
 - **Add, drop, add/drop, waiver claim**: since 2026-10-31 **no approval** — execute what the tools recommend
-  (`helps` / beats 2 SE) in a `live` run, verify, then report in the Inbox (daily-routine §4). **Trades** and unknown kinds
+  (`helps` / beats 2 SE; a `week_only` move (this week's gain beyond 2 SE, season ΔP(playoffs) and ΔP(title) both > −2 SE) is executed too (user decision 2026-12-20, `policy.WEEK_ONLY_AUTONOMOUS`)) in a `live` run, verify, then report in the Inbox (daily-routine §4). **Trades** and unknown kinds
   (and adds/drops if `AUTONOMY_ON = False`) still need the user's yes + an approved approval (flow below):
   ```bash
   export FANTASY_RUN_ID=$(fantasy run start --agent season-ops --task "..." --mode live)   # only if the user authorised live

@@ -68,7 +68,7 @@ data-auditor, draft-shadow (all read-only).
   (`yahoo:roster` / `yahoo:browser` / `draft:<id>`), plan it in the txn ledger (idempotent), then verify the result
   independently on Yahoo and `fantasy txn mark <id> verified`.
 - **Autonomy (user decision 2026-10-31):** adds, drops, add/drops and waiver claims need NO approval — don't ask or
-  wait. **Trades still need the user's approval** (their chat "yes" or dashboard Approve click). Execute only what our tools recommend (a `helps` verdict / beats 2 SE; never ideas or speculative), in a
+  wait. **Trades still need the user's approval** (their chat "yes" or dashboard Approve click). Execute only what our tools recommend (a `helps` verdict / beats 2 SE, or since 2026-12-20 a `week_only` move: week gain > 2 SE, season ΔP(playoffs)/ΔP(title) both > −2 SE; never other ideas or speculative), in a
   `live` run, then tell the user in the dashboard **Inbox**: post the advice card as `done` (`requires_user_yes: false`,
   with `rationale`, `why_now`, numbers ± SE, verification) and a `fantasy intel post`. Still never: league chat/messages,
   Yahoo settings, money. Switch adds/drops back to approval-gated with `AUTONOMY_ON = False` in `src/fantasy/ops/policy.py`.
