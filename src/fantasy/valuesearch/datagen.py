@@ -66,7 +66,7 @@ def season_labels(sctx, rosters: dict[int, list[str]], n_seasons: int, seed: int
     from fantasy.sim.league import LeagueState
 
     lg = LeagueState(rosters=rosters, my_team=1, source="valuesearch")
-    res = sctx.simulator(SimParams(n_sims=n_seasons, seed=seed)).run(lg)
+    res = sctx.simulator(SimParams(n_sims=n_seasons, seed=seed, error_shrink=False)).run(lg)  # draft-time training data
     T = len(res.team_ids)
     champ = np.stack([(res.champion == i) for i in range(T)], axis=1)
     return np.stack([res.playoff.mean(0), champ.mean(0), res.rank.mean(0), res.cat_wins.mean(0)], axis=1)

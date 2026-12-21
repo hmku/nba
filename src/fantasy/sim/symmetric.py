@@ -200,7 +200,7 @@ class Experiment:
         league = LeagueState(rosters=rosters, my_team=self.me, source=f"symmetric seed {seed}")
         out = {}
         for name, sctx in self.truths.items():
-            res = sctx.simulator(SimParams(n_sims=self.n_season_sims, seed=seed)).run(league)
+            res = sctx.simulator(SimParams(n_sims=self.n_season_sims, seed=seed, error_shrink=False)).run(league)
             idx = [res.tindex(t) for t in team_ids]
             out[name] = {
                 "p_playoffs": [float(res.playoff[:, i].mean()) for i in idx],

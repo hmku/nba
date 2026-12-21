@@ -35,6 +35,34 @@ ERROR_BY_MPG = [
     (0.0, 0.330, 0.033, 0.049),  # 15-24 mpg: vol 0.330 (0.009), FG 0.033 (0.002), FT 0.049 (0.003)
 ]
 
+# In-season shrink of the season-level error above (season-sim-0.11.0, T-033). With g games played this season, the
+# in-season projection's error VARIANCE is the preseason one x k(g) = min(1, c * (floor + (1 - floor) * n0 / (n0 + g)))
+# per component (c, n0 games, floor): "vol" = the common volume factor; each factor stat = its TOTAL variance
+# (vol^2 + stat sd^2; the engine gives the stat-specific factor whatever the volume factor leaves); FG%, FT%.
+# FITTED out of sample on 2024-25 + 2025-26 (ESPN box scores; production updater `inseason.update_projections`,
+# ros-proj-0.5.0 with population prior and league offset off, run weekly on a project_core + ESPN 50/50 prior; target =
+# rest of season; posterior >= 15 mpg; 765 player-seasons): volume-weighted ratio of the excess squared error (over game
+# noise) to the sim's own preseason variance, by games played, then WLS of the curve; player-season cluster bootstrap
+# (200). scripts/sim_calibration/inseason_error_weighted.py -> report_inseason_error.json; sim_calibration.md section 9.
+# Per-stat k is NOT flat (3PM 0.22 vs STL 0.74 at >= 5 games), hence one curve per stat. n0 and floor are poorly
+# identified one by one ("n.i." = not identified); the sd ratio is not. FT%: n0 not identified, i.e. in practice a
+# constant sd x0.79-0.81 after the first game. Next-week check (--horizon 7, report_inseason_error_h7.json) agrees
+# except STL (k 1.07 (0.15): no shrink). It never shrinks to zero (roles, injuries and trades keep coming). Applies only
+# to in-season files (`inseason_version`); population-prior rows and unknown ids keep k = 1.
+INSEASON_ERROR_SHRINK: dict[str, tuple[float, float, float]] = {  # component: (c, n0 games, floor)
+    "vol": (0.754, 3.42, 0.367),  # c 0.75 (0.06), n0 3.4 (1.2), floor 0.37 (0.06); sd x0.59 (0.03) at 20 g; k(>=5 g) 0.36 (0.03)
+    "fga": (0.665, 2.92, 0.372),  # c 0.67 (0.05), n0 2.9 (1.2), floor 0.37 (0.05); sd x0.55 (0.02) at 20 g; k(>=5 g) 0.32 (0.02)
+    "fta": (0.665, 2.96, 0.539),  # c 0.67 (0.08), n0 3.0 (1.8), floor 0.54 (0.10); sd x0.63 (0.03) at 20 g; k(>=5 g) 0.41 (0.04)
+    "fg3m": (0.354, 9.63, 0.421),  # c 0.35 (0.03), n0 9.6 (8.5), floor 0.42 (0.13); sd x0.47 (0.02) at 20 g; k(>=5 g) 0.23 (0.02)
+    "reb": (0.586, 3.04, 0.548),  # c 0.59 (0.05), n0 3.0 (2.1), floor 0.55 (0.09); sd x0.60 (0.02) at 20 g; k(>=5 g) 0.36 (0.03)
+    "ast": (0.611, 7.79, 0.320),  # c 0.61 (0.06), n0 7.8 (3.5), floor 0.32 (0.10); sd x0.56 (0.02) at 20 g; k(>=5 g) 0.33 (0.03)
+    "stl": (1.023, 18.36, 0.405),  # c 1.02 (0.13), n0 18.4 (48.8), floor 0.40 (0.28); sd x0.84 (0.04) at 20 g; k(>=5 g) 0.74 (0.07)
+    "blk": (0.545, 28.05, 0.404),  # c 0.54 (0.06), n0 28.1 (59.5), floor 0.40 (0.32); sd x0.64 (0.03) at 20 g; k(>=5 g) 0.42 (0.04)
+    "tov": (0.825, 6.32, 0.437),  # c 0.83 (0.07), n0 6.3 (6.4), floor 0.44 (0.12); sd x0.69 (0.03) at 20 g; k(>=5 g) 0.50 (0.05)
+    "fg_pct": (0.900, 53.66, 0.083),  # c 0.90 (0.10), n0 53.7 (55.9), floor 0.08 (0.26); sd x0.82 (0.05) at 20 g; k(>=5 g) 0.72 (0.09)
+    "ft_pct": (0.732, 2.49, 0.837),  # c 0.73 (0.09), n0 2.5 (n.i.), floor 0.84 (0.28); sd x0.79 (0.05) at 20 g; k(>=5 g) 0.62 (0.08)
+}
+
 # Game-to-game variance: fantasy.model.noise (one model shared by the draft and the simulator, noise-var-1.0).
 # The constant-CV alternatives (GAME_CV_POOLED here, GAME_CV_PRIOR/GAME_CV_FITTED in model.lines) were deleted;
 # git history keeps them.

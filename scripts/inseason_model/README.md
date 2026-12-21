@@ -36,4 +36,9 @@ python scripts/inseason_model/fit_stats.py --tl /tmp/inseason_raw/tl_all.pkl --p
   part_2 5643af8a9f15ce3540dced759375ca79e77c71644e23270136f23b7a57fc182d,
   part_3 65a01fee3df865a272e578cf4b365dce7dbc62eef2ce6f15f0844cf6694ef375; Player Totals (all seasons to 2026)
   1c081cd7f9c694755ea2210c3426e709540afedc31c1bf781456f3df4b7582b2.
+- `fit_league_offset.py` (league-offset-*, T-025; repo data only, ~5 min): tau = cross-season sd of the league ratio
+  actual / ESPN preseason prior (bbref totals 2021-22..2025-26) -> `inseason.LEAGUE_OFFSET_TAU`; rolling-origin
+  backtest of the production update old vs new (this season's league weeks with the committed prior at each week
+  start; ESPN prior 2024-25 / 2025-26) -> `report_league_offset.json`:
+  `python scripts/inseason_model/fit_league_offset.py --n-boot 200` (`--current-through` = last completed week end).
 - Production constants are pasted from `report_avail.json` (`production_model`: all seasons) and `report_stats.json` (`n0`).

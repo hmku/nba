@@ -97,3 +97,132 @@ def test_noise_correlation_raises_category_correlation(ctx, league):
     assert _partial_corr(on, "reb", "ast") > _partial_corr(off, "reb", "ast") + 0.05
     # the means are unaffected
     assert abs(on.totals.mean() - off.totals.mean()) < 0.01 * abs(off.totals.mean())
+
+
+# ------------------------------------------------------------------------------------- in-season error shrink (0.11.0)
+def _inseason_df(ctx, games):
+    df = ctx.proj.df.copy()
+    df["inseason_version"] = "test"
+    df["games_played"] = games
+    return df
+
+
+def _inseason_sim(ctx, games, df=None, **kw):
+    from fantasy.sim.engine import SeasonSimulator
+
+    df = _inseason_df(ctx, games) if df is None else df
+    return SeasonSimulator(df, ctx.values, ctx.replacement, ctx.settings, ctx.nba, ctx.calendar, ctx.matchups,
+                           SimParams(**kw))
+
+
+ONE = {k: (1.0, 0.0, 1.0) for k in cal.INSEASON_ERROR_SHRINK}
+
+
+def test_error_shrink_defaults_and_k(ctx):
+    from fantasy.model.inseason import POP_SOURCE
+    from fantasy.sim.engine import POP_SOURCE as ENGINE_POP_SOURCE
+
+    assert ENGINE_POP_SOURCE == POP_SOURCE
+    assert SimParams().error_shrink and SimParams().error_shrink_fit == cal.INSEASON_ERROR_SHRINK
+    assert set(cal.INSEASON_ERROR_SHRINK) == {"vol", *FACTOR_STATS, "fg_pct", "ft_pct"}
+    # preseason file (no inseason_version): no shrink, median-neutral
+    pre = ctx.simulator(SimParams(n_sims=1))
+    assert set(pre.error_shrink_k(40.0).values()) == {1.0} and not pre.mean_neutral
+    sim = _inseason_sim(ctx, 0.0, n_sims=1)
+    assert sim.inseason_error and sim.mean_neutral
+    k0, k10, k40 = (sim.error_shrink_k(g) for g in (0.0, 10.0, 40.0))
+    assert all(0 < k40[c] <= k10[c] <= k0[c] <= 1.0 for c in k0)
+    c, n0, f = cal.INSEASON_ERROR_SHRINK["vol"]
+    assert k40["vol"] == pytest.approx(c * (f + (1 - f) * n0 / (n0 + 40)))
+    assert k40["vol"] > c * f - 1e-12  # the floor: the volume error never shrinks to zero
+    assert set(sim.error_shrink_k(None).values()) == {1.0}  # no games count -> no shrink
+    big = _inseason_sim(ctx, 0.0, n_sims=1, error_shrink_fit={k: (5.0, 1.0, 1.0) for k in cal.INSEASON_ERROR_SHRINK})
+    assert set(big.error_shrink_k(3.0).values()) == {1.0}  # capped at the preseason size
+    off = _inseason_sim(ctx, 30.0, n_sims=1, error_shrink=False)
+    assert set(off.error_shrink_k(30.0).values()) == {1.0} and not off.mean_neutral
+
+
+def test_shrunk_sds_match_the_per_stat_total_variance(ctx):
+    sim = _inseason_sim(ctx, 25.0, n_sims=1)
+    vol, stat, fg, ft = sim.shrunk_sds(0.25, 0.03, 0.04, 25.0)
+    k = sim.error_shrink_k(25.0)
+    assert vol == pytest.approx(0.25 * np.sqrt(k["vol"])) and fg == pytest.approx(0.03 * np.sqrt(k["fg_pct"]))
+    for i, s_ in enumerate(FACTOR_STATS):
+        total = vol**2 + stat[i] ** 2
+        assert total == pytest.approx(max(k[s_] * (0.25**2 + cal.STAT_SD[s_] ** 2), k["vol"] * 0.25**2))
+
+
+def test_games_played_missing_pop_prior_and_unknown_ids_keep_preseason_error(ctx):
+    df = _inseason_df(ctx, 30.0)
+    pids = list(df.index[:3])
+    df.loc[pids[0], "games_played"] = np.nan
+    df["prior_source"] = "projection"
+    df.loc[pids[1], "prior_source"] = "population"
+    sim = _inseason_sim(ctx, 30.0, df=df, n_sims=1)
+    assert sim._games_played(pids[0]) is None and sim._games_played(pids[1]) is None
+    assert sim._games_played(pids[2]) == 30.0
+    assert sim._games_played("__not_in_projections__") is None
+    i = STATS.index("reb")
+    for pid in pids[:2]:  # same draws as without the shrink (but mean-neutral)
+        a = _inseason_sim(ctx, 30.0, df=df, n_sims=500)._player_arrays([pid])["mu"][:, 0, i]
+        b = _inseason_sim(ctx, 30.0, df=df, n_sims=500, error_shrink_fit=ONE)._player_arrays([pid])["mu"][:, 0, i]
+        assert np.allclose(a, b)
+
+
+def test_error_shrink_scales_the_drawn_factors_with_common_random_numbers(ctx):
+    pid = ctx.proj.df["mpg"].idxmax()
+    base = float(ctx.proj.df.loc[pid, "reb"])
+    i = STATS.index("reb")
+    pre = _inseason_sim(ctx, 30.0, n_sims=3000, error_shrink=False)._player_arrays([pid])["mu"][:, 0, i]
+    sim = _inseason_sim(ctx, 30.0, n_sims=3000, mean_neutral=False)
+    post = sim._player_arrays([pid])["mu"][:, 0, i]
+    k = sim.error_shrink_k(30.0)
+    vol_sd = cal.ERROR_BY_MPG[0][1]
+    assert np.log(pre / base).std() == pytest.approx(np.hypot(vol_sd, cal.STAT_SD["reb"]), rel=0.08)
+    expect = np.sqrt(max(k["reb"] * (vol_sd**2 + cal.STAT_SD["reb"] ** 2), k["vol"] * vol_sd**2))
+    assert np.log(post / base).std() == pytest.approx(expect, rel=0.08)
+    # no shrink + median-neutral = preseason draws exactly (common random numbers)
+    same = _inseason_sim(ctx, 30.0, n_sims=3000, error_shrink_fit=ONE, mean_neutral=False)
+    assert np.allclose(same._player_arrays([pid])["mu"][:, 0, i], pre)
+
+
+def test_mean_neutral_keeps_the_projected_mean(ctx):
+    df = ctx.proj.df
+    pid = df.loc[df["fg3m"] > 0.5, "mpg"].idxmin()  # low-minute shooter: the biggest error sds
+    i = STATS.index("fg3m")
+    base = float(ctx.proj.df.loc[pid, "fg3m"])
+    big = {k: (1.0, 0.0, 1.0) for k in cal.INSEASON_ERROR_SHRINK}  # preseason sizes, to make the effect large
+    med = _inseason_sim(ctx, 0.0, n_sims=20000, error_shrink_fit=big, mean_neutral=False)._player_arrays([pid])["mu"]
+    neu = _inseason_sim(ctx, 0.0, n_sims=20000, error_shrink_fit=big)._player_arrays([pid])["mu"]
+    assert med[:, 0, i].mean() / base > 1.05  # exp(s^2 / 2) inflation of the median-neutral draws
+    assert neu[:, 0, i].mean() / base == pytest.approx(1.0, abs=0.015)
+
+
+def test_error_shrink_narrows_weekly_totals_only_in_season(ctx, league):
+    pre = _inseason_sim(ctx, 30.0, n_sims=400, seed=3, error_shrink=False).run(league)
+    post = _inseason_sim(ctx, 30.0, n_sims=400, seed=3).run(league)
+    k = pre.cats.index("pts")
+    assert post.totals[:, 0, :, k].std(axis=0).mean() < pre.totals[:, 0, :, k].std(axis=0).mean()
+    assert post.sources["inseason_error_shrink"] and not pre.sources["inseason_error_shrink"]
+    # a preseason file is untouched by the flag
+    a = ctx.simulator(SimParams(n_sims=100, seed=3)).run(league)
+    b = ctx.simulator(SimParams(n_sims=100, seed=3, error_shrink=False)).run(league)
+    assert np.array_equal(a.totals, b.totals)
+
+
+def test_position_aware_simulator_picks_up_the_shrink(ctx):
+    from fantasy.inseason.possim import make_sim
+
+    sim = make_sim(ctx, 1, 0, proj_df=_inseason_df(ctx, 30.0))
+    assert sim.inseason_error and sim.mean_neutral and sim.error_shrink_k(30.0)["vol"] < 1.0
+    assert not make_sim(ctx, 1, 0).inseason_error
+
+
+def test_zero_games_mid_season_keeps_preseason_error(ctx):
+    """Review 2026-12-21: a 0-game player once the season is under way (long injury) gets no shrink; on day 0 he does."""
+    df = _inseason_df(ctx, 30.0)
+    pid = df.index[0]
+    df.loc[pid, "games_played"] = 0.0
+    assert _inseason_sim(ctx, 30.0, df=df, n_sims=1)._games_played(pid) is None
+    day0 = _inseason_df(ctx, 0.0)
+    assert _inseason_sim(ctx, 0.0, df=day0, n_sims=1)._games_played(day0.index[0]) == 0.0

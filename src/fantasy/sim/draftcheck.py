@@ -55,7 +55,9 @@ def draft_check(
     remaining = remaining_order(draft, picks)
     K = max(1, min(completions, params.n_sims))
     per = max(1, params.n_sims // K)
-    sims = [sctx.simulator(SimParams(**{**params.to_dict(), "n_sims": per, "seed": params.seed + k})) for k in range(K)]
+    # draft-time tool: preseason-size projection error (no in-season shrink, season-sim-0.11.0)
+    sims = [sctx.simulator(SimParams(**{**params.to_dict(), "n_sims": per, "seed": params.seed + k, "error_shrink": False}))
+            for k in range(K)]
     rows = []
     po_all: list[np.ndarray] = []
     ti_all: list[np.ndarray] = []

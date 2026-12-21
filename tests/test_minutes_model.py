@@ -132,6 +132,8 @@ def test_update_uses_minutes_model_and_keeps_rates():
     assert (new["inseason_version"] == I.INSEASON_MODEL_VERSION).all()
     assert (old["inseason_version"] == I.inseason_model_version("shrink")).all()
     assert M.MINUTES_MODEL_VERSION in I.INSEASON_MODEL_VERSION and "ros-proj-0.6.0" in I.INSEASON_MODEL_VERSION
+    assert I.LEAGUE_OFFSET_VERSION not in I.INSEASON_MODEL_VERSION  # league offsets: built, off by default
+    assert I.inseason_model_version("ewma", league_offset=True).startswith("ros-proj-0.7.0")
     assert I.inseason_model_version("ewma", population_prior=False).startswith("ros-proj-0.5.0")  # 0.5.0 = no pop rows
     assert I.inseason_model_version("shrink").startswith("ros-proj-0.4.0") and "minutes" not in \
         I.inseason_model_version("shrink")
@@ -174,6 +176,14 @@ def test_write_inseason_records_minutes_model(tmp_path, monkeypatch):
         assert (pd.read_csv(out)["inseason_version"] == I.inseason_model_version(mm)).all()
         assert disk["minutes"]["model"] == mm
     assert meta["minutes"]["n0_games"] == I.STAT_N0["mpg"]
+    assert json.loads((tmp_path / "out_ewma.meta.json").read_text())["league_offset"] == "off"  # default
+    out = tmp_path / "out_lo.csv"
+    meta_lo = I.write_inseason(as_of, prior_path=prior_path, out_path=out, league_offset=True)
+    lo = json.loads(out.with_name(out.stem + ".meta.json").read_text())["league_offset"]
+    assert lo["version"] == I.LEAGUE_OFFSET_VERSION and set(lo["offsets"]) == set(I.OFFSET_STATS)
+    assert all({"raw", "se", "ratio", "applied"} <= set(v) for v in lo["offsets"].values())
+    assert meta_lo["model_version"] == I.inseason_model_version("ewma", league_offset=True)
+    json.dumps(meta_lo, allow_nan=False, default=str)  # strict JSON (one player: se None, not inf)
     ew = json.loads((tmp_path / "out_ewma.meta.json").read_text())["minutes"]
     assert ew["version"] == M.MINUTES_MODEL_VERSION
     assert ew["mpg"]["params"]["const"] == M.default_params("ros").const

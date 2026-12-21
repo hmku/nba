@@ -67,3 +67,5 @@ installed. Audit scripts: week-start sims now bank earlier weeks; `sim_moves.py`
 ## Open
 - Leonard: the model gives him 23 % of the remaining games; reports say 2-3 weeks from 12-09. A news return date should feed availability (new task T-035).
 - Playoff rounds are not banked; the sim warns from Mar 8 (new task T-036).
+
+Next audit: [2026-12-21](weekly_audit_2026-12-21.md).

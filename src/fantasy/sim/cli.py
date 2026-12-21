@@ -166,7 +166,11 @@ def _save(save: bool, kind_detail: str, params: SimParams, setup: _Setup, summar
         inputs = {**setup.ctx.inputs(), "league_source": setup.league.source,
                   "league_file_sha256": setup.league.file_sha256, "league_out_now": sorted(setup.league.out_now),
                   "draft_id": setup.draft["draft_id"] if setup.draft else setup.league.draft_id,
-                  "rosters": setup.league.to_json()["teams"], **(extra_inputs or {})}
+                  "rosters": setup.league.to_json()["teams"],
+                  # season-sim-0.11.0: the projection error shrinks with games played only for an in-season file
+                  "inseason_error_shrink": bool(params.error_shrink and {"inseason_version", "games_played"}
+                                                <= set(setup.ctx.proj.df.columns)),
+                  **(extra_inputs or {})}
         return save_sim_run("season_sim", {**params.to_dict(), "command": kind_detail}, inputs, summary)
     except Exception as e:  # recording must never block the answer
         print(f"warning: could not record sim run: {e}", file=sys.stderr)

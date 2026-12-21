@@ -73,6 +73,8 @@ def preseason(
 ) -> dict:
     t0 = time.perf_counter()
     params = params or SimParams()
+    # a simulated draft + full season from opening night: no games played yet, so no in-season error shrink (0.11.0)
+    params = SimParams(**{**params.to_dict(), "error_shrink": False})
     my = dctx.settings.my_slot
     T = dctx.settings.num_teams
     team_ids = list(range(1, T + 1))

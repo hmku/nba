@@ -10,7 +10,13 @@ numbers for everyone else):
    tier unless set), a per-stat factor exp(N(0, stat_sds[s])) on FGA,
    FTA, 3PM, REB, AST, STL, BLK, TO (or one `stat_sd` for all), and additive shifts on FG% (sd fg_pct_sd)
    and FT% (sd ft_pct_sd). Makes = attempts x shifted percentage; PTS = 2*FGM + 3PM + FTM, rescaled to the
-   projected PTS.
+   projected PTS. In season (projection file with `inseason_version` + `games_played`, season-sim-0.11.0, T-033) the
+   error variances shrink with g = his games played this season: k(g) = min(1, c (floor + (1 - floor) n0 / (n0 + g))) for
+   the volume factor, each factor stat's total variance (the stat-specific sd takes the rest), FG% and FT%
+   (cal.INSEASON_ERROR_SHRINK, fitted out of sample; ~x0.55 sd for counting stats at 20 games), and the log factors are
+   drawn mean-neutral, exp(N(-s^2/2, s)) (median-neutral exp(N(0, s)) would inflate the mean by exp(s^2/2), more for
+   players with fewer games). Population-prior rows and ids not in the projections keep the preseason error. Same random
+   numbers, scaled. Preseason files: unchanged (median-neutral, preseason sizes).
 2. Availability: games-played fraction f ~ Beta with mean gp/82 and sd gp_sd/82. The missed share
    1-f is split into injury *spells* (share 1 - rest_share: one spell, or two with probability
    two_spell_prob, without overlap) and placed on the fantasy window treated as a circle (uniform
@@ -89,6 +95,7 @@ from fantasy.sim import calibration as cal
 from fantasy.sim.league import LeagueState
 from fantasy.sim.schedule import FantasyWeek, MatchupSchedule, NBASchedule
 
+POP_SOURCE = "inseason_population_prior"  # = fantasy.model.inseason.POP_SOURCE (not imported: keep sim -> model light)
 SI = {s: i for i, s in enumerate(STATS)}
 FACTOR_STATS = ["fga", "fta", "fg3m", "reb", "ast", "stl", "blk", "tov"]  # get their own season factor
 NOISE_STATS = ["fga", "fgm", "fta", "ftm", "fg3m", "reb", "ast", "stl", "blk", "tov"]
@@ -106,6 +113,18 @@ class SimParams:
     stat_sds: dict[str, float] = field(default_factory=lambda: dict(cal.STAT_SD))
     fg_pct_sd: float | None = None
     ft_pct_sd: float | None = None
+    # in-season projections (file with `inseason_version` + `games_played`): shrink the season-level error above with
+    # the player's games played this season g: variance x k(g) = min(1, c (floor + (1 - floor) n0 / (n0 + g))) per component
+    # (vol, each factor stat's total, fg_pct, ft_pct: (c, n0, floor); fitted out of sample, cal.INSEASON_ERROR_SHRINK;
+    # season-sim-0.11.0, T-033). Population-prior rows and ids not in the projections keep k = 1.
+    # No effect on preseason files (no `inseason_version` column: draft tools, preseason sims, draft-check).
+    error_shrink: bool = True
+    # mean-neutral season factors exp(N(-s^2/2, s)) instead of median-neutral exp(N(0, s)) (whose mean is inflated by
+    # exp(s^2/2)); None = on exactly when the in-season shrink is on (0.11.0: otherwise a g-dependent s would favour
+    # low-game players in add/stream comparisons). Preseason files keep the median-neutral 0.10.0 draws.
+    mean_neutral: bool | None = None
+    error_shrink_fit: dict[str, tuple[float, float, float]] = field(  # keys: vol, the 8 factor stats, fg_pct, ft_pct
+        default_factory=lambda: dict(cal.INSEASON_ERROR_SHRINK))
     # weekly noise: per-game variance from fantasy.model.noise (one model, shared with the draft); this flag
     # only controls the simulator-only within-game correlation across stats (cal.NOISE_CORR)
     noise_corr: bool = True
@@ -274,6 +293,13 @@ class SeasonSimulator:
         # expected games of a typical NBA team on each fantasy day (share of the NBA teams playing)
         self.team_game_share = self.plays[:-1].mean(axis=0)
         assert cal.NOISE_ORDER == NOISE_STATS
+        # in-season projection file: the season-level error shrinks with games played (0.11.0)
+        self.inseason_error = bool(self.p.error_shrink and "inseason_version" in proj.columns
+                                   and "games_played" in proj.columns)
+        # season under way = some player has >= 5 games; then a 0-game player is not a day-0 row of the fit (review 2026-12-21)
+        gp_all = pd.to_numeric(proj["games_played"], errors="coerce") if "games_played" in proj.columns else None
+        self._season_underway = bool(gp_all is not None and gp_all.max(skipna=True) >= 5)
+        self.mean_neutral = self.inseason_error if self.p.mean_neutral is None else bool(self.p.mean_neutral)
 
     def error_sds(self, mpg: float) -> tuple[float, float, float]:
         """(vol_sd, fg_pct_sd, ft_pct_sd) for a player with projected minutes `mpg` (nan = unknown)."""
@@ -282,6 +308,49 @@ class SeasonSimulator:
             tier = next((t[1:] for t in cal.ERROR_BY_MPG if mpg >= t[0]), cal.ERROR_BY_MPG[-1][1:])
         vals = (self.p.vol_sd, self.p.fg_pct_sd, self.p.ft_pct_sd)
         return tuple(float(v) if v is not None else float(d) for v, d in zip(vals, tier, strict=True))  # type: ignore[return-value]
+
+    def _games_played(self, pid: str) -> float | None:
+        """Games played this season for the in-season shrink; None = no shrink (k = 1): preseason file, id not in the
+        projections (unknown / replacement level), population-prior rows (no player-specific prior: their error is not
+        the fitted population's) or a missing value."""
+        if not self.inseason_error or pid not in self.proj.index:
+            return None
+        row = self.proj.loc[pid]
+        if str(row.get("prior_source") or "") == "population" or str(row.get("source") or "") == POP_SOURCE:
+            return None
+        g = pd.to_numeric(row.get("games_played"), errors="coerce")
+        if pd.isna(g):
+            return None
+        if float(g) <= 0 and self._season_underway:
+            return None  # 0 games mid-season (long injury, no role yet): projection = prior, no in-season information
+        return float(g)
+
+    def error_shrink_k(self, games_played: float | None) -> dict[str, float]:
+        """Variance multipliers k(g) = min(1, c (floor + (1 - floor) n0 / (n0 + g))) on the preseason error for a player with
+        `games_played` games this season, per component: "vol" (common volume factor), each factor stat's TOTAL variance
+        (vol + stat-specific), "fg_pct", "ft_pct". All 1 for preseason files and rows without a games count (None)."""
+        keys = ["vol", *FACTOR_STATS, "fg_pct", "ft_pct"]
+        if not self.inseason_error or games_played is None or not np.isfinite(games_played):
+            return dict.fromkeys(keys, 1.0)
+        g = max(float(games_played), 0.0)
+        fit = self.p.error_shrink_fit
+        out = {}
+        for k in keys:
+            c, n0, floor = fit.get(k, fit.get("vol", (1.0, 0.0, 1.0)))  # a stat without its own fit: the volume one
+            out[k] = min(1.0, c * (floor + (1 - floor) * (n0 / (n0 + g) if n0 + g > 0 else 1.0)))
+        return out
+
+    def shrunk_sds(self, vol_sd: float, fg_sd: float, ft_sd: float, games_played: float | None
+                   ) -> tuple[float, np.ndarray, float, float]:
+        """(vol sd, stat-specific sds (FACTOR_STATS order), FG% sd, FT% sd) after the in-season shrink: vol x sqrt(k_vol);
+        stat-specific sd_s so that the stat's total variance is k_s x (vol^2 + sd_s^2): sqrt(max(0, k_s (vol^2 + sd_s^2) -
+        k_vol vol^2)); percentages x sqrt(k)."""
+        k = self.error_shrink_k(games_played)
+        if all(v == 1.0 for v in k.values()):
+            return vol_sd, self._stat_sd_vec, fg_sd, ft_sd
+        ks = np.array([k[s] for s in FACTOR_STATS])
+        stat = np.sqrt(np.maximum(ks * (vol_sd**2 + self._stat_sd_vec**2) - k["vol"] * vol_sd**2, 0.0))
+        return vol_sd * math.sqrt(k["vol"]), stat, fg_sd * math.sqrt(k["fg_pct"]), ft_sd * math.sqrt(k["ft_pct"])
 
     def game_variance(self, m: np.ndarray) -> np.ndarray:
         """Per-game variance of each raw stat (last axis = STATS) for season mean m, given the player plays."""
@@ -333,8 +402,10 @@ class SeasonSimulator:
             # --- season-level production error
             mpg = float(df.loc[pid, "mpg"]) if pid in df.index and "mpg" in df.columns else float("nan")
             vol_sd, fg_sd, ft_sd = self.error_sds(mpg)
-            vol = np.exp(rng.normal(0, vol_sd, N))
-            fac = np.exp(rng.normal(0, self._stat_sd_vec, (N, len(fi))))
+            vol_sd, stat_sd, fg_sd, ft_sd = self.shrunk_sds(vol_sd, fg_sd, ft_sd, self._games_played(pid))
+            # same random numbers either way; mean-neutral subtracts s^2/2 on the log scale (0.11.0, in-season)
+            vol = np.exp(rng.normal(0, vol_sd, N) - (0.5 * vol_sd**2 if self.mean_neutral else 0.0))
+            fac = np.exp(rng.normal(0, stat_sd, (N, len(fi))) - (0.5 * stat_sd**2 if self.mean_neutral else 0.0))
             fg_shift = rng.normal(0, fg_sd, N)
             ft_shift = rng.normal(0, ft_sd, N)
             m = np.broadcast_to(base, (N, len(STATS))).copy()
@@ -668,7 +739,8 @@ class SeasonSimulator:
             playoff_weeks=self.playoff_weeks, cats=[c.key for c in self.cats], totals=totals, games=games,
             stream_games=streams, cat_wins=wins, cat_losses=losses, rank=rank, playoff=playoff,
             champion=champ, runner_up=runner, matchups=self.matchups,
-            sources={"nba_schedule": self.nba.source, "matchups": self.matchups.source}, warnings=warnings,
+            sources={"nba_schedule": self.nba.source, "matchups": self.matchups.source,
+                     "inseason_error_shrink": self.inseason_error}, warnings=warnings,
         )
 
     def _playoffs(self, totals: np.ndarray, seeds: np.ndarray, week_pos: dict[int, int]) -> tuple[np.ndarray, np.ndarray]:

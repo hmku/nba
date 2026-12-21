@@ -24,6 +24,12 @@ scores to date (`fantasy data fetch-boxscores`, data/raw/espn_boxscores/) are th
 
 4. Players who play without a prior row (pop-prior-*, default since ros-proj-0.6.0): a population per-minute prior
    shrunk toward their games with STAT_N0 x POP_N0_MULT, flagged `prior_source = population` (low confidence).
+5. League-level offsets (league-offset-*, ros-proj-0.7.0, T-025; BUILT, NOT ADOPTED: off by default, opt in with
+   league_offset=True / `--league-offset`): before step 2 the prior of every
+   projection row is rescaled per stat by the league ratio actual / prior over all games played so far (FGA, REB, BLK
+   per minute; FG% from makes / attempts; shrunk toward 1 by its sampling noise vs the fitted cross-season spread tau).
+   Other stats are estimated and reported in the meta but not applied. Not adopted because rostered-quality PTS error
+   worsens in past seasons and the selection / tau are in-sample (docs section 2c).
 
 Output keeps the projections schema so every consumer works unchanged; `gp` becomes a RATE, not a count: 82 x the
 expected share of remaining (fantasy-season) team games played, i.e. consumers use gp / 82 as the per-game
@@ -48,25 +54,29 @@ from fantasy.model.team_minutes import constrain as constrain_team_minutes
 
 ROS_AVAIL_VERSION = "ros-avail-0.4"
 STAT_SHRINK_VERSION = "stat-shrink-0.1"
+LEAGUE_OFFSET_VERSION = "league-offset-0.1"
 # rest-of-season projection model (distinct from fantasy.inseason.INSEASON_VERSION, the in-season analysis tools)
 MINUTES_MODELS = ("ewma", "shrink")
 
 
 def inseason_model_version(minutes_model: str = "ewma", population_prior: bool = True,
-                           team_minutes: bool = False) -> str:
+                           team_minutes: bool = False, league_offset: bool = False) -> str:
     """Version of the rest-of-season projections. 0.5.0: mpg from the recency-weighted minutes models (minutes-*) +
     the mpg_next5 column; "shrink" reproduces 0.4.0 (equal-weight mpg shrink). 0.6.0: rows for every player who
     played without a projection row (pop-prior-*, T-023); `+team-min-*` when the team minute budget (T-022) is on.
-    population_prior=False (ewma) reproduces the 0.5.0 string."""
+    0.7.0: league-level stat offsets applied to the prior before the per-player shrink (league-offset-*, T-025).
+    population_prior=False (ewma, no offsets) reproduces the 0.5.0 string; league_offset=False the 0.6.0 one."""
     if minutes_model == "shrink":
         v = f"ros-proj-0.4.0+{ROS_AVAIL_VERSION}+{STAT_SHRINK_VERSION}"
     elif minutes_model == "ewma":
-        head = "ros-proj-0.6.0" if population_prior else "ros-proj-0.5.0"
+        head = "ros-proj-0.7.0" if league_offset else "ros-proj-0.6.0" if population_prior else "ros-proj-0.5.0"
         v = f"{head}+{ROS_AVAIL_VERSION}+{STAT_SHRINK_VERSION}+{MINUTES_MODEL_VERSION}"
     else:
         raise ValueError(f"unknown minutes_model {minutes_model!r}; choose from {MINUTES_MODELS}")
     if population_prior:
         v += f"+{POP_PRIOR_VERSION}"
+    if league_offset:
+        v += f"+{LEAGUE_OFFSET_VERSION}"
     if team_minutes:
         v += f"+{TEAM_MINUTES_VERSION}"
     return v
@@ -161,7 +171,7 @@ POP_PRIOR: dict[str, float] = {
 }  # fmt: skip
 POP_N0_MULT = 0.25
 POP_SOURCE = "inseason_population_prior"
-INSEASON_MODEL_VERSION = inseason_model_version("ewma")  # the default (no team budget: see DEFAULT_TEAM_MINUTES)
+INSEASON_MODEL_VERSION = inseason_model_version("ewma")  # the default (league offsets off) (no team budget: see DEFAULT_TEAM_MINUTES)
 POP_N0: dict[str, float] = {k: v * POP_N0_MULT if k != "mpg" else v for k, v in STAT_N0.items()}
 
 
@@ -357,6 +367,96 @@ def shrink_line(prior: pd.Series, tot: pd.Series, g: float, mpg: float | None = 
     return out
 
 
+# ------------------------------------------------------------------------------------------ league offsets
+# league-offset-*, T-025: the preseason prior can miss the whole league's level (2026-27: FG% -1.1 pp, scoring down;
+# docs/research/inseason_updates.md section 2c). The per-player shrink pulls every player toward his own prior, so a
+# league-wide miss persists in the posterior with the prior's weight n0 / (n0 + M). Before that shrink the prior is
+# rescaled per stat by a league ratio = sum(actual) / sum(prior rate x actual minutes) over every game played by a
+# projected player (FG% / FT%: makes / (prior % x actual attempts), i.e. percentages from makes and attempts), itself
+# shrunk toward 1 with weight tau^2 / (tau^2 + se^2) (se clustered by player).
+OFFSET_STATS = [*RATE_STATS, "fg_pct", "ft_pct"]
+OFFSET_PCT = {"fg_pct": ("fgm", "fga"), "ft_pct": ("ftm", "fta")}
+# tau = sd of the league-level ratio around 1 across seasons, FITTED (method of moments, sampling variance removed) on
+# ESPN preseason projections vs bbref season totals 2021-22..2025-26, 5 seasons (fit_league_offset.py,
+# report_league_offset.json); a different prior (ESPN, not ours) than production's: a proxy for the spread.
+LEAGUE_OFFSET_TAU: dict[str, float] = {'fga': 0.0104, 'fta': 0.0591, 'fg3m': 0.0456, 'reb': 0.0096, 'ast': 0.0309, 'stl': 0.0361, 'blk': 0.0654, 'tov': 0.029, 'fg_pct': 0.0102, 'ft_pct': 0.0287}  # fmt: skip
+# stats whose offset is APPLIED when league_offset is on (others estimated, reported only): SELECTED IN-SAMPLE on the
+# rolling-origin backtests
+# (this season weeks 2-8, ESPN prior 2024-25 / 2025-26): FGA, FG%, REB, BLK do not worsen all-player player-week RMSE
+# in any of the three; FTA, FT%, STL, TOV, AST, 3PM do. Even these four worsen >= 24 mpg PTS (section 2c: not adopted).
+LEAGUE_OFFSET_APPLIED = ("fga", "reb", "blk", "fg_pct")
+LEAGUE_OFFSET_CLIP = (0.85, 1.15)  # safety bound on an applied ratio (not fitted; the fitted ratios are well inside)
+
+
+def league_offsets(prior: pd.DataFrame, played: pd.DataFrame, tau: dict[str, float] | None = None,
+                   applied: tuple[str, ...] | None = None) -> dict[str, dict]:
+    """League-level ratio actual / prior per OFFSET_STATS from games played to date.
+
+    prior: player_id, mpg, STATS (per-game line; rows with mpg <= 0 are ignored); played: box-score rows of games
+    PLAYED (player_id, COUNT_COLS). Rates are compared at actual minutes (prior per-minute rate x minutes), so the
+    minutes model's errors do not enter; FG% / FT% compare makes with prior % x actual attempts. Per stat: raw ratio,
+    its se (ratio estimator, clustered by player), weight tau^2 / (tau^2 + se^2), the applied ratio
+    1 + weight x (raw - 1) clipped to LEAGUE_OFFSET_CLIP, and the sample (players, games). Stats not in `applied`
+    (default LEAGUE_OFFSET_APPLIED) are reported with ratio 1 (`applied` False)."""
+    tau = tau or LEAGUE_OFFSET_TAU
+    applied = LEAGUE_OFFSET_APPLIED if applied is None else applied
+    pj = prior.drop_duplicates("player_id").set_index("player_id")
+    mpg = pd.to_numeric(pj["mpg"], errors="coerce").fillna(0.0)
+    pj = pj[mpg > 0]
+    d = played[played["player_id"].isin(pj.index)]
+    out: dict[str, dict] = {}
+    for s in OFFSET_STATS:
+        if s in OFFSET_PCT:
+            mk, at = OFFSET_PCT[s]
+            att = pd.to_numeric(pj[at], errors="coerce").fillna(0.0)
+            pct = pd.to_numeric(pj[mk], errors="coerce").fillna(0.0) / att.where(att > 0)
+            pct = pct.reindex(d["player_id"]).to_numpy()
+            ok = np.isfinite(pct)  # players without prior attempts have no prior % to compare with
+            exp = np.where(ok, pct, 0.0) * d[at].to_numpy(float)
+            act = np.where(ok, d[mk].to_numpy(float), 0.0)
+        else:
+            rate = pd.to_numeric(pj[s], errors="coerce").fillna(0.0) / pj["mpg"].astype(float)
+            exp = rate.reindex(d["player_id"]).to_numpy() * d["min"].to_numpy(float)
+            act = d[s].to_numpy(float)
+        g = pd.DataFrame({"pid": d["player_id"].to_numpy(), "a": act, "e": exp}).groupby("pid").sum()
+        A, E, n = float(g["a"].sum()), float(g["e"].sum()), len(g)
+        if E <= 0 or n < 2:
+            out[s] = {"raw": 1.0, "se": None, "weight": 0.0, "ratio": 1.0, "tau": tau[s],
+                      "players": n, "games": len(d), "applied": s in applied}
+            continue
+        raw = A / E
+        se = float(np.sqrt(n / (n - 1) * float(((g["a"] - raw * g["e"]) ** 2).sum())) / E)
+        w = tau[s] ** 2 / (tau[s] ** 2 + se**2)
+        ratio = float(np.clip(1.0 + w * (raw - 1.0), *LEAGUE_OFFSET_CLIP)) if s in applied else 1.0
+        out[s] = {"raw": round(raw, 5), "se": round(se, 5), "weight": round(w, 4), "ratio": round(ratio, 5),
+                  "tau": tau[s], "players": n, "games": len(d), "applied": s in applied}
+    return out
+
+
+def apply_league_offsets(df: pd.DataFrame, offsets: dict[str, dict],
+                         mask: pd.Series | np.ndarray | None = None) -> pd.DataFrame:
+    """The prior rescaled by the league ratios (rows in `mask`, default all): per-minute rates x ratio (mpg unchanged),
+    makes = (prior % x ratio) x rescaled attempts (capped at attempts), 3PM capped at FGM, PTS from the makes with the
+    row's own scoring ratio pts / (2 FGM + 3PM + FTM), as in shrink_line."""
+    out = df.copy()
+    m = np.ones(len(out), bool) if mask is None else np.asarray(mask, bool)
+    c = {s: float(offsets.get(s, {}).get("ratio", 1.0)) for s in OFFSET_STATS}
+    f = {s: pd.to_numeric(out[s], errors="coerce").fillna(0.0).to_numpy(float) for s in STATS}
+    raw = 2 * f["fgm"] + f["fg3m"] + f["ftm"]
+    pts_ratio = np.where(raw > 0, f["pts"] / np.where(raw > 0, raw, 1.0), 1.0)
+    new = dict(f)
+    for s in RATE_STATS:
+        new[s] = f[s] * c[s]
+    for pct, (mk, at) in OFFSET_PCT.items():
+        new[mk] = np.minimum(f[mk] * c[at] * c[pct], new[at])
+    new["fg3m"] = np.minimum(new["fg3m"], new["fgm"])
+    new["pts"] = np.where(raw > 0, pts_ratio * (2 * new["fgm"] + new["fg3m"] + new["ftm"]), f["pts"])
+    for s in STATS:
+        if not np.allclose(new[s], f[s]):  # untouched stats keep their exact prior values
+            out[s] = np.where(m, np.round(new[s], 3), f[s])
+    return out
+
+
 # -------------------------------------------------------------------------------------------------- update
 @dataclass(frozen=True)
 class UpdateSummary:
@@ -369,6 +469,7 @@ class UpdateSummary:
     unmatched: list[str] = field(default_factory=list)  # played in a box score, no projection row
     team_minutes: dict = field(default_factory=dict)  # team budget report (team_minutes.constrain), if applied
     population_summary: str = ""  # "population rows: N (top by mpg: ...)"
+    league_offsets: dict = field(default_factory=dict)  # stat -> league_offsets() entry (empty = off)
 
 
 def playoff_mult_remaining(m: np.ndarray, s_rem: float, s_season: float) -> np.ndarray:
@@ -389,7 +490,8 @@ def update_projections(prior: pd.DataFrame, player_games: pd.DataFrame, team_gam
                        fantasy_games: dict[str, int] | None = None,
                        minutes_model: str = "ewma", population_prior: bool = True,
                        positions: dict[str, str] | None = None,
-                       team_minutes: TeamMinutesParams | None = None) -> tuple[pd.DataFrame, UpdateSummary]:
+                       team_minutes: TeamMinutesParams | None = None,
+                       league_offset: bool = False) -> tuple[pd.DataFrame, UpdateSummary]:
     """Rest-of-season projections as of `as_of` (ISO date, games on that date included).
 
     minutes_model: "ewma" (default, fantasy.model.minutes: recency-weighted, from his minutes in games played in date
@@ -423,6 +525,10 @@ def update_projections(prior: pd.DataFrame, player_games: pd.DataFrame, team_gam
     confidence. positions: player_id -> positions for those rows (e.g. data/manual/positions_overrides.csv).
     team_minutes (T-022, team-min-*): rescale each team's rest-of-season mpg so sum(ros_share x mpg) meets the team
     budget (fantasy.model.team_minutes); per-minute rates unchanged, counting stats and mpg_next5 scale with mpg.
+    league_offset (T-025, league-offset-*): before the per-player shrink, the prior of every projection row
+    (prior_source = projection; population rows keep POP_PRIOR) is rescaled by the league ratios actual / prior
+    estimated from all games played so far by projected players (league_offsets / apply_league_offsets); players
+    without a game get the rescaled prior too. The offsets are in UpdateSummary.league_offsets.
     """
     if minutes_model not in MINUTES_MODELS:
         raise ValueError(f"unknown minutes_model {minutes_model!r}; choose from {MINUTES_MODELS}")
@@ -463,6 +569,11 @@ def update_projections(prior: pd.DataFrame, player_games: pd.DataFrame, team_gam
             df = pd.concat([df, pop.reindex(columns=df.columns)], ignore_index=True)
             for c in ("gp", "gp_sd", "mpg", *STATS):
                 df[c] = pd.to_numeric(df[c], errors="coerce").fillna(0.0)
+    offsets: dict[str, dict] = {}
+    if league_offset:
+        proj_rows = (df["prior_source"] == "projection").to_numpy()
+        offsets = league_offsets(df[proj_rows], pg[pg["played"]])
+        df = apply_league_offsets(df, offsets, proj_rows)
     rows = []
     for r in df.itertuples(index=False):
         mine = by_player.get(r.player_id)
@@ -557,7 +668,8 @@ def update_projections(prior: pd.DataFrame, player_games: pd.DataFrame, team_gam
     else:
         tm_report = {}
     out["inseason_as_of"] = as_of
-    out["inseason_version"] = inseason_model_version(minutes_model, population_prior, team_minutes is not None)
+    out["inseason_version"] = inseason_model_version(minutes_model, population_prior, team_minutes is not None,
+                                                     league_offset)
     team_n = {t: len(s) for t, s in schedules.items()}
     unlisted = sorted(out.loc[~feat["listed_any"] & (feat["m"] == 0)
                               & (df["team"].map(team_n).fillna(0) >= 3), "player_id"])
@@ -572,7 +684,7 @@ def update_projections(prior: pd.DataFrame, player_games: pd.DataFrame, team_gam
     summary = UpdateSummary(as_of=as_of, players=len(out), updated=updated,
                             max_team_games=int(max(team_n.values(), default=0)), warnings=warnings,
                             unlisted=unlisted, unmatched=unmatched, team_minutes=tm_report,
-                            population_summary=pop_summary)
+                            population_summary=pop_summary, league_offsets=offsets)
     return out, summary
 
 
@@ -674,7 +786,7 @@ def fantasy_season_games(end: str | None = None) -> dict[str, int]:
 
 def write_inseason(as_of: str, season: int = 2027, prior_path=None, out_path=None,
                    minutes_model: str = "ewma", population_prior: bool = True,
-                   team_minutes: TeamMinutesParams | None = None) -> dict:
+                   team_minutes: TeamMinutesParams | None = None, league_offset: bool = False) -> dict:
     """Read the preseason projections and the season's ESPN box scores, write the rest-of-season projections
     (default data/processed/projections_2026_27.inseason.csv, the default `load_projections()` file from then on)
     and a .meta.json next to them. Returns the meta dict (+ the biggest availability movers)."""
@@ -723,7 +835,7 @@ def write_inseason(as_of: str, season: int = 2027, prior_path=None, out_path=Non
                                    playoff_share_season=PLAYOFF_CALENDAR_SHARE,
                                    fantasy_games=fantasy_season_games(fantasy_end), minutes_model=minutes_model,
                                    population_prior=population_prior, positions=positions,
-                                   team_minutes=team_minutes)
+                                   team_minutes=team_minutes, league_offset=league_offset)
     warnings += summ.warnings
     if summ.unlisted:
         warnings.append(f"{len(summ.unlisted)} projected players never in a box score although their team played "
@@ -740,7 +852,8 @@ def write_inseason(as_of: str, season: int = 2027, prior_path=None, out_path=Non
     seen = out[out["team_games"] > 0]
     movers = seen.reindex((seen["gp"] - seen["gp_preseason"]).abs().sort_values(ascending=False).index).head(10)
     meta = {
-        "model_version": inseason_model_version(minutes_model, population_prior, team_minutes is not None),
+        "model_version": inseason_model_version(minutes_model, population_prior, team_minutes is not None,
+                                                league_offset),
         "as_of": as_of,
         "git_sha": sha,
         "output": str(out_path),
@@ -776,6 +889,13 @@ def write_inseason(as_of: str, season: int = 2027, prior_path=None, out_path=Non
                                       "(prior_source = population)"}
                              if population_prior else "off"),
         "team_minutes": ({**team_minutes.as_dict(), **summ.team_minutes} if team_minutes is not None else "off"),
+        "league_offset": ({"version": LEAGUE_OFFSET_VERSION, "offsets": summ.league_offsets,
+                           "rule": "prior per-minute rates and FG%/FT% of projection rows x ratio before the "
+                                   "per-player shrink; raw = sum(actual) / sum(prior rate x actual minutes) "
+                                   "(pct: makes / (prior % x attempts)) over all games played by projected players; "
+                                   "ratio = 1 + w (raw - 1), w = tau^2 / (tau^2 + se^2), se clustered by player",
+                           "report": "scripts/inseason_model/report_league_offset.json"}
+                          if league_offset else "off"),
         "games_missed_overrides": len(games_missed),
         "gtd_window_prior": {"players": len(skip), "games": GTD_EXPECTED_MISSED},
         "status": inj_note,

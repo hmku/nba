@@ -266,6 +266,10 @@ def update_projections_cmd(
     population_prior: bool = typer.Option(True, "--population-prior/--no-population-prior",
                                           help="rows for box-score players without a projection row (pop-prior-*, "
                                                "low confidence: prior_source=population)"),
+    league_offset: bool = typer.Option(False, "--league-offset/--no-league-offset",
+                                       help="EXPERIMENTAL, not adopted (inseason_updates.md 2c): rescale the prior by "
+                                            "league-level stat ratios before the per-player shrink (league-offset-*, "
+                                            "ros-proj-0.7.0); default off = ros-proj-0.6.0"),
     as_json: bool = typer.Option(False, "--json"),
 ) -> None:
     """Rest-of-season projections from the preseason projections + ESPN box scores to date (fantasy.model.inseason).
@@ -288,11 +292,12 @@ def update_projections_cmd(
 
     day = as_of or date.today().isoformat()
     res = write_inseason(day, season=season, out_path=Path(out) if out else None, minutes_model=minutes_model,
-                         population_prior=population_prior)
+                         population_prior=population_prior, league_offset=league_offset)
     market = REPO_ROOT / "var" / "projections_alt" / "market.csv"
     if alt and not out and market.exists():
         m = write_inseason(day, season=season, prior_path=market, out_path=market.with_name("market.inseason.csv"),
-                           minutes_model=minutes_model, population_prior=population_prior)
+                           minutes_model=minutes_model, population_prior=population_prior,
+                           league_offset=league_offset)
         res["market"] = {"output": m["output"], "rows": m["rows"]}
     _emit(res, as_json)
 

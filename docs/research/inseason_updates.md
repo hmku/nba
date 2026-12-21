@@ -4,7 +4,7 @@
 (`stat-shrink-0.1`) are both **fitted** on 2011-2026 box scores and beat the static preseason projection out of sample
 (test 2024-25 + 2025-26). `fantasy data update-projections --fetch` writes `data/processed/projections_2026_27.inseason.csv`,
 which every tool loads by default (`FANTASY_PROJECTIONS=preseason` reverts). Code: `src/fantasy/model/inseason.py`
-(`ros-proj-0.4.0`); fits: `scripts/inseason_model/` (reports `report_avail.json`, `report_stats.json`).
+(`ros-proj-0.4.0`; `ros-proj-0.7.0` = optional league-level offsets, built but not adopted, §2c); fits: `scripts/inseason_model/` (reports `report_avail.json`, `report_stats.json`, `report_league_offset.json`).
 
 Example (fitted, 70-game fantasy season): prior 38.5 ± 24 games, plays the first 20 of 20 team games →
 **55.0 expected fantasy-season games** (35.0 ± 10.9 of the remaining 50). Static prior: 43.5;
@@ -132,6 +132,95 @@ Same with the production 50/50 ours+ESPN prior (−13.8%); n0 refit on that prio
 n0 is "observed sample worth as much as our prior", not the literature's stabilisation point (which is against the
 population mean): it is large where the prior is already good (STL, BLK). FT% updating faster than FG% suggests the
 projection core over-regresses FT% (TODO, T-012).
+
+## 2c. League-level offsets before the shrink (`league-offset-0.1`, T-025) — built, NOT adopted (2026-12-21)
+**Status:** code ships, **off by default** (production stays `ros-proj-0.6.0`; `fantasy data update-projections
+--league-offset` opts in → `ros-proj-0.7.0+…+league-offset-0.1`, meta key `league_offset`). It removes most of this
+season's league-wide FG% miss (week-start FG% bias −1.2 → −0.25 pp per game OOS) and a third of the PTS miss, but a
+quant review found it over-corrects rostered-quality players in past seasons (below), and its stat selection and τ are
+in-sample. Applied stats when on: FGA, REB, BLK per minute and FG%; minutes untouched.
+- **Why not adopted (finding 1).** For players projected ≥ 24 mpg, player-week PTS RMSE is worse in all three sets
+  (+0.031 ± 0.040 this season, +0.017 ± 0.012 2024-25, +0.008 ± 0.003 2025-26; pooled ≈ +0.009 ± 0.003, ~2.7 SE).
+  It is worse even at ACTUAL minutes in 2025-26 (rate-only PTS +0.013 ± 0.003) and in 2024-25 the rate-only PTS bias
+  goes +0.06 → +0.54 per week. So the "minutes model under-projects starters" explanation below holds only for this
+  season: a single league-wide ratio, estimated mostly from bench minutes, over-corrects starters. Small in size
+  (≤ 0.25% of RMSE) but it is the pool we roster.
+- **Finding 2 (in-sample).** Which stats to apply was chosen on these same backtests, and τ was fitted on seasons that
+  include the 2024-25 / 2025-26 backtest seasons. The gains above are therefore optimistic.
+- **Needed to adopt:** (a) tier-specific offsets (≥ 24 mpg separately) or weighting the ratio by the rostered pool
+  instead of all minutes; (b) leave-one-season-out τ; (c) refit `STAT_N0` with offsets on (n0 was fitted against an
+  un-offset prior); (d) a selection rule fixed before looking at results, then one confirmatory backtest.
+- **Why.** The per-player shrink (§2) pulls each player toward his own preseason rate. A miss shared by the whole
+  league (2026-27: FG% −1.1 pp, scoring down; weekly audit 2026-12-21, bias_audit_2026-11-09) stays in the posterior
+  with the prior's weight n0 / (n0 + M), about half for a starter at mid-season.
+- **Method (fitted).** Per stat, ratio = Σ actual / Σ (prior per-minute rate × actual minutes) over every game played
+  by a projected player so far. FG% / FT% use makes / (prior % × actual attempts), so percentages stay makes/attempts.
+  The SE is clustered by player. The ratio is shrunk toward 1 with weight τ² / (τ² + SE²) and clipped to
+  [0.85, 1.15] (safety bound, a prior; never binding so far). It is applied to the prior line of every
+  `prior_source = projection` row (players without a game too), then §2 runs unchanged. Makes = (prior % × ratio) ×
+  rescaled attempts; PTS follows from the makes with the player's own scoring ratio. Population rows keep `POP_PRIOR`.
+- **τ (fitted, a proxy).** τ = the sd around 1 of the season-level ratio of bbref totals to ESPN's preseason
+  projection, 2021-22..2025-26 (5 seasons, ~208 players each; method of moments, sampling variance removed).
+  Values: FG% 0.010, FGA 0.010, REB 0.010, AST 0.031, TOV 0.029, FT% 0.029, STL 0.036, 3PM 0.046, FTA 0.059, BLK 0.065.
+  Production's prior is the 50/50 ours + ESPN blend, not ESPN alone. Five seasons give τ to roughly ±30%.
+- **Offsets as of 2026-12-20** (8,133 games, 393 players; raw ± SE → applied):
+
+| stat | raw ratio ± SE | weight | applied |
+|---|---|---|---|
+| FG% | 0.969 ± 0.005 (−1.5 pp at .47) | 0.81 | **0.975** |
+| FGA / min | 0.962 ± 0.009 | 0.57 | **0.979** |
+| REB / min | 0.970 ± 0.009 | 0.53 | **0.984** |
+| BLK / min | 0.941 ± 0.020 | 0.91 | **0.947** |
+| TOV / min | 1.021 ± 0.015 | 0.80 | not applied |
+| AST / min | 0.979 ± 0.014 | 0.83 | not applied |
+| STL / min | 0.986 ± 0.016 | 0.83 | not applied |
+| 3PM / min | 1.017 ± 0.017 | 0.88 | not applied |
+| FTA / min | 1.011 ± 0.017 | 0.92 | not applied |
+| FT% | 0.994 ± 0.005 | 0.97 | not applied |
+
+  By projected mpg the raw ratios agree (FG% 0.967 ± 0.006 at ≥ 24 mpg vs 0.973 ± 0.008 below; FGA 0.966 vs 0.954;
+  BLK 0.943 vs 0.939). So one league-level offset, not a tier-level one.
+- **Effect if switched on, 2026-12-20 file** (191 players ≥ 24 mpg): FG% −0.75 pp (median −0.70), PTS −0.24 per game,
+  FGA −0.07, REB −0.04, BLK −0.02. Projected FG% of that group .473 → .466.
+- **Backtest (rolling origin, production code `update_projections`, offsets fitted only on games before the week).**
+  This season: league weeks 2-8, prior = `projections_2026_27.csv` as committed before each week (7,271 player-games,
+  2,367 player-weeks, 387 players). Prior seasons: ESPN's preseason projection as the prior, 7-day weeks 2-21 of
+  2024-25 and 2025-26 (~16k player-games each). Metric: RMSE of player-week sums of actual − projected; FG% as makes −
+  projected % × attempts. Δ = new − old, cluster bootstrap over players (200).
+
+| set | PTS | FGA | REB | BLK | FG% (makes) |
+|---|---|---|---|---|---|
+| 2026-27 all (old RMSE 12.40 / 7.79 / 4.79 / 1.35 / 2.55) | **−0.056 ± 0.026** | **−0.034 ± 0.010** | **−0.010 ± 0.002** | **−0.007 ± 0.002** | −0.010 ± 0.009 |
+| 2026-27 proj ≥ 24 mpg | +0.031 ± 0.040 | +0.008 ± 0.014 | −0.005 ± 0.004 | −0.003 ± 0.002 | −0.015 ± 0.014 |
+| 2024-25 all (ESPN prior) | −0.006 ± 0.009 | −0.003 ± 0.002 | +0.001 ± 0.001 | −0.002 ± 0.001 | −0.001 ± 0.003 |
+| 2024-25 ≥ 24 mpg | +0.017 ± 0.012 | +0.002 ± 0.003 | −0.000 ± 0.001 | −0.002 ± 0.001 | −0.001 ± 0.004 |
+| 2025-26 all (ESPN prior) | +0.000 ± 0.002 | −0.002 ± 0.001 | −0.009 ± 0.002 | −0.010 ± 0.003 | +0.001 ± 0.001 |
+| 2025-26 ≥ 24 mpg | +0.008 ± 0.003 | −0.001 ± 0.001 | −0.006 ± 0.003 | −0.008 ± 0.004 | +0.002 ± 0.001 |
+
+  - **Bias, this season, per game** (old → new): PTS −0.62 → −0.38 (± 0.10), FGM −0.28 → −0.16, FGA −0.40 → −0.31,
+    BLK −0.044 → −0.031, FG% makes −0.097 → −0.020 (−1.2 → −0.25 pp at 8.0 FGA). At ≥ 24 mpg FG% −0.114 → −0.014.
+  - The gains are big when the league miss is big (this season) and about zero when it is small (prior seasons'
+    ratios 0.99-1.01 for FGA / FG%). The worst case is PTS at ≥ 24 mpg: +0.017 ± 0.012 (2024-25) and +0.008 ± 0.003
+    (2025-26) on an RMSE of ~13 per week, i.e. ≤ 0.13% — small, but worse beyond noise when pooled: not adopted.
+  - ≥ 24 mpg PTS this season flips from −0.09 to +0.21 per game. At ACTUAL minutes the same rates are right
+    (player-week PTS bias −1.07 → −0.08, ΔRMSE −0.041 ± 0.037). The flip is the minutes model under-projecting this
+    tier (+0.5 mpg, weekly audit): a minutes question, not this offset.
+- **Stat selection (fitted on these backtests, so in-sample in that sense).** The same method on all 10 stats
+  (`all` arm in the report) worsens player-week RMSE for FTA in every set (+0.008 ± 0.007, +0.016 ± 0.004,
+  +0.025 ± 0.014), STL (+0.004 ± 0.001 this season), TOV (+0.007 ± 0.004 this season, +0.006 ± 0.003 2025-26),
+  FT% and 3PM in one set each, while AST is mixed. Those are estimated and written to the meta but not applied
+  (`LEAGUE_OFFSET_APPLIED`). Rule: apply a stat only if no set worsens beyond noise and at least one improves. TOV is
+  under-simulated at the team level (audit z +0.36 ± 0.10); its per-minute offset (1.02) does not fix that per game,
+  because projected minutes are too high for low-tier players. Left for the minutes / sim-variance work.
+- **Shrinkage.** No shrinkage toward 1 (`sel_noshrink`) is better on this season's full population (PTS −0.074 vs
+  −0.056) but worse at ≥ 24 mpg (+0.084 ± 0.067) and in 2024-25. The τ-shrink is kept.
+- **Minutes are out of scope.** The minutes miss is tier-specific (by ADP tier: top 50 −0.33 ± 0.28, 51-150
+  +0.34 ± 0.35, rest −2.43 ± 0.37 mpg), so a league-level minutes offset would move rostered players the wrong way.
+  Minutes belong to `minutes.py` / `team_minutes.py`.
+- **Caveats.** The offset is relative to whatever prior is in use, so each update re-estimates it from all games to
+  date (no recency weighting tested). The prior-season test uses ESPN's prior, not ours. τ comes from 5 seasons. The
+  sim's per-category calibration (fg_pct z −0.43, blk −0.31) should be re-checked at the next weekly audit.
+  Reproduce: `python scripts/inseason_model/fit_league_offset.py --n-boot 200` → `report_league_offset.json`.
 
 ## 2b. Players without a projection row (`pop-prior-0.1`, T-023, `ros-proj-0.6.0`, 2026-11-09)
 **Answer:** every player with box-score minutes now gets a row. Before, ~90 players were dropped, including

@@ -440,6 +440,103 @@ Pick 1 is Jokić in 200/200 sims in both runs. At pick 24 Kawhi Leonard is taken
 - **Conclusion:** the switch is a modelling-correctness change, with no material effect on the draft at the top.
   It matters more for in-season streaming and waiver decisions, where low-volume players are the candidates.
 
+## 9. In-season shrink of the season-level error (season-sim-0.11.0, 2026-12-21, T-033)
+**Question.** The weekly audit (`data/processed/audit/2026-12-20/report.md`, weeks 1-8, 48 matchups) found the simulator
+under-confident: matchup favourites 66% predicted vs 81% won, category slope 1.22 ± 0.13, weekly team totals var(z)
+0.53-0.73 for 3PM/PTS/REB/AST/BLK/FG% (should be 1). Hypothesis (weekly_audit_2026-12-14.md): the section-1 error is still
+at its preseason size although the in-season file (`model/inseason.py`) already uses each player's games.
+
+**1. Decomposition (fitted, in sample: weeks 1-8, 96 team-weeks, 10k sims;
+`scripts/sim_calibration/error_shrink_backtest.py` -> `report_error_shrink_2026-12-20.json`).** Re-running each week-start
+sim with all projection-error sds = 0 raises var(z) to 3PM 0.97, AST 0.93, PTS 0.83, REB 0.84, BLK 0.84, FG% 0.79 (SE
+≈ 0.12); the projection error is 22-46% of the sim's weekly variance for counting stats (3PM 46%, AST 35%, PTS 28%). So the
+projection error is the main excess, but not the only one: even with no projection error PTS/REB/BLK/FG% stay below 1
+(game noise + availability + lineup part ≈ 15-20% too wide at team level; FG% "mix" variance). A regression of squared
+residuals on the two variance parts is too noisy to split them (SEs ≈ 1). Player level, this season: week totals of
+≥ 24 mpg players given games played have var(z) 1.05-1.58 against game noise alone, so per-player error exists, but the
+implied error variance (mu²-weighted) is ~1/3 of the sim's preseason one (e.g. FGA 0.022 ± 0.003 vs 0.073, 3PM 0.065 ±
+0.011 vs 0.194, AST 0.037 ± 0.006 vs 0.106).
+
+**2. Fit (out of sample, 2024-25 + 2025-26; `scripts/sim_calibration/inseason_error_weighted.py` ->
+`report_inseason_error.json`).** Prior = `proj_backtest.project_core` on the seasons before (player_totals 2022-26) blended
+50/50 with ESPN's preseason projection; posterior = the **production** `inseason.update_projections` (ros-proj-0.5.0:
+population prior and league offset off) as of every 7th day; target = his rest-of-season games (adopted: the sim draws the
+error once per season) and, as a check, the next 7 days. Per player-checkpoint and stat (posterior ≥ 15 mpg, stat mean
+≥ 0.3): excess = (actual total − G·m)² − G·var_game(m) (production noise model), scale = (G·m)² × the sim's preseason
+variance for that player and stat (tier vol² + stat sd²); the common volume factor from cross products of two stats'
+deviations minus their within-game noise covariance (scale (G·m_s)(G·m_t)·vol²); FG%/FT%: binomial noise removed, scale =
+attempts² × tier sd². k(g) = Σ excess / Σ scale by bins of games played g, then WLS of k(g) = c·(floor + (1 − floor)·n0/(n0 +
+g)); player-season cluster bootstrap (200; 765 player-seasons). **Per-stat k is not flat**, so each factor stat has its own
+curve for its total variance; the engine shrinks the volume factor by k_vol and gives the stat-specific factor the rest,
+sd_s² → max(0, k_s(vol² + sd_s²) − k_vol·vol²).
+
+| component | k at ≥ 5 games (SE) | sd ratio at 20 games (SE) | next-week check k (SE) |
+|---|---|---|---|
+| volume factor | 0.36 (0.03) | 0.59 (0.03) | 0.31 (0.02) |
+| FGA / FTA | 0.32 (0.02) / 0.41 (0.04) | 0.55 (0.02) / 0.63 (0.03) | 0.25 / 0.35 |
+| 3PM | 0.23 (0.02) | 0.47 (0.02) | 0.21 |
+| REB / AST | 0.36 (0.03) / 0.33 (0.03) | 0.60 (0.02) / 0.56 (0.02) | 0.34 / 0.27 |
+| STL / BLK / TOV | 0.74 (0.07) / 0.42 (0.04) / 0.50 (0.05) | 0.84 (0.04) / 0.64 (0.03) / 0.69 (0.03) | 1.07 (0.15) / 0.25 / 0.38 |
+| FG% / FT% | 0.72 (0.09) / 0.62 (0.08) | 0.82 (0.05) / 0.79 (0.05) | −0.05 (0.19) / 0.67 (0.15) |
+
+Constants with their (c, n0, floor) and SEs: `calibration.INSEASON_ERROR_SHRINK`. n0 and floor are poorly identified one by
+one; the sd ratio is not. FT%: n0 is not identified (a constant sd ×0.79-0.81 after the first game). This season's own
+week-start files (in sample) give pooled counting k 0.26 (0.03), volume 0.32 (0.04). FG% at the week horizon is swamped by
+binomial noise; the rest-of-season estimate is the precise one.
+- **The volume error falls fast over the first ~5 games and then levels off** at ~0.55-0.6 of its preseason sd: roles,
+  injuries and trades keep moving after the projection has learned the player's level.
+- **STL barely shrinks** (k 0.74 rest of season, 1.07 next week): steals rates stabilise slowly (inseason STAT_N0 stl ≈
+  1,400 minutes), so the season's games teach the projection little.
+- **Even at day 0 the volume-weighted error is below the sim's preseason one** (pooled k 0.64 (0.04), sd ×0.80): the
+  section-1 fit is an unweighted average over players (role players' large relative errors dominate) of the baseline
+  method; the blend and the players who carry team volume do better. Preseason/draft-time sims keep the section-1 sizes
+  (unchanged by request); a candidate follow-up for the draft tools.
+- **Mean-neutral factors (adopted with the shrink).** The log-normal season factors exp(N(0, σ)) keep the median, so they
+  inflate the mean by exp(σ²/2) (preseason 15-24 mpg 3PM: +13%). With a g-dependent σ that inflation would differ between
+  players with few and many games (about +8% vs +4% on 3PM), a bias toward low-game pickups in add/stream comparisons. In
+  season the factors are drawn exp(N(−σ²/2, σ)) (same random numbers); preseason files keep 0.10.0's median-neutral draws.
+- Method 1 (`inseason_error_fit.py`, supporting): the unweighted relative-error version (the section-1 form) shows the same
+  volume shape (sd ratio 0.67 (0.04) at 20 games, rest of season); it answers a per-player question, not the team-total one.
+- Choices made after seeing this season's audit (not pre-registered): the volume weighting, the rest-of-season horizon
+  and the curve form. The fit itself uses only 2024-26.
+
+**3. Backtest (this season's weeks 1-8 re-simulated at each week start with the current code; week 1 uses the preseason
+file, so only weeks 2-8 change; 10,000 sims; in sample for the outcome, out of sample for the fitted parameters;
+`scripts/sim_calibration/error_shrink_backtest.py` -> `report_error_shrink_2026-12-20.json`).**
+
+| | season-sim-0.10.0 | 0.11.0 (shrink, mean-neutral) | shrink, median-neutral | no projection error (bound) |
+|---|---|---|---|---|
+| matchup Brier (n = 48) | 0.1786 | 0.1766 | 0.1767 | 0.1760 |
+| paired Δ vs 0.10.0 (SE) | | −0.0020 (0.0015) | −0.0019 (0.0013) | −0.0026 (0.0023) |
+| category Brier (n = 432) | 0.1930 | 0.1922 | 0.1924 | 0.1921 |
+| paired Δ vs 0.10.0 (SE) | | −0.0008 (0.0006) | −0.0006 (0.0005) | −0.0009 (0.0009) |
+| category slope (SE) | 1.22 (0.13) | 1.16 (0.13) | 1.16 (0.12) | 1.10 (0.12) |
+| matchup slope | 1.71 | 1.59 | 1.60 | 1.49 |
+| var(z) FG% / FT% / 3PM / PTS / REB | .73 / .93 / .53 / .60 / .66 | .73 / .95 / .87 / .75 / .77 | .74 / .97 / .82 / .72 / .75 | .79 / 1.04 / .97 / .83 / .84 |
+| var(z) AST / STL / BLK / TOV / games | .61 / 1.05 / .68 / .95 / .95 | .82 / 1.09 / .78 / 1.05 / .95 | .79 / 1.07 / .76 / 1.03 / .95 | .93 / 1.19 / .84 / 1.20 / .95 |
+| mean z FG% / 3PM / PTS / REB | −.43 / −.09 / −.02 / −.07 | −.43 / +.28 / +.24 / +.05 | −.43 / +.18 / +.15 / .00 | −.44 / +.33 / +.28 / +.07 |
+| mean z AST / STL / BLK / TOV | +.19 / +.07 / −.31 / +.36 | +.46 / +.17 / −.20 / +.54 | +.36 / +.09 / −.26 / +.45 | +.52 / +.19 / −.20 / +.59 |
+
+var(z) SE ≈ 0.08-0.15. Mean-neutral − median-neutral, paired (negative = mean-neutral better): matchup Brier -0.0002 (0.0004), category Brier -0.0001 (0.0003).
+**Adopted: shrink + mean-neutral** — it does not worsen Brier and is directionally better on every Brier score and slope;
+no gain reaches 2 SE (matchup 1.3 SE, category 1.2 SE).
+**Mean z.** The preseason-size log-normal inflation was hiding an under-projection: with no projection error at all the
+sim's mean is below the actual totals (3PM +0.33, PTS +0.28, AST +0.52, TOV +0.59 SD). Mean-neutral draws expose it
+(3PM +0.28, PTS +0.24, AST +0.46, TOV +0.54). That is a projection problem (week-start projections too low for rostered
+players' AST/TOV/3PM; streaming volume), not the simulator's: T-025 (league offsets) and the projection-bias audit.
+
+**Caveats.**
+- 48 matchups: "does not worsen, directionally better", not a significant improvement.
+- Conservative in two ways: week sims use the rest-of-season k although the next-week k is ~10-20% smaller for counting
+  stats (0.27 vs 0.33 pooled: ~10% too much projection sd for week sims); and k is a level-scale (volume-weighted squared
+  error) ratio applied to log-scale sds, which for these sizes slightly overstates the remaining variance.
+- The remaining under-dispersion (var(z) 0.73-0.87 for PTS/REB/AST/BLK/3PM/FG%; FG% 0.79 even with no projection error)
+  is in the game noise + availability + lineup part at team level (player-level noise is if anything under-stated), not
+  the projection error: next candidate (availability spell variance within a week, FG% mix variance).
+- The backtest prior is not the production preseason file (no overlays/manual roles); league offsets off (T-025 ships
+  them off by default). Population-prior rows (players without a projection) and unknown/replacement ids keep k = 1
+  (their error is not the fitted population's). Week 1 (preseason file) is unchanged by design.
+
 ## Limitations
 - The season error is fitted to the baseline method, not the blend (section 1 caveat). Rookies and players with
   less than one prior season are excluded from the fit; the simulator gives them their mpg tier's error, which
@@ -451,3 +548,14 @@ Pick 1 is Jokić in 200/200 sims in both runs. At pick 24 Kawhi Leonard is taken
   3PM noise was not modelled by era.
 - Absence structure: DNP-coach's-decision games count as missed, which is right for fantasy. Mid-season trades
   and 10-day contracts are excluded.
+
+### 9.x Second review (2026-12-21) - accepted caveats and one fix
+- **Fixed:** a player with 0 games once the season is under way (some player has >= 5 games) gets k = 1, not the day-0
+  level c: his projection is still the prior (long injury, no role), so the day-0 rows of the fit don't describe him and
+  the shrink would have flattered return-from-injury adds. Test `test_zero_games_mid_season_keeps_preseason_error`.
+- **REB (and BLK) clip binds at low games:** max(0, .) in `shrunk_sds` binds for REB below ~20 games (its stat-specific
+  sd is only 0.05), so REB's in-season error is up to ~12 % too wide in sd for low-game players (REB loads on the
+  volume factor less than 1 in season). Conservative, small; a per-stat volume loading would fix it.
+- **Fit scope:** players >= 15 posterior mpg, >= 2 games in the horizon, league offset off; the engine applies it to
+  everyone in season (< 15 mpg is an extrapolation using the 15-24 tier's sds).
+- **Preseason error ~20 % too wide in sd** (pooled day-0 k 0.64) also affects draft-time sims; left unchanged, task added.

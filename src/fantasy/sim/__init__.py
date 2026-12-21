@@ -23,4 +23,8 @@ See docs/research/season_simulator.md for the model and docs/research/sim_calibr
 #        everyone on his return and released him (Leonard in 54% of sims, 2026-11-16; il_replacement.md)
 # 0.10.0: in season, starts after the last completed week with the real category records banked (T-018); injury spells of
 #        players listed out start this week, not on opening night; moves count only for the weeks left (--no-banked)
-SIM_VERSION = "season-sim-0.10.0"
+# 0.11.0: in-season projection files: the season-level projection error shrinks with the player's games played this season
+#        (variance x k(g) per component, cal.INSEASON_ERROR_SHRINK, fitted out of sample on 2024-25 + 2025-26, T-033; at 20
+#        games sd x0.59 volume, x0.47 3PM .. x0.84 STL, FG% x0.82, FT% x0.79) and the log factors are mean-neutral.
+#        Preseason files (draft tools, preseason sims) unchanged. `error_shrink=False` reproduces 0.10.0. sim_calibration.md 9.
+SIM_VERSION = "season-sim-0.11.0"

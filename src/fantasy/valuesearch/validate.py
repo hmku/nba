@@ -79,7 +79,7 @@ def _grade(rosters: dict[int, list[str]], truths: list[str], seed: int) -> dict:
 
     out = {}
     for name in truths:
-        res = _E["truths"][name].simulator(SimParams(n_sims=_E["n_eval"], seed=seed)).run(
+        res = _E["truths"][name].simulator(SimParams(n_sims=_E["n_eval"], seed=seed, error_shrink=False)).run(
             LeagueState(rosters=rosters, my_team=1, source="validate"))
         i = res.tindex(1)
         out[name] = {"p_playoffs": float(res.playoff[:, i].mean()), "p_title": float((res.champion == i).mean()),
