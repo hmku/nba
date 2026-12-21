@@ -16,7 +16,7 @@ from typer.testing import CliRunner
 from fantasy.cli import app
 from fantasy.db import rest
 from fantasy.db.schema import model_runs, transactions
-from fantasy.lineup import record
+from fantasy.lineup import LINEUP_MODEL_VERSION, record
 from fantasy.ops.common import engine
 from fantasy.ops.testing import use_test_db
 
@@ -51,7 +51,7 @@ def test_plan_save_writes_compact_row_idempotently(tmp_path, proj_path):
     assert "week_plan" not in out  # display output unchanged without --week ...
     [row] = runs("lineup_plan")
     s = row["summary"]
-    assert row["model_version"] == "lineup-0.4.1" and row["params"]["rest_share_label"] == "prior"
+    assert row["model_version"] == LINEUP_MODEL_VERSION and row["params"]["rest_share_label"] == "prior"
     assert s["schema"] == "lineup_plan/1" and s["date"] == "2026-10-21" and s["week"] == 1
     assert s["opponent"]["team_id"] == 2
     # ... but the saved row always has the rest of the week

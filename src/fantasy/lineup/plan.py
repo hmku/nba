@@ -54,7 +54,10 @@ from fantasy.sim.schedule import NBASchedule
 #        opponent players sitting in IL stay there (an untagged one made MY plan fail as infeasible); analytic PTS
 #        variance built from FGA/FGM/FTA/FTM/3PM like the Monte Carlo (was ~10% low); il_moves no longer counts an
 #        IL slot being vacated as used; locked starters with a game today get P(plays) = 1 (locked_p_play)
-LINEUP_MODEL_VERSION = "lineup-0.4.1"
+# 0.4.2: an Out player may fill a position-eligible starting slot when the roster leaves no legal alternative
+#        (opponent with a full IL and one healthy C made the plan infeasible, 2026-12-21); only when no other legal
+#        lineup exists (OUT_START_PENALTY -1e6), so feasible cases are unchanged; my side warns forced_out_starter
+LINEUP_MODEL_VERSION = "lineup-0.4.2"
 # PRIOR (not calibrated): smallest gain in expected categories won worth bothering the user with. Needed because with
 # common random numbers the paired SE is tiny, so a meaningless +0.0003 can clear 2 SE.
 RATIO_BENCH_MIN_EFFECT = 0.05
@@ -526,6 +529,10 @@ def build_plan(
 
     today = day_summary(me.players, res.labels[0], me.P[:, 0], res.values[:, 0], slots, days[0])
     start = set(slots.starting)
+    forced = [f"{p.name} in {lab}" for p, lab in zip(me.players, res.labels[0], strict=True) if p.is_out and lab in start]
+    if forced:
+        warnings.append(f"forced_out_starter: {', '.join(forced)} (no legal lineup without him; slot effectively "
+                        "empty -- consider an add or an IL move)")
     tipoff = tipoff_notes(me, res, slots)
     out = {
         "date": days[0].isoformat(), "days": [d.isoformat() for d in days],

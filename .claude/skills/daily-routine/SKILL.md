@@ -152,7 +152,7 @@ is interested in X; details private"). A thread message
   opportunity`. Check the form; if the IL pair has no game that day, a scratch league file with their status set to O
   is a fair stand-in for analysis (say so); never use it to execute. `side: "opponent"` = the
   opponent's captured roster is impossible (re-sync; not our problem to fix). An opponent's untagged player in IL is
-  modelled as staying there (warning only, lineup-0.4.1; `inseason stream`/`opportunity` too since inseason-0.3.2 — before that they failed `infeasible_roster` on such an opponent, 2026-11-09 Caruso). `--locked` starters with a game today are taken to play
+  modelled as staying there (warning only, lineup-0.4.1; `inseason stream`/`opportunity` too since inseason-0.3.2 — before that they failed `infeasible_roster` on such an opponent, 2026-11-09 Caruso). An Out player may fill a starting slot only when no other legal lineup exists (lineup-0.4.2; 2026-12-21 Yeet: 16 players, IL full, one healthy C → `infeasible_roster[opponent]` before); on MY side the plan then warns `forced_out_starter` = an effectively empty slot, an add/IL signal. `--locked` starters with a game today are taken to play
   (P = 1, `params.locked_p_play`); if one was ruled out at tip-off, re-sync so his tag is O. Read `target_slots` (the full
   final state to reach), `changes_vs_current`, `il_moves`, `decide_at_tipoff` (with `swap_with`), `warnings`, and
   `expected` (report the week as expected cats won of 9 ± SE — `monte_carlo.plans.optimized.expected_cats` (top-level key of the plan JSON, not under `expected`; path fixed 2026-12-12) ±

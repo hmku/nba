@@ -1,9 +1,9 @@
 """Exact daily lineup assignment (position-aware).
 
 Players are rows; columns are the starting slots (PG, SG, G, SF, PF, F, C, C, Util, Util), the bench slots and the
-IL slots. Score(player, starting slot) = the player's value that day if he is eligible for the slot (and startable),
-score(player, BN) = 0, score(player, IL) = 0 if IL-eligible. Every player must get a column; ineligible pairs are
-forbidden. Maximising the total score is a rectangular linear assignment problem, solved exactly by
+IL slots. Score(player, starting slot) = the player's value that day if he is eligible for the slot and startable,
+OUT_START_PENALTY if eligible but Out (only chosen when no other legal lineup exists), score(player, BN) = 0,
+score(player, IL) = 0 if IL-eligible. Every player must get a column; position-ineligible pairs are forbidden. Maximising the total score is a rectangular linear assignment problem, solved exactly by
 scipy.optimize.linear_sum_assignment (Hungarian / Jonker-Volgenant).
 
 Tie-breaks (deterministic, far below any value difference that matters): +KEEP_BONUS for keeping a player's current
@@ -27,6 +27,12 @@ from fantasy.inseason.lineup import slot_eligibility
 
 KEEP_BONUS = 1e-7
 IL_BONUS = 2e-7
+# A non-startable (Out) player may still SIT in a position-eligible starting slot when nothing else can fill it
+# (2026-12-21: Yeet had 16 players, 3 IL full, and only one healthy C -> the second C slot could only hold the Out
+# Sharpe; forbidding it made the whole plan infeasible). He scores nothing there. The penalty is far below any real
+# value (also the unshifted --protect-ratios ones, which can be negative) but far above _FORBID / 2, so he starts
+# only when NO lineup without an Out starter is legal -- every feasible case solves exactly as in lineup-0.4.1.
+OUT_START_PENALTY = -1e6
 _FORBID = -1e9
 
 
@@ -66,8 +72,8 @@ def score_matrix(
             elif s == "IL":
                 if il_ok[i]:
                     M[i, j] = IL_BONUS if tie_breaks else 0.0
-            elif startable[i] and eligible(positions[i], s):
-                M[i, j] = float(values[i])
+            elif eligible(positions[i], s):
+                M[i, j] = float(values[i]) if startable[i] else OUT_START_PENALTY
             if tie_breaks and M[i, j] > _FORBID / 2 and current is not None and current[i] == s:
                 M[i, j] += KEEP_BONUS
     return M

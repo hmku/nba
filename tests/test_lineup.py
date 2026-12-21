@@ -11,7 +11,13 @@ import pytest
 from typer.testing import CliRunner
 
 from fantasy.league.settings import LeagueSettings
-from fantasy.lineup.optimize import DaySlots, eligible, lineup_value, score_matrix, solve_day
+from fantasy.lineup.optimize import (
+    OUT_START_PENALTY,
+    DaySlots,
+    eligible,
+    score_matrix,
+    solve_day,
+)
 from fantasy.lineup.plan import LineupParams, build_plan, generic_per_game_values
 from fantasy.lineup.players import RosterPlayer, normalize_status, normalize_team, parse_positions
 from fantasy.model.lines import load_projections
@@ -57,11 +63,14 @@ def test_solver_matches_brute_force_on_small_instances(seed):
             solve_day(positions, values, startable, il_ok, slots)
         return
     labels = solve_day(positions, values, startable, il_ok, slots)
-    got = lineup_value(labels, values, slots)
+    got = sum((values[i] if st else OUT_START_PENALTY) if lab in slots.starting else 0.0
+              for i, (lab, st) in enumerate(zip(labels, startable, strict=True)))
     assert got == pytest.approx(best, abs=1e-6)
     for pos, lab, st, il in zip(positions, labels, startable, il_ok, strict=True):
         if lab in slots.starting:
-            assert st and eligible(pos, lab)
+            assert eligible(pos, lab)
+            if not st:  # an Out starter only when every bench slot is taken (lineup-0.4.2)
+                assert labels.count("BN") == slots.n_bench
         if lab == "IL":
             assert il
 
@@ -238,7 +247,7 @@ def test_cli_plan_json_smoke(tmp_path, proj_path):
     assert r.exit_code == 0, r.output
     out = json.loads(r.output)
     assert out["week"] == 1 and out["opponent"]["team_id"] == 2 and len(out["week_plan"]) == 5
-    assert out["model_version"] == "lineup-0.4.1"
+    assert out["model_version"] == "lineup-0.4.2"
     assert {"lineup", "bench", "il_moves", "changes_vs_current", "decide_at_tipoff", "category_weights",
             "expected", "inputs", "params"} <= set(out)
     assert out["inputs"]["accumulated"]["sha256"]
