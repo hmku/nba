@@ -1,0 +1,78 @@
+{
+ "summary": {
+  "type": "add_drop",
+  "title": "Next: add Kevin Huerter, drop Derik Queen (Tue morning)",
+  "status": "idea",
+  "headline": "Week-only: Huerter (FA, DET, 4 games) for Queen; deferred a day so Queen's Monday game still counts.",
+  "week": 9,
+  "verdict": "Week-only: small week 9 gain, season odds unchanged within noise. Tuesday's run re-checks and executes if it still qualifies.",
+  "requires_user_yes": false,
+  "metrics": [
+   {
+    "label": "Week 9 gain",
+    "value": 0.063,
+    "se": 0.009,
+    "unit": "cats",
+    "evidence": "simulated",
+    "key": true
+   },
+   {
+    "label": "P(playoffs) change",
+    "value": 0.0005,
+    "se": 0.0028,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   },
+   {
+    "label": "P(title) change",
+    "value": -0.0035,
+    "se": 0.0039,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   }
+  ],
+  "risks": [
+   "Queen (19-year-old rookie) may be picked up by a rival; the season sim already values him below the 6th-best FA chain.",
+   "Gain is small (0.06 cats); someone could take Huerter before Tuesday.",
+   "Brunson's return still needs another active drop later this week."
+  ],
+  "links": [
+   {
+    "label": "Daily log",
+    "path": "docs/daily/2026-12-21.md"
+   }
+  ],
+  "rationale": [
+   "- Stream scan (inseason-0.3.3) lists it as week_only: ΔP(win) +0.75 ± 0.34 pp, ΔE[cats] +0.063 ± 0.009.",
+   "- Huerter has no game Monday; Queen plays tonight. Adding Tuesday morning keeps Queen's game and loses none of Huerter's."
+  ],
+  "why_now": {
+   "before": "Yesterday Queen was the planned drop in every comparison but no FA beat him by 2 SE.",
+   "changed": [
+    {
+     "text": "Week 9 started: DET's 4-game week makes Huerter a slightly better weekly streamer.",
+     "kind": "schedule"
+    }
+   ],
+   "evidence": [
+    "Week 9 gain"
+   ]
+  }
+ },
+ "params": {
+  "decision": "dec-48bbc7e27e0640709a19d6d2a92a03ba",
+  "add": {
+   "player_id": "kevin-huerter"
+  },
+  "drop": {
+   "player_id": "derik-queen",
+   "yahoo_player_id": 10444
+  }
+ },
+ "inputs": {
+  "stream": "data/processed/verdicts/stream_2026-12-21.json",
+  "free_agents": "data/raw/yahoo/free_agents_2026-12-21.json"
+ }
+}

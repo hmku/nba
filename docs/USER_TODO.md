@@ -4,7 +4,7 @@ _Maintained by the lead agent. Agents: add items here when something needs the u
 Draft done 2026-10-19. Pre-draft sections below are history; post-draft items are at the end.
 
 ## Can do from your phone now
-- [ ] **Sign Yahoo's Fantasy API agreement if you applied for it (2026-12-20)**: a Docusign reminder (12-19) says your Yahoo Fantasy Sports API
+- [x] **Sign Yahoo's Fantasy API agreement if you applied for it (2026-12-20)** — done: Docusign "Completed" email 2026-12-21 01:16Z (daily run 12-21; not opened): a Docusign reminder (12-19) says your Yahoo Fantasy Sports API
       application was accepted and a "Personal Use Agreement" awaits signature. Check that you recognise the request before opening it; agents never sign or follow the link.
 - [ ] **Keep the Claude desktop app signed in and the Mac awake (2026-12-10)**: the daily routine did not run on the mornings of
       12-08, 12-09 and 12-10 (12-09 is recorded as skipped, `sign_in_required`), costing at least one start on 12-10. Runs are back

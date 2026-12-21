@@ -1,0 +1,79 @@
+{
+ "summary": {
+  "type": "lineup",
+  "title": "Mon 12-21: lineup already right; Tue and Wed set",
+  "status": "done",
+  "headline": "All 9 healthy players with a game start today. Tue: Collins in. Wed: Bailey, VanVleet in for Queen, Collins.",
+  "week": 9,
+  "verdict": "No change needed today; Tue and Wed verified on Yahoo. Week 9 vs Yeet starts as a clear favourite.",
+  "requires_user_yes": false,
+  "metrics": [
+   {
+    "label": "Exp. cats won week 9 vs Yeet",
+    "value": 6.01,
+    "se": 0.01,
+    "unit": "cats",
+    "evidence": "simulated",
+    "key": true
+   },
+   {
+    "label": "P(playoffs)",
+    "value": 0.962,
+    "se": 0.002,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   },
+   {
+    "label": "P(title)",
+    "value": 0.223,
+    "se": 0.004,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   }
+  ],
+  "risks": [
+   "FT% and TO are likely lost this week (16% each to win).",
+   "Sat/Sun still carry Wednesday's slots; later runs set them.",
+   "Brunson's return (ESPN est. Dec 23) needs an active drop to activate him."
+  ],
+  "links": [
+   {
+    "label": "Daily log",
+    "path": "docs/daily/2026-12-21.md"
+   }
+  ],
+  "rationale": [
+   "- Plans from the position-aware optimizer (lineup-0.3.0) on this morning's Yahoo read.",
+   "- Week 8 ended 4-5 vs Haagen Daz Center (review wr-w8-5398e227fcaf)."
+  ],
+  "why_now": {
+   "before": "Tue-Sun carried Monday's copy after yesterday's Grimes add.",
+   "changed": [
+    {
+     "text": "Set Tue and Wed in advance as a safety net against a missed morning run.",
+     "kind": "schedule"
+    }
+   ],
+   "evidence": [
+    "Exp. cats won week 9 vs Yeet"
+   ]
+  }
+ },
+ "params": {
+  "lineup_plans": [
+   "lp-2026-12-21-55321919d533",
+   "lp-2026-12-22-6524b4843015",
+   "lp-2026-12-23-b31e914342a3"
+  ],
+  "txns": [
+   "txn-3f5b21b507104147a87d050dd5af3c8d",
+   "txn-8552e2e914144450971a58d347252686"
+  ]
+ },
+ "inputs": {
+  "league_file": "data/manual/league_rosters_2026-27.json",
+  "matchup": "data/raw/yahoo/matchup_2026-12-21T1215Z.json"
+ }
+}
