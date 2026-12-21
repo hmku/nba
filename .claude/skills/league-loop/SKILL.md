@@ -185,7 +185,7 @@ conflict, 5 duplicate plan) and nothing is overwritten. Re-read (`txn show --res
 
 ## 7. Safety rules (non-negotiable; CLAUDE.md wins on any conflict)
 - Approval gates: since 2026-10-31 add, drop, add_drop need **no** approval (`policy.AUTONOMY_ON`): THINK
-  executes what the tools recommend in a live local run and reports in the Inbox; trades and unknown kinds still do. Agents never
+  executes what the tools recommend (`helps`, and since 2026-12-20 `week_only`: `policy.WEEK_ONLY_AUTONOMOUS`, CLAUDE.md) in a live local run and reports in the Inbox; trades and unknown kinds still do. Agents never
   run `fantasy approval decide` or `fantasy lock release --force`.
 - No substitution: an executor performs exactly the approved player/slot/team or fails. If information
   changes, THINK re-runs the tools and plans a **new** txn with a new approval.
