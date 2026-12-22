@@ -1,13 +1,13 @@
 {
   "model_version": "ros-proj-0.6.0+ros-avail-0.4+stat-shrink-0.1+minutes-0.2.0+pop-prior-0.1",
-  "as_of": "2026-12-21",
-  "git_sha": "e755c97",
+  "as_of": "2026-12-22",
+  "git_sha": "6ace96d",
   "output": "/Users/harrisonku/dev/nba/data/processed/projections_2026_27.inseason.csv",
   "prior": "/Users/harrisonku/dev/nba/data/processed/projections_2026_27.csv",
   "prior_sha256": "0fe6a97fd49b1245ef3bc8d443eb50022ee50fea677ba3feaacf6bc1d3ec91ca",
   "rows": 561,
-  "players_with_box_scores": 500,
-  "max_team_games": 30,
+  "players_with_box_scores": 501,
+  "max_team_games": 31,
   "gp_semantics": "gp is a RATE, not a count: 82 x expected share of the remaining fantasy-season team games played (per-game play probability x 82; fantasy season ends 2027-03-21); ros_team_games / ros_games = remaining team games / expected games through that date; fantasy_gp_exp = games played + ros_games; season_gp_exp = 82-game season total (games played + the same share of every remaining NBA game)",
   "availability": {
     "version": "ros-avail-0.4",
@@ -102,7 +102,7 @@
   },
   "population_prior": {
     "version": "pop-prior-0.1",
-    "summary": "population rows: 107 (top by mpg: aday-mara 24.6, allen-graves 23.5, bennett-stirtz 22.9, ryan-conwell 22.2, trey-lyles 21.9)",
+    "summary": "population rows: 107 (top by mpg: aday-mara 24.6, allen-graves 23.5, bennett-stirtz 22.9, trey-lyles 22.0, charles-bassey 21.6)",
     "prior": {
       "mpg": 14.9,
       "fga": 0.3047,
@@ -233,19 +233,20 @@
     "rule": "players with box-score minutes but no prior row: population per-minute prior shrunk toward observed (STAT_N0 x n0_mult), minutes model from the prior mpg, availability from the ros model with the population share; LOW CONFIDENCE (prior_source = population)"
   },
   "team_minutes": "off",
+  "league_offset": "off",
   "games_missed_overrides": 31,
   "gtd_window_prior": {
     "players": 46,
     "games": 1.0
   },
-  "status": "injury feed fetched 2026-12-21",
+  "status": "injury feed fetched 2026-12-22",
   "playoff_share": {
-    "remaining_schedule": 0.1935,
+    "remaining_schedule": 0.1942,
     "season_schedule": 0.1252,
-    "remaining_used": 0.2318,
+    "remaining_used": 0.2327,
     "season_used": 0.15
   },
-  "latest_box_score_date": "2026-12-20",
+  "latest_box_score_date": "2026-12-21",
   "warnings": [
     "44 projected players never in a box score although their team played >= 3 games (injured, waived or an id mismatch?): aaron-holiday, adama-alpha-bal, amir-coffey, andersson-garcia, bez-mbeng, bruce-brown, cameron-payne, cody-martin, cole-anthony, dangelo-russell, daquan-jeffries, dariq-whitehead, dejon-jarreau, drew-eubanks, dwight-powell"
   ],
@@ -256,22 +257,21 @@
     },
     {
       "path": "/Users/harrisonku/dev/nba/data/raw/espn_boxscores/player_games_2027.csv.gz",
-      "sha256": "f2a630df6f98290caea17088dd5e0b9fafa8a9fad33ba27d78797e50d923ef25"
+      "sha256": "a5f8d895f1144f3695ed7462978624487a45086cc5f0d189aa3297d0e93a0e93"
     },
     {
       "path": "/Users/harrisonku/dev/nba/data/raw/espn_boxscores/team_games_2027.csv.gz",
-      "sha256": "e0123297463551320317df8779673fd9a33911bbcada3e7cfe71d77b0d323fca"
+      "sha256": "cee6bee9aee582fd2ab731724ce79603d0a2058608436005e4d081388233051e"
     },
     {
       "path": "/Users/harrisonku/dev/nba/data/manual/player_overrides_2026_27.csv",
       "sha256": "b9317c8b5a86330c661c6201f56f19de83c75d6e8ec3cb6a82d79a0759b2122f"
     }
   ],
-  "sha256": "699a65fd10a973cbee74aeb70fa365f3630e62475d6a8fbdfd7c909eb14908f3",
+  "sha256": "dbd22040d97b2292e252cac50e2f30c4aa231e59585da21213cf6e37afeecd8b",
   "low_confidence": {
     "rule": "|gp - gp_preseason| > 4 (either direction) after 1-5 team games: check the reason (injury news, waived/not with team, coach's decision, a star returning) before acting; early moves are damped by k/5 (a prior) but history mixes undeclared injuries into early absences",
     "players": [
-      "drew-peterson",
       "drew-timme"
     ]
   },
@@ -279,44 +279,58 @@
     {
       "player_id": "bruce-brown",
       "gp_preseason": 59.1,
-      "gp": 12.1,
+      "gp": 11.4,
       "played": 0,
-      "team_games": 28
+      "team_games": 29
     },
     {
       "player_id": "kon-knueppel",
       "gp_preseason": 68.7,
-      "gp": 25.1,
+      "gp": 24.3,
       "played": 1,
-      "team_games": 27
+      "team_games": 28
     },
     {
       "player_id": "rob-dillingham",
+      "gp_preseason": 52.9,
+      "gp": 9.2,
+      "played": 0,
+      "team_games": 29
+    },
+    {
+      "player_id": "nicolas-batum",
       "gp_preseason": 52.9,
       "gp": 9.8,
       "played": 0,
       "team_games": 28
     },
     {
-      "player_id": "nicolas-batum",
-      "gp_preseason": 52.9,
-      "gp": 10.5,
-      "played": 0,
-      "team_games": 27
-    },
-    {
       "player_id": "ochai-agbaji",
       "gp_preseason": 51.6,
-      "gp": 9.4,
+      "gp": 8.7,
       "played": 0,
-      "team_games": 28
+      "team_games": 29
     },
     {
       "player_id": "guerschon-yabusele",
       "gp_preseason": 51.1,
-      "gp": 9.2,
+      "gp": 8.6,
       "played": 0,
+      "team_games": 29
+    },
+    {
+      "player_id": "paolo-banchero",
+      "gp_preseason": 61.3,
+      "gp": 19.6,
+      "played": 2,
       "team_games": 28
+    },
+    {
+      "player_id": "jonas-valanciunas",
+      "gp_preseason": 51.1,
+      "gp": 9.8,
+      "played": 0,
+      "team_games": 27
     },
     {
       "player_id": "mouhamed-gueye",
@@ -326,25 +340,11 @@
       "team_games": 28
     },
     {
-      "player_id": "paolo-banchero",
-      "gp_preseason": 61.3,
-      "gp": 20.3,
-      "played": 2,
-      "team_games": 27
-    },
-    {
-      "player_id": "jonas-valanciunas",
-      "gp_preseason": 51.1,
-      "gp": 10.4,
-      "played": 0,
-      "team_games": 26
-    },
-    {
       "player_id": "tyrese-martin",
       "gp_preseason": 48.4,
-      "gp": 8.2,
+      "gp": 7.6,
       "played": 0,
-      "team_games": 28
+      "team_games": 29
     }
   ]
 }

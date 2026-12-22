@@ -233,6 +233,11 @@ is interested in X; details private"). A thread message
   Without the row the projections call him healthy, the sim spreads his missed games over the season (P(title) 14.8 % vs
   21.4 % in the same 2,000-sim stream baseline) and dropping him looks neutral instead of −5 pp. While untagged in IL
   Yahoo probably blocks adds (#845, as for Q/P). Each run: re-check every row; delete it once he is cleared.
+- **Confirm a `week_only` pair before executing it (learned 2026-12-22):** the scan's 2,000 season sims leave SE ≈ 0.5 pp on ΔP(title), so
+  "within −2 SE" can just mean "not enough sims". Stirtz-for-Queen passed the scan (−0.2 ± 0.5 pp; a third 2,000-sim seed even said `recommend`) but was −0.6 and −0.7 ± 0.3 pp at 6,000 sims on
+  2 other seeds: it fails the rule. For every `week_only` pair you would execute, re-run `inseason stream --drop <x> --season-sims 6000 --season-top 7
+  --seed 1|2 --no-alt` (in parallel, ~4 min; the default shortlist may omit the pair) and pool all seeds by 1/SE²; execute only if the
+  pooled ΔP(playoffs) and ΔP(title) are both > −2 SE.
 - **Yahoo ids in payloads** (approvals, txns) are copied from today's capture or the player's `href` on Yahoo, never typed
   from memory (2026-10-24: a Champagnie approval got Jalen Williams's id 6702; had to file a corrected one).
 - Streams/trades: `fantasy inseason stream|trade|trade-scan` (inseason-0.3.0, quant-reviewed): realistic chain (stream stint then k-th FA), base includes the best free move, realistic refill, schedule-neutral delta, three projection sets (blend/market/stress), seed-averaged. Present only `helps` verdicts as recommendations and execute them; execute `week_only` pairs too (since 2026-12-20, §4); `speculative` = mention as an idea.
