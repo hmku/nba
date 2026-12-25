@@ -1,0 +1,5485 @@
+{
+  "ok": true,
+  "version": "inseason-0.3.3",
+  "team": 1,
+  "week": 9,
+  "opponent": {
+    "team_id": 6,
+    "name": "Yeet"
+  },
+  "window": [
+    "2026-12-25",
+    "2026-12-27"
+  ],
+  "baseline": {
+    "exp_cats": 6.433,
+    "p_win": 0.9754,
+    "method": "analytic normal model (lineup-0.2.0): my matchup-aware lineup vs the opponent's generic best-players lineup"
+  },
+  "category_weights": {
+    "fg_pct": 6.4449,
+    "ft_pct": 0.1018,
+    "fg3m": 0.0324,
+    "pts": 0.0063,
+    "reb": 0.0,
+    "ast": 0.0102,
+    "stl": 0.0094,
+    "blk": 0.0093,
+    "tov": -0.0398
+  },
+  "roster": {
+    "size": 15,
+    "free_spots": 0,
+    "infeasible_drops": [],
+    "drop_candidates": [
+      {
+        "player_id": "quentin-grimes",
+        "name": "Quentin Grimes",
+        "season_value": 0.025
+      },
+      {
+        "player_id": "john-collins",
+        "name": "John Collins",
+        "season_value": 1.298
+      },
+      {
+        "player_id": "ace-bailey",
+        "name": "Ace Bailey",
+        "season_value": 1.712
+      }
+    ]
+  },
+  "adds": {
+    "max_weekly": 6,
+    "used": 0,
+    "remaining": 6,
+    "note": "a waiver claim counts against the week in which it is processed; each pair's adds_needed counts the stream add and the follow-up chain claim (this week / next week)"
+  },
+  "n_pairs_scanned": 357,
+  "n_season_simulated": 8,
+  "pairs": [
+    {
+      "add": "bennett-stirtz",
+      "add_name": "Bennett Stirtz",
+      "add_team": "OKC",
+      "add_positions": "PG",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "quentin-grimes",
+      "drop_name": "Quentin Grimes",
+      "add_games": 2,
+      "add_starts": 2,
+      "drop_games_lost": 2,
+      "week_linear_gain": 0.033,
+      "week_d_exp_cats": 0.0334,
+      "week_d_p_win": -0.0003,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": -0.368,
+      "week_mc": {
+        "n_sims": 4000,
+        "p_win_before": 0.9533,
+        "exp_cats_before": 6.444,
+        "d_exp_cats": 0.005,
+        "d_exp_cats_se": 0.009,
+        "d_p_win": -0.0047,
+        "d_p_win_se": 0.0029
+      },
+      "season": {
+        "p_playoffs": {
+          "before": 0.991,
+          "after": 0.9915,
+          "delta": 0.0005,
+          "delta_se": 0.0011
+        },
+        "p_title": {
+          "before": 0.217,
+          "after": 0.226,
+          "delta": 0.009,
+          "delta_se": 0.0042
+        },
+        "exp_cat_wins": {
+          "before": 93.5282,
+          "after": 93.457,
+          "delta": -0.0712,
+          "delta_se": 0.031
+        },
+        "primary_chain": "fa5",
+        "display_set": "blend",
+        "stint": [
+          "2026-12-25",
+          "2026-12-28"
+        ],
+        "stint_days": 3,
+        "chains": {
+          "fa0": {
+            "player_id": "derik-queen",
+            "name": "Derik Queen"
+          },
+          "fa5": {
+            "player_id": "kevin-huerter",
+            "name": "Kevin Huerter"
+          },
+          "replacement": {
+            "player_id": "__replacement_level__chain",
+            "name": "__replacement_level__chain"
+          }
+        },
+        "by_set": {
+          "blend": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9925,
+                  "delta": 0.0015,
+                  "delta_se": 0.0018
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2275,
+                  "delta": 0.0105,
+                  "delta_se": 0.0066
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3618,
+                  "delta": -0.1665,
+                  "delta_se": 0.0417
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9925,
+                  "delta": 0.0015,
+                  "delta_se": 0.0018
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.226,
+                  "delta": 0.009,
+                  "delta_se": 0.0066
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.2982,
+                  "delta": -0.23,
+                  "delta_se": 0.0419
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9925,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.226,
+                  "after": 0.2275,
+                  "delta": 0.0015,
+                  "delta_se": 0.0015
+                },
+                "exp_cat_wins": {
+                  "before": 93.2982,
+                  "after": 93.3618,
+                  "delta": 0.0635,
+                  "delta_se": 0.0082
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9915,
+                  "delta": 0.0005,
+                  "delta_se": 0.0011
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.226,
+                  "delta": 0.009,
+                  "delta_se": 0.0042
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.457,
+                  "delta": -0.0712,
+                  "delta_se": 0.031
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9915,
+                  "delta": 0.0005,
+                  "delta_se": 0.0011
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2255,
+                  "delta": 0.0085,
+                  "delta_se": 0.0042
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.468,
+                  "delta": -0.0602,
+                  "delta_se": 0.0309
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9915,
+                  "after": 0.9915,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.2255,
+                  "after": 0.226,
+                  "delta": 0.0005,
+                  "delta_se": 0.0021
+                },
+                "exp_cat_wins": {
+                  "before": 93.468,
+                  "after": 93.457,
+                  "delta": -0.011,
+                  "delta_se": 0.0081
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.993,
+                  "delta": 0.002,
+                  "delta_se": 0.0012
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.22,
+                  "delta": 0.003,
+                  "delta_se": 0.0044
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.4253,
+                  "delta": -0.103,
+                  "delta_se": 0.031
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.993,
+                  "delta": 0.002,
+                  "delta_se": 0.0012
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.218,
+                  "delta": 0.001,
+                  "delta_se": 0.0044
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3773,
+                  "delta": -0.151,
+                  "delta_se": 0.0315
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.993,
+                  "after": 0.993,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.218,
+                  "after": 0.22,
+                  "delta": 0.002,
+                  "delta_se": 0.0016
+                },
+                "exp_cat_wins": {
+                  "before": 93.3773,
+                  "after": 93.4253,
+                  "delta": 0.048,
+                  "delta_se": 0.0077
+                }
+              }
+            }
+          },
+          "market": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.994,
+                  "delta": 0.0015,
+                  "delta_se": 0.0018
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2405,
+                  "delta": 0.0005,
+                  "delta_se": 0.0062
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.176,
+                  "delta": -0.1985,
+                  "delta_se": 0.0406
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.242,
+                  "delta": 0.002,
+                  "delta_se": 0.0062
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.135,
+                  "delta": -0.2395,
+                  "delta_se": 0.0406
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9935,
+                  "after": 0.994,
+                  "delta": 0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.242,
+                  "after": 0.2405,
+                  "delta": -0.0015,
+                  "delta_se": 0.0011
+                },
+                "exp_cat_wins": {
+                  "before": 93.135,
+                  "after": 93.176,
+                  "delta": 0.041,
+                  "delta_se": 0.0085
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.992,
+                  "delta": -0.0005,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.235,
+                  "delta": -0.005,
+                  "delta_se": 0.0056
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.232,
+                  "delta": -0.1425,
+                  "delta_se": 0.0349
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9915,
+                  "delta": -0.001,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2385,
+                  "delta": -0.0015,
+                  "delta_se": 0.0056
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.2638,
+                  "delta": -0.1108,
+                  "delta_se": 0.0353
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9915,
+                  "after": 0.992,
+                  "delta": 0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.2385,
+                  "after": 0.235,
+                  "delta": -0.0035,
+                  "delta_se": 0.0017
+                },
+                "exp_cat_wins": {
+                  "before": 93.2638,
+                  "after": 93.232,
+                  "delta": -0.0318,
+                  "delta_se": 0.0088
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.994,
+                  "delta": 0.0015,
+                  "delta_se": 0.0015
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.244,
+                  "delta": 0.004,
+                  "delta_se": 0.0045
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.3748,
+                  "delta": 0.0003,
+                  "delta_se": 0.0314
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0014
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2435,
+                  "delta": 0.0035,
+                  "delta_se": 0.0044
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.3427,
+                  "delta": -0.0318,
+                  "delta_se": 0.0317
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9935,
+                  "after": 0.994,
+                  "delta": 0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.2435,
+                  "after": 0.244,
+                  "delta": 0.0005,
+                  "delta_se": 0.0017
+                },
+                "exp_cat_wins": {
+                  "before": 93.3427,
+                  "after": 93.3748,
+                  "delta": 0.032,
+                  "delta_se": 0.0074
+                }
+              }
+            }
+          },
+          "stress_preseason": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9765,
+                  "delta": 0.0005,
+                  "delta_se": 0.0024
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2895,
+                  "delta": 0.032,
+                  "delta_se": 0.0082
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.4627,
+                  "delta": -0.0785,
+                  "delta_se": 0.0529
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9765,
+                  "delta": 0.0005,
+                  "delta_se": 0.0024
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2905,
+                  "delta": 0.033,
+                  "delta_se": 0.0082
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.4707,
+                  "delta": -0.0705,
+                  "delta_se": 0.0531
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9765,
+                  "after": 0.9765,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.2905,
+                  "after": 0.2895,
+                  "delta": -0.001,
+                  "delta_se": 0.0017
+                },
+                "exp_cat_wins": {
+                  "before": 92.4707,
+                  "after": 92.4627,
+                  "delta": -0.008,
+                  "delta_se": 0.0082
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.97,
+                  "delta": -0.006,
+                  "delta_se": 0.0022
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.264,
+                  "delta": 0.0065,
+                  "delta_se": 0.0076
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.8042,
+                  "delta": -0.737,
+                  "delta_se": 0.0486
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.971,
+                  "delta": -0.005,
+                  "delta_se": 0.0021
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.264,
+                  "delta": 0.0065,
+                  "delta_se": 0.0076
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.8538,
+                  "delta": -0.6875,
+                  "delta_se": 0.0487
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.971,
+                  "after": 0.97,
+                  "delta": -0.001,
+                  "delta_se": 0.0007
+                },
+                "p_title": {
+                  "before": 0.264,
+                  "after": 0.264,
+                  "delta": 0.0,
+                  "delta_se": 0.0012
+                },
+                "exp_cat_wins": {
+                  "before": 91.8538,
+                  "after": 91.8042,
+                  "delta": -0.0495,
+                  "delta_se": 0.0086
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9685,
+                  "delta": -0.0075,
+                  "delta_se": 0.0022
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2575,
+                  "delta": 0.0,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.8407,
+                  "delta": -0.7005,
+                  "delta_se": 0.0455
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.968,
+                  "delta": -0.008,
+                  "delta_se": 0.0022
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.256,
+                  "delta": -0.0015,
+                  "delta_se": 0.0075
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.8457,
+                  "delta": -0.6955,
+                  "delta_se": 0.0456
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.968,
+                  "after": 0.9685,
+                  "delta": 0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.256,
+                  "after": 0.2575,
+                  "delta": 0.0015,
+                  "delta_se": 0.0015
+                },
+                "exp_cat_wins": {
+                  "before": 91.8457,
+                  "after": 91.8407,
+                  "delta": -0.005,
+                  "delta_se": 0.0067
+                }
+              }
+            }
+          }
+        }
+      },
+      "season_verdict": "noise"
+    },
+    {
+      "add": "corey-kispert",
+      "add_name": "Corey Kispert",
+      "add_team": "ATL",
+      "add_positions": "SG|SF",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "quentin-grimes",
+      "drop_name": "Quentin Grimes",
+      "add_games": 2,
+      "add_starts": 2,
+      "drop_games_lost": 2,
+      "week_linear_gain": 0.0322,
+      "week_d_exp_cats": 0.0323,
+      "week_d_p_win": -0.001,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": -0.787,
+      "week_mc": {
+        "n_sims": 4000,
+        "p_win_before": 0.9533,
+        "exp_cats_before": 6.444,
+        "d_exp_cats": 0.011,
+        "d_exp_cats_se": 0.01,
+        "d_p_win": -0.0025,
+        "d_p_win_se": 0.003
+      },
+      "season": {
+        "p_playoffs": {
+          "before": 0.991,
+          "after": 0.9915,
+          "delta": 0.0005,
+          "delta_se": 0.0011
+        },
+        "p_title": {
+          "before": 0.217,
+          "after": 0.2255,
+          "delta": 0.0085,
+          "delta_se": 0.0043
+        },
+        "exp_cat_wins": {
+          "before": 93.5282,
+          "after": 93.4395,
+          "delta": -0.0887,
+          "delta_se": 0.0312
+        },
+        "primary_chain": "fa5",
+        "display_set": "blend",
+        "stint": [
+          "2026-12-25",
+          "2026-12-28"
+        ],
+        "stint_days": 3,
+        "chains": {
+          "fa0": {
+            "player_id": "derik-queen",
+            "name": "Derik Queen"
+          },
+          "fa5": {
+            "player_id": "kevin-huerter",
+            "name": "Kevin Huerter"
+          },
+          "replacement": {
+            "player_id": "__replacement_level__chain",
+            "name": "__replacement_level__chain"
+          }
+        },
+        "by_set": {
+          "blend": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9925,
+                  "delta": 0.0015,
+                  "delta_se": 0.0018
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.225,
+                  "delta": 0.008,
+                  "delta_se": 0.0066
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3443,
+                  "delta": -0.184,
+                  "delta_se": 0.0417
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9925,
+                  "delta": 0.0015,
+                  "delta_se": 0.0018
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.226,
+                  "delta": 0.009,
+                  "delta_se": 0.0066
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.2982,
+                  "delta": -0.23,
+                  "delta_se": 0.0419
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9925,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.226,
+                  "after": 0.225,
+                  "delta": -0.001,
+                  "delta_se": 0.0012
+                },
+                "exp_cat_wins": {
+                  "before": 93.2982,
+                  "after": 93.3443,
+                  "delta": 0.046,
+                  "delta_se": 0.0078
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9915,
+                  "delta": 0.0005,
+                  "delta_se": 0.0011
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2255,
+                  "delta": 0.0085,
+                  "delta_se": 0.0043
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.4395,
+                  "delta": -0.0887,
+                  "delta_se": 0.0312
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9915,
+                  "delta": 0.0005,
+                  "delta_se": 0.0011
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2255,
+                  "delta": 0.0085,
+                  "delta_se": 0.0042
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.468,
+                  "delta": -0.0602,
+                  "delta_se": 0.0309
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9915,
+                  "after": 0.9915,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.2255,
+                  "after": 0.2255,
+                  "delta": 0.0,
+                  "delta_se": 0.0019
+                },
+                "exp_cat_wins": {
+                  "before": 93.468,
+                  "after": 93.4395,
+                  "delta": -0.0285,
+                  "delta_se": 0.0081
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.993,
+                  "delta": 0.002,
+                  "delta_se": 0.0012
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2165,
+                  "delta": -0.0005,
+                  "delta_se": 0.0044
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.4077,
+                  "delta": -0.1205,
+                  "delta_se": 0.0313
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.993,
+                  "delta": 0.002,
+                  "delta_se": 0.0012
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.218,
+                  "delta": 0.001,
+                  "delta_se": 0.0044
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3773,
+                  "delta": -0.151,
+                  "delta_se": 0.0315
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.993,
+                  "after": 0.993,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.218,
+                  "after": 0.2165,
+                  "delta": -0.0015,
+                  "delta_se": 0.0017
+                },
+                "exp_cat_wins": {
+                  "before": 93.3773,
+                  "after": 93.4077,
+                  "delta": 0.0305,
+                  "delta_se": 0.0071
+                }
+              }
+            }
+          },
+          "market": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.993,
+                  "delta": 0.0005,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2385,
+                  "delta": -0.0015,
+                  "delta_se": 0.0062
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.1727,
+                  "delta": -0.2018,
+                  "delta_se": 0.0407
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.242,
+                  "delta": 0.002,
+                  "delta_se": 0.0062
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.135,
+                  "delta": -0.2395,
+                  "delta_se": 0.0406
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9935,
+                  "after": 0.993,
+                  "delta": -0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.242,
+                  "after": 0.2385,
+                  "delta": -0.0035,
+                  "delta_se": 0.0015
+                },
+                "exp_cat_wins": {
+                  "before": 93.135,
+                  "after": 93.1727,
+                  "delta": 0.0377,
+                  "delta_se": 0.0088
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9915,
+                  "delta": -0.001,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2355,
+                  "delta": -0.0045,
+                  "delta_se": 0.0056
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.2288,
+                  "delta": -0.1457,
+                  "delta_se": 0.0352
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9915,
+                  "delta": -0.001,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2385,
+                  "delta": -0.0015,
+                  "delta_se": 0.0056
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.2638,
+                  "delta": -0.1108,
+                  "delta_se": 0.0353
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9915,
+                  "after": 0.9915,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.2385,
+                  "after": 0.2355,
+                  "delta": -0.003,
+                  "delta_se": 0.0016
+                },
+                "exp_cat_wins": {
+                  "before": 93.2638,
+                  "after": 93.2288,
+                  "delta": -0.035,
+                  "delta_se": 0.0086
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0014
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.242,
+                  "delta": 0.002,
+                  "delta_se": 0.0045
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.3715,
+                  "delta": -0.003,
+                  "delta_se": 0.0318
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0014
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2435,
+                  "delta": 0.0035,
+                  "delta_se": 0.0044
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.3427,
+                  "delta": -0.0318,
+                  "delta_se": 0.0317
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9935,
+                  "after": 0.9935,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.2435,
+                  "after": 0.242,
+                  "delta": -0.0015,
+                  "delta_se": 0.0013
+                },
+                "exp_cat_wins": {
+                  "before": 93.3427,
+                  "after": 93.3715,
+                  "delta": 0.0288,
+                  "delta_se": 0.0073
+                }
+              }
+            }
+          },
+          "stress_preseason": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9765,
+                  "delta": 0.0005,
+                  "delta_se": 0.0024
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2915,
+                  "delta": 0.034,
+                  "delta_se": 0.0083
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.4755,
+                  "delta": -0.0658,
+                  "delta_se": 0.0529
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9765,
+                  "delta": 0.0005,
+                  "delta_se": 0.0024
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2905,
+                  "delta": 0.033,
+                  "delta_se": 0.0082
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.4707,
+                  "delta": -0.0705,
+                  "delta_se": 0.0531
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9765,
+                  "after": 0.9765,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.2905,
+                  "after": 0.2915,
+                  "delta": 0.001,
+                  "delta_se": 0.0017
+                },
+                "exp_cat_wins": {
+                  "before": 92.4707,
+                  "after": 92.4755,
+                  "delta": 0.0047,
+                  "delta_se": 0.0089
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9695,
+                  "delta": -0.0065,
+                  "delta_se": 0.0023
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2655,
+                  "delta": 0.008,
+                  "delta_se": 0.0076
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.817,
+                  "delta": -0.7242,
+                  "delta_se": 0.0484
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.971,
+                  "delta": -0.005,
+                  "delta_se": 0.0021
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.264,
+                  "delta": 0.0065,
+                  "delta_se": 0.0076
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.8538,
+                  "delta": -0.6875,
+                  "delta_se": 0.0487
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.971,
+                  "after": 0.9695,
+                  "delta": -0.0015,
+                  "delta_se": 0.0009
+                },
+                "p_title": {
+                  "before": 0.264,
+                  "after": 0.2655,
+                  "delta": 0.0015,
+                  "delta_se": 0.0013
+                },
+                "exp_cat_wins": {
+                  "before": 91.8538,
+                  "after": 91.817,
+                  "delta": -0.0367,
+                  "delta_se": 0.0089
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.969,
+                  "delta": -0.007,
+                  "delta_se": 0.0021
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2585,
+                  "delta": 0.001,
+                  "delta_se": 0.0075
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.8535,
+                  "delta": -0.6877,
+                  "delta_se": 0.0453
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.968,
+                  "delta": -0.008,
+                  "delta_se": 0.0022
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.256,
+                  "delta": -0.0015,
+                  "delta_se": 0.0075
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.8457,
+                  "delta": -0.6955,
+                  "delta_se": 0.0456
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.968,
+                  "after": 0.969,
+                  "delta": 0.001,
+                  "delta_se": 0.0007
+                },
+                "p_title": {
+                  "before": 0.256,
+                  "after": 0.2585,
+                  "delta": 0.0025,
+                  "delta_se": 0.0011
+                },
+                "exp_cat_wins": {
+                  "before": 91.8457,
+                  "after": 91.8535,
+                  "delta": 0.0077,
+                  "delta_se": 0.0077
+                }
+              }
+            }
+          }
+        }
+      },
+      "season_verdict": "noise"
+    },
+    {
+      "add": "corey-kispert",
+      "add_name": "Corey Kispert",
+      "add_team": "ATL",
+      "add_positions": "SG|SF",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "john-collins",
+      "drop_name": "John Collins",
+      "add_games": 2,
+      "add_starts": 2,
+      "drop_games_lost": 2,
+      "week_linear_gain": 0.032,
+      "week_d_exp_cats": 0.0306,
+      "week_d_p_win": -0.0008,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": -2.059,
+      "week_mc": {
+        "n_sims": 4000,
+        "p_win_before": 0.9533,
+        "exp_cats_before": 6.444,
+        "d_exp_cats": 0.018,
+        "d_exp_cats_se": 0.009,
+        "d_p_win": -0.0045,
+        "d_p_win_se": 0.0029
+      },
+      "season": {
+        "p_playoffs": {
+          "before": 0.991,
+          "after": 0.99,
+          "delta": -0.001,
+          "delta_se": 0.0014
+        },
+        "p_title": {
+          "before": 0.217,
+          "after": 0.2225,
+          "delta": 0.0055,
+          "delta_se": 0.0069
+        },
+        "exp_cat_wins": {
+          "before": 93.5282,
+          "after": 93.274,
+          "delta": -0.2542,
+          "delta_se": 0.0429
+        },
+        "primary_chain": "fa5",
+        "display_set": "blend",
+        "stint": [
+          "2026-12-25",
+          "2026-12-28"
+        ],
+        "stint_days": 3,
+        "chains": {
+          "fa0": {
+            "player_id": "derik-queen",
+            "name": "Derik Queen"
+          },
+          "fa5": {
+            "player_id": "kevin-huerter",
+            "name": "Kevin Huerter"
+          },
+          "replacement": {
+            "player_id": "__replacement_level__chain",
+            "name": "__replacement_level__chain"
+          }
+        },
+        "by_set": {
+          "blend": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.991,
+                  "delta": 0.0,
+                  "delta_se": 0.0019
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2235,
+                  "delta": 0.0065,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.266,
+                  "delta": -0.2622,
+                  "delta_se": 0.0446
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9905,
+                  "delta": -0.0005,
+                  "delta_se": 0.0018
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.223,
+                  "delta": 0.006,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.2417,
+                  "delta": -0.2865,
+                  "delta_se": 0.0447
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9905,
+                  "after": 0.991,
+                  "delta": 0.0005,
+                  "delta_se": 0.0009
+                },
+                "p_title": {
+                  "before": 0.223,
+                  "after": 0.2235,
+                  "delta": 0.0005,
+                  "delta_se": 0.0011
+                },
+                "exp_cat_wins": {
+                  "before": 93.2417,
+                  "after": 93.266,
+                  "delta": 0.0243,
+                  "delta_se": 0.0078
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.99,
+                  "delta": -0.001,
+                  "delta_se": 0.0014
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2225,
+                  "delta": 0.0055,
+                  "delta_se": 0.0069
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.274,
+                  "delta": -0.2542,
+                  "delta_se": 0.0429
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9885,
+                  "delta": -0.0025,
+                  "delta_se": 0.0015
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2215,
+                  "delta": 0.0045,
+                  "delta_se": 0.007
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3072,
+                  "delta": -0.221,
+                  "delta_se": 0.0434
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9885,
+                  "after": 0.99,
+                  "delta": 0.0015,
+                  "delta_se": 0.0009
+                },
+                "p_title": {
+                  "before": 0.2215,
+                  "after": 0.2225,
+                  "delta": 0.001,
+                  "delta_se": 0.0017
+                },
+                "exp_cat_wins": {
+                  "before": 93.3072,
+                  "after": 93.274,
+                  "delta": -0.0333,
+                  "delta_se": 0.0083
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9875,
+                  "delta": -0.0035,
+                  "delta_se": 0.0018
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.217,
+                  "delta": 0.0,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.102,
+                  "delta": -0.4263,
+                  "delta_se": 0.0434
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.987,
+                  "delta": -0.004,
+                  "delta_se": 0.0019
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2145,
+                  "delta": -0.0025,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.0875,
+                  "delta": -0.4407,
+                  "delta_se": 0.0435
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.987,
+                  "after": 0.9875,
+                  "delta": 0.0005,
+                  "delta_se": 0.0009
+                },
+                "p_title": {
+                  "before": 0.2145,
+                  "after": 0.217,
+                  "delta": 0.0025,
+                  "delta_se": 0.0013
+                },
+                "exp_cat_wins": {
+                  "before": 93.0875,
+                  "after": 93.102,
+                  "delta": 0.0145,
+                  "delta_se": 0.0076
+                }
+              }
+            }
+          },
+          "market": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9895,
+                  "delta": -0.003,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.244,
+                  "delta": 0.004,
+                  "delta_se": 0.0076
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0348,
+                  "delta": -0.3397,
+                  "delta_se": 0.0441
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9895,
+                  "delta": -0.003,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.242,
+                  "delta": 0.002,
+                  "delta_se": 0.0077
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0028,
+                  "delta": -0.3718,
+                  "delta_se": 0.044
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9895,
+                  "after": 0.9895,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.242,
+                  "after": 0.244,
+                  "delta": 0.002,
+                  "delta_se": 0.0016
+                },
+                "exp_cat_wins": {
+                  "before": 93.0028,
+                  "after": 93.0348,
+                  "delta": 0.032,
+                  "delta_se": 0.0076
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9895,
+                  "delta": -0.003,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.225,
+                  "delta": -0.015,
+                  "delta_se": 0.0073
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0602,
+                  "delta": -0.3142,
+                  "delta_se": 0.0438
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.989,
+                  "delta": -0.0035,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2255,
+                  "delta": -0.0145,
+                  "delta_se": 0.0073
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0952,
+                  "delta": -0.2792,
+                  "delta_se": 0.044
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.989,
+                  "after": 0.9895,
+                  "delta": 0.0005,
+                  "delta_se": 0.0009
+                },
+                "p_title": {
+                  "before": 0.2255,
+                  "after": 0.225,
+                  "delta": -0.0005,
+                  "delta_se": 0.0015
+                },
+                "exp_cat_wins": {
+                  "before": 93.0952,
+                  "after": 93.0602,
+                  "delta": -0.035,
+                  "delta_se": 0.0083
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.989,
+                  "delta": -0.0035,
+                  "delta_se": 0.0015
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.234,
+                  "delta": -0.006,
+                  "delta_se": 0.0077
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0905,
+                  "delta": -0.284,
+                  "delta_se": 0.043
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9895,
+                  "delta": -0.003,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2335,
+                  "delta": -0.0065,
+                  "delta_se": 0.0078
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0618,
+                  "delta": -0.3127,
+                  "delta_se": 0.0428
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9895,
+                  "after": 0.989,
+                  "delta": -0.0005,
+                  "delta_se": 0.0009
+                },
+                "p_title": {
+                  "before": 0.2335,
+                  "after": 0.234,
+                  "delta": 0.0005,
+                  "delta_se": 0.0013
+                },
+                "exp_cat_wins": {
+                  "before": 93.0618,
+                  "after": 93.0905,
+                  "delta": 0.0288,
+                  "delta_se": 0.0078
+                }
+              }
+            }
+          },
+          "stress_preseason": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9725,
+                  "delta": -0.0035,
+                  "delta_se": 0.0027
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.276,
+                  "delta": 0.0185,
+                  "delta_se": 0.008
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.3625,
+                  "delta": -0.1787,
+                  "delta_se": 0.0544
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9725,
+                  "delta": -0.0035,
+                  "delta_se": 0.0027
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.276,
+                  "delta": 0.0185,
+                  "delta_se": 0.008
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.3515,
+                  "delta": -0.1898,
+                  "delta_se": 0.0545
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9725,
+                  "after": 0.9725,
+                  "delta": 0.0,
+                  "delta_se": 0.0007
+                },
+                "p_title": {
+                  "before": 0.276,
+                  "after": 0.276,
+                  "delta": 0.0,
+                  "delta_se": 0.0016
+                },
+                "exp_cat_wins": {
+                  "before": 92.3515,
+                  "after": 92.3625,
+                  "delta": 0.011,
+                  "delta_se": 0.0098
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9685,
+                  "delta": -0.0075,
+                  "delta_se": 0.0023
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2395,
+                  "delta": -0.018,
+                  "delta_se": 0.0076
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.548,
+                  "delta": -0.9932,
+                  "delta_se": 0.053
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9685,
+                  "delta": -0.0075,
+                  "delta_se": 0.0023
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2405,
+                  "delta": -0.017,
+                  "delta_se": 0.0076
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.5913,
+                  "delta": -0.95,
+                  "delta_se": 0.053
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9685,
+                  "after": 0.9685,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.2405,
+                  "after": 0.2395,
+                  "delta": -0.001,
+                  "delta_se": 0.0014
+                },
+                "exp_cat_wins": {
+                  "before": 91.5913,
+                  "after": 91.548,
+                  "delta": -0.0432,
+                  "delta_se": 0.0091
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.967,
+                  "delta": -0.009,
+                  "delta_se": 0.0025
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2395,
+                  "delta": -0.018,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.5523,
+                  "delta": -0.989,
+                  "delta_se": 0.0492
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.967,
+                  "delta": -0.009,
+                  "delta_se": 0.0025
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2405,
+                  "delta": -0.017,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.5457,
+                  "delta": -0.9955,
+                  "delta_se": 0.0494
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.967,
+                  "after": 0.967,
+                  "delta": 0.0,
+                  "delta_se": 0.001
+                },
+                "p_title": {
+                  "before": 0.2405,
+                  "after": 0.2395,
+                  "delta": -0.001,
+                  "delta_se": 0.0014
+                },
+                "exp_cat_wins": {
+                  "before": 91.5457,
+                  "after": 91.5523,
+                  "delta": 0.0065,
+                  "delta_se": 0.0071
+                }
+              }
+            }
+          }
+        }
+      },
+      "season_verdict": "hurts"
+    },
+    {
+      "add": "bennett-stirtz",
+      "add_name": "Bennett Stirtz",
+      "add_team": "OKC",
+      "add_positions": "PG",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "john-collins",
+      "drop_name": "John Collins",
+      "add_games": 2,
+      "add_starts": 2,
+      "drop_games_lost": 2,
+      "week_linear_gain": 0.0327,
+      "week_d_exp_cats": 0.0291,
+      "week_d_p_win": -0.0002,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": -1.64,
+      "week_mc": {
+        "n_sims": 4000,
+        "p_win_before": 0.9533,
+        "exp_cats_before": 6.444,
+        "d_exp_cats": 0.003,
+        "d_exp_cats_se": 0.009,
+        "d_p_win": -0.0027,
+        "d_p_win_se": 0.0026
+      },
+      "season": {
+        "p_playoffs": {
+          "before": 0.991,
+          "after": 0.9895,
+          "delta": -0.0015,
+          "delta_se": 0.0015
+        },
+        "p_title": {
+          "before": 0.217,
+          "after": 0.222,
+          "delta": 0.005,
+          "delta_se": 0.0069
+        },
+        "exp_cat_wins": {
+          "before": 93.5282,
+          "after": 93.2985,
+          "delta": -0.2298,
+          "delta_se": 0.0431
+        },
+        "primary_chain": "fa5",
+        "display_set": "blend",
+        "stint": [
+          "2026-12-25",
+          "2026-12-28"
+        ],
+        "stint_days": 3,
+        "chains": {
+          "fa0": {
+            "player_id": "derik-queen",
+            "name": "Derik Queen"
+          },
+          "fa5": {
+            "player_id": "kevin-huerter",
+            "name": "Kevin Huerter"
+          },
+          "replacement": {
+            "player_id": "__replacement_level__chain",
+            "name": "__replacement_level__chain"
+          }
+        },
+        "by_set": {
+          "blend": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9915,
+                  "delta": 0.0005,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.225,
+                  "delta": 0.008,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.2905,
+                  "delta": -0.2377,
+                  "delta_se": 0.0445
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9905,
+                  "delta": -0.0005,
+                  "delta_se": 0.0018
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.223,
+                  "delta": 0.006,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.2417,
+                  "delta": -0.2865,
+                  "delta_se": 0.0447
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9905,
+                  "after": 0.9915,
+                  "delta": 0.001,
+                  "delta_se": 0.0007
+                },
+                "p_title": {
+                  "before": 0.223,
+                  "after": 0.225,
+                  "delta": 0.002,
+                  "delta_se": 0.0016
+                },
+                "exp_cat_wins": {
+                  "before": 93.2417,
+                  "after": 93.2905,
+                  "delta": 0.0488,
+                  "delta_se": 0.0082
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9895,
+                  "delta": -0.0015,
+                  "delta_se": 0.0015
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.222,
+                  "delta": 0.005,
+                  "delta_se": 0.0069
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.2985,
+                  "delta": -0.2298,
+                  "delta_se": 0.0431
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9885,
+                  "delta": -0.0025,
+                  "delta_se": 0.0015
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2215,
+                  "delta": 0.0045,
+                  "delta_se": 0.007
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3072,
+                  "delta": -0.221,
+                  "delta_se": 0.0434
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9885,
+                  "after": 0.9895,
+                  "delta": 0.001,
+                  "delta_se": 0.0007
+                },
+                "p_title": {
+                  "before": 0.2215,
+                  "after": 0.222,
+                  "delta": 0.0005,
+                  "delta_se": 0.0019
+                },
+                "exp_cat_wins": {
+                  "before": 93.3072,
+                  "after": 93.2985,
+                  "delta": -0.0088,
+                  "delta_se": 0.0083
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.988,
+                  "delta": -0.003,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2175,
+                  "delta": 0.0005,
+                  "delta_se": 0.0075
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.1265,
+                  "delta": -0.4017,
+                  "delta_se": 0.0436
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.987,
+                  "delta": -0.004,
+                  "delta_se": 0.0019
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2145,
+                  "delta": -0.0025,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.0875,
+                  "delta": -0.4407,
+                  "delta_se": 0.0435
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.987,
+                  "after": 0.988,
+                  "delta": 0.001,
+                  "delta_se": 0.001
+                },
+                "p_title": {
+                  "before": 0.2145,
+                  "after": 0.2175,
+                  "delta": 0.003,
+                  "delta_se": 0.0014
+                },
+                "exp_cat_wins": {
+                  "before": 93.0875,
+                  "after": 93.1265,
+                  "delta": 0.039,
+                  "delta_se": 0.0077
+                }
+              }
+            }
+          },
+          "market": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9905,
+                  "delta": -0.002,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2445,
+                  "delta": 0.0045,
+                  "delta_se": 0.0076
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0535,
+                  "delta": -0.321,
+                  "delta_se": 0.0438
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9895,
+                  "delta": -0.003,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.242,
+                  "delta": 0.002,
+                  "delta_se": 0.0077
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0028,
+                  "delta": -0.3718,
+                  "delta_se": 0.044
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9895,
+                  "after": 0.9905,
+                  "delta": 0.001,
+                  "delta_se": 0.0007
+                },
+                "p_title": {
+                  "before": 0.242,
+                  "after": 0.2445,
+                  "delta": 0.0025,
+                  "delta_se": 0.0011
+                },
+                "exp_cat_wins": {
+                  "before": 93.0028,
+                  "after": 93.0535,
+                  "delta": 0.0508,
+                  "delta_se": 0.0077
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.989,
+                  "delta": -0.0035,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2245,
+                  "delta": -0.0155,
+                  "delta_se": 0.0073
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.079,
+                  "delta": -0.2955,
+                  "delta_se": 0.0435
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.989,
+                  "delta": -0.0035,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2255,
+                  "delta": -0.0145,
+                  "delta_se": 0.0073
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0952,
+                  "delta": -0.2792,
+                  "delta_se": 0.044
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.989,
+                  "after": 0.989,
+                  "delta": 0.0,
+                  "delta_se": 0.0007
+                },
+                "p_title": {
+                  "before": 0.2255,
+                  "after": 0.2245,
+                  "delta": -0.001,
+                  "delta_se": 0.0016
+                },
+                "exp_cat_wins": {
+                  "before": 93.0952,
+                  "after": 93.079,
+                  "delta": -0.0163,
+                  "delta_se": 0.0079
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.99,
+                  "delta": -0.0025,
+                  "delta_se": 0.0018
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2325,
+                  "delta": -0.0075,
+                  "delta_se": 0.0077
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.1093,
+                  "delta": -0.2652,
+                  "delta_se": 0.0427
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9895,
+                  "delta": -0.003,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2335,
+                  "delta": -0.0065,
+                  "delta_se": 0.0078
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0618,
+                  "delta": -0.3127,
+                  "delta_se": 0.0428
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9895,
+                  "after": 0.99,
+                  "delta": 0.0005,
+                  "delta_se": 0.0009
+                },
+                "p_title": {
+                  "before": 0.2335,
+                  "after": 0.2325,
+                  "delta": -0.001,
+                  "delta_se": 0.0012
+                },
+                "exp_cat_wins": {
+                  "before": 93.0618,
+                  "after": 93.1093,
+                  "delta": 0.0475,
+                  "delta_se": 0.0078
+                }
+              }
+            }
+          },
+          "stress_preseason": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.972,
+                  "delta": -0.004,
+                  "delta_se": 0.0027
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2765,
+                  "delta": 0.019,
+                  "delta_se": 0.008
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.3555,
+                  "delta": -0.1857,
+                  "delta_se": 0.0543
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9725,
+                  "delta": -0.0035,
+                  "delta_se": 0.0027
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.276,
+                  "delta": 0.0185,
+                  "delta_se": 0.008
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.3515,
+                  "delta": -0.1898,
+                  "delta_se": 0.0545
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9725,
+                  "after": 0.972,
+                  "delta": -0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.276,
+                  "after": 0.2765,
+                  "delta": 0.0005,
+                  "delta_se": 0.0015
+                },
+                "exp_cat_wins": {
+                  "before": 92.3515,
+                  "after": 92.3555,
+                  "delta": 0.004,
+                  "delta_se": 0.0089
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.969,
+                  "delta": -0.007,
+                  "delta_se": 0.0022
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.239,
+                  "delta": -0.0185,
+                  "delta_se": 0.0077
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.541,
+                  "delta": -1.0003,
+                  "delta_se": 0.053
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9685,
+                  "delta": -0.0075,
+                  "delta_se": 0.0023
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2405,
+                  "delta": -0.017,
+                  "delta_se": 0.0076
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.5913,
+                  "delta": -0.95,
+                  "delta_se": 0.053
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9685,
+                  "after": 0.969,
+                  "delta": 0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.2405,
+                  "after": 0.239,
+                  "delta": -0.0015,
+                  "delta_se": 0.0015
+                },
+                "exp_cat_wins": {
+                  "before": 91.5913,
+                  "after": 91.541,
+                  "delta": -0.0503,
+                  "delta_se": 0.009
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.968,
+                  "delta": -0.008,
+                  "delta_se": 0.0024
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.239,
+                  "delta": -0.0185,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.5452,
+                  "delta": -0.996,
+                  "delta_se": 0.0492
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.967,
+                  "delta": -0.009,
+                  "delta_se": 0.0025
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2405,
+                  "delta": -0.017,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.5457,
+                  "delta": -0.9955,
+                  "delta_se": 0.0494
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.967,
+                  "after": 0.968,
+                  "delta": 0.001,
+                  "delta_se": 0.001
+                },
+                "p_title": {
+                  "before": 0.2405,
+                  "after": 0.239,
+                  "delta": -0.0015,
+                  "delta_se": 0.0009
+                },
+                "exp_cat_wins": {
+                  "before": 91.5457,
+                  "after": 91.5452,
+                  "delta": -0.0005,
+                  "delta_se": 0.0061
+                }
+              }
+            }
+          }
+        }
+      },
+      "season_verdict": "hurts"
+    },
+    {
+      "add": "sam-merrill",
+      "add_name": "Sam Merrill",
+      "add_team": "CLE",
+      "add_positions": "SG|SF",
+      "add_status": null,
+      "ownership": "W (Dec 27)",
+      "waiver_source": "player",
+      "effective": "2026-12-28",
+      "drop": "quentin-grimes",
+      "drop_name": "Quentin Grimes",
+      "add_games": 0,
+      "add_starts": 0,
+      "drop_games_lost": 0,
+      "week_linear_gain": 0.0,
+      "week_d_exp_cats": 0.0,
+      "week_d_p_win": 0.0,
+      "adds_needed": {
+        "this_week": 0,
+        "next_week": 2,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": 0.422,
+      "week_mc": {
+        "n_sims": 4000,
+        "p_win_before": 0.9533,
+        "exp_cats_before": 6.444,
+        "d_exp_cats": 0.0,
+        "d_exp_cats_se": 0.0,
+        "d_p_win": 0.0,
+        "d_p_win_se": 0.0
+      },
+      "season": {
+        "p_playoffs": {
+          "before": 0.991,
+          "after": 0.9905,
+          "delta": -0.0005,
+          "delta_se": 0.0015
+        },
+        "p_title": {
+          "before": 0.217,
+          "after": 0.21,
+          "delta": -0.007,
+          "delta_se": 0.0069
+        },
+        "exp_cat_wins": {
+          "before": 93.5282,
+          "after": 93.2,
+          "delta": -0.3282,
+          "delta_se": 0.0444
+        },
+        "primary_chain": "fa5",
+        "display_set": "blend",
+        "stint": [
+          "2026-12-28",
+          "2026-12-28"
+        ],
+        "stint_days": 0,
+        "chains": {
+          "fa0": {
+            "player_id": "derik-queen",
+            "name": "Derik Queen"
+          },
+          "fa5": {
+            "player_id": "robert-williams",
+            "name": "Robert Williams"
+          },
+          "replacement": {
+            "player_id": "__replacement_level__chain",
+            "name": "__replacement_level__chain"
+          }
+        },
+        "by_set": {
+          "blend": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9925,
+                  "delta": 0.0015,
+                  "delta_se": 0.0018
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.227,
+                  "delta": 0.01,
+                  "delta_se": 0.0066
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3773,
+                  "delta": -0.151,
+                  "delta_se": 0.0409
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9925,
+                  "delta": 0.0015,
+                  "delta_se": 0.0018
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.227,
+                  "delta": 0.01,
+                  "delta_se": 0.0066
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3773,
+                  "delta": -0.151,
+                  "delta_se": 0.0409
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9925,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.227,
+                  "after": 0.227,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "exp_cat_wins": {
+                  "before": 93.3773,
+                  "after": 93.3773,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9905,
+                  "delta": -0.0005,
+                  "delta_se": 0.0015
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.21,
+                  "delta": -0.007,
+                  "delta_se": 0.0069
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.2,
+                  "delta": -0.3282,
+                  "delta_se": 0.0444
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9905,
+                  "delta": -0.0005,
+                  "delta_se": 0.0015
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.21,
+                  "delta": -0.007,
+                  "delta_se": 0.0069
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.2,
+                  "delta": -0.3282,
+                  "delta_se": 0.0444
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9905,
+                  "after": 0.9905,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.21,
+                  "after": 0.21,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "exp_cat_wins": {
+                  "before": 93.2,
+                  "after": 93.2,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9925,
+                  "delta": 0.0015,
+                  "delta_se": 0.0013
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.22,
+                  "delta": 0.003,
+                  "delta_se": 0.0042
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.4407,
+                  "delta": -0.0875,
+                  "delta_se": 0.03
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9925,
+                  "delta": 0.0015,
+                  "delta_se": 0.0013
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.22,
+                  "delta": 0.003,
+                  "delta_se": 0.0042
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.4407,
+                  "delta": -0.0875,
+                  "delta_se": 0.03
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9925,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.22,
+                  "after": 0.22,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "exp_cat_wins": {
+                  "before": 93.4407,
+                  "after": 93.4407,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                }
+              }
+            }
+          },
+          "market": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.994,
+                  "delta": 0.0015,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2405,
+                  "delta": 0.0005,
+                  "delta_se": 0.0061
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.2127,
+                  "delta": -0.1618,
+                  "delta_se": 0.0396
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.994,
+                  "delta": 0.0015,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2405,
+                  "delta": 0.0005,
+                  "delta_se": 0.0061
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.2127,
+                  "delta": -0.1618,
+                  "delta_se": 0.0396
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.994,
+                  "after": 0.994,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.2405,
+                  "after": 0.2405,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "exp_cat_wins": {
+                  "before": 93.2127,
+                  "after": 93.2127,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.231,
+                  "delta": -0.009,
+                  "delta_se": 0.0065
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.1308,
+                  "delta": -0.2437,
+                  "delta_se": 0.0434
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.231,
+                  "delta": -0.009,
+                  "delta_se": 0.0065
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.1308,
+                  "delta": -0.2437,
+                  "delta_se": 0.0434
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9935,
+                  "after": 0.9935,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.231,
+                  "after": 0.231,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "exp_cat_wins": {
+                  "before": 93.1308,
+                  "after": 93.1308,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9945,
+                  "delta": 0.002,
+                  "delta_se": 0.0012
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2455,
+                  "delta": 0.0055,
+                  "delta_se": 0.0043
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.4115,
+                  "delta": 0.037,
+                  "delta_se": 0.0303
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9945,
+                  "delta": 0.002,
+                  "delta_se": 0.0012
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2455,
+                  "delta": 0.0055,
+                  "delta_se": 0.0043
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.4115,
+                  "delta": 0.037,
+                  "delta_se": 0.0303
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9945,
+                  "after": 0.9945,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.2455,
+                  "after": 0.2455,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "exp_cat_wins": {
+                  "before": 93.4115,
+                  "after": 93.4115,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                }
+              }
+            }
+          },
+          "stress_preseason": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.976,
+                  "delta": 0.0,
+                  "delta_se": 0.0025
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.29,
+                  "delta": 0.0325,
+                  "delta_se": 0.0082
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.535,
+                  "delta": -0.0063,
+                  "delta_se": 0.052
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.976,
+                  "delta": 0.0,
+                  "delta_se": 0.0025
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.29,
+                  "delta": 0.0325,
+                  "delta_se": 0.0082
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.535,
+                  "delta": -0.0063,
+                  "delta_se": 0.052
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.976,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.29,
+                  "after": 0.29,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "exp_cat_wins": {
+                  "before": 92.535,
+                  "after": 92.535,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9735,
+                  "delta": -0.0025,
+                  "delta_se": 0.0023
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.262,
+                  "delta": 0.0045,
+                  "delta_se": 0.0083
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.3425,
+                  "delta": -0.1988,
+                  "delta_se": 0.0588
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9735,
+                  "delta": -0.0025,
+                  "delta_se": 0.0023
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.262,
+                  "delta": 0.0045,
+                  "delta_se": 0.0083
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.3425,
+                  "delta": -0.1988,
+                  "delta_se": 0.0588
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9735,
+                  "after": 0.9735,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.262,
+                  "after": 0.262,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "exp_cat_wins": {
+                  "before": 92.3425,
+                  "after": 92.3425,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9705,
+                  "delta": -0.0055,
+                  "delta_se": 0.0019
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.259,
+                  "delta": 0.0015,
+                  "delta_se": 0.0073
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.916,
+                  "delta": -0.6252,
+                  "delta_se": 0.0441
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9705,
+                  "delta": -0.0055,
+                  "delta_se": 0.0019
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.259,
+                  "delta": 0.0015,
+                  "delta_se": 0.0073
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.916,
+                  "delta": -0.6252,
+                  "delta_se": 0.0441
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9705,
+                  "after": 0.9705,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.259,
+                  "after": 0.259,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "exp_cat_wins": {
+                  "before": 91.916,
+                  "after": 91.916,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                }
+              }
+            }
+          }
+        }
+      },
+      "season_verdict": "noise"
+    },
+    {
+      "add": "derik-queen",
+      "add_name": "Derik Queen",
+      "add_team": "NOP",
+      "add_positions": "PF|C",
+      "add_status": null,
+      "ownership": "W (Dec 26)",
+      "waiver_source": "player",
+      "effective": "2026-12-27",
+      "drop": "quentin-grimes",
+      "drop_name": "Quentin Grimes",
+      "add_games": 0,
+      "add_starts": 0,
+      "drop_games_lost": 1,
+      "week_linear_gain": -0.0074,
+      "week_d_exp_cats": -0.0141,
+      "week_d_p_win": 0.0,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": 0.811,
+      "week_mc": {
+        "n_sims": 4000,
+        "p_win_before": 0.9533,
+        "exp_cats_before": 6.444,
+        "d_exp_cats": -0.024,
+        "d_exp_cats_se": 0.006,
+        "d_p_win": 0.0018,
+        "d_p_win_se": 0.002
+      },
+      "season": {
+        "p_playoffs": {
+          "before": 0.991,
+          "after": 0.991,
+          "delta": 0.0,
+          "delta_se": 0.0016
+        },
+        "p_title": {
+          "before": 0.217,
+          "after": 0.2115,
+          "delta": -0.0055,
+          "delta_se": 0.0069
+        },
+        "exp_cat_wins": {
+          "before": 93.5282,
+          "after": 93.1505,
+          "delta": -0.3777,
+          "delta_se": 0.0449
+        },
+        "primary_chain": "fa5",
+        "display_set": "blend",
+        "stint": [
+          "2026-12-27",
+          "2026-12-28"
+        ],
+        "stint_days": 1,
+        "chains": {
+          "fa0": {
+            "player_id": "ryan-kalkbrenner",
+            "name": "Ryan Kalkbrenner"
+          },
+          "fa5": {
+            "player_id": "robert-williams",
+            "name": "Robert Williams"
+          },
+          "replacement": {
+            "player_id": "__replacement_level__chain",
+            "name": "__replacement_level__chain"
+          }
+        },
+        "by_set": {
+          "blend": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.992,
+                  "delta": 0.001,
+                  "delta_se": 0.0012
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.214,
+                  "delta": -0.003,
+                  "delta_se": 0.0067
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.334,
+                  "delta": -0.1943,
+                  "delta_se": 0.0453
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.992,
+                  "delta": 0.001,
+                  "delta_se": 0.0012
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2135,
+                  "delta": -0.0035,
+                  "delta_se": 0.0067
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.373,
+                  "delta": -0.1552,
+                  "delta_se": 0.0455
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.992,
+                  "after": 0.992,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.2135,
+                  "after": 0.214,
+                  "delta": 0.0005,
+                  "delta_se": 0.0009
+                },
+                "exp_cat_wins": {
+                  "before": 93.373,
+                  "after": 93.334,
+                  "delta": -0.039,
+                  "delta_se": 0.0054
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.991,
+                  "delta": 0.0,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2115,
+                  "delta": -0.0055,
+                  "delta_se": 0.0069
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.1505,
+                  "delta": -0.3777,
+                  "delta_se": 0.0449
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.991,
+                  "delta": 0.0,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.211,
+                  "delta": -0.006,
+                  "delta_se": 0.0069
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.1795,
+                  "delta": -0.3488,
+                  "delta_se": 0.045
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.991,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.211,
+                  "after": 0.2115,
+                  "delta": 0.0005,
+                  "delta_se": 0.0011
+                },
+                "exp_cat_wins": {
+                  "before": 93.1795,
+                  "after": 93.1505,
+                  "delta": -0.029,
+                  "delta_se": 0.0053
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.993,
+                  "delta": 0.002,
+                  "delta_se": 0.0012
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.219,
+                  "delta": 0.002,
+                  "delta_se": 0.0044
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3775,
+                  "delta": -0.1507,
+                  "delta_se": 0.0314
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.993,
+                  "delta": 0.002,
+                  "delta_se": 0.0012
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2195,
+                  "delta": 0.0025,
+                  "delta_se": 0.0043
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3945,
+                  "delta": -0.1338,
+                  "delta_se": 0.0307
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.993,
+                  "after": 0.993,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.2195,
+                  "after": 0.219,
+                  "delta": -0.0005,
+                  "delta_se": 0.0009
+                },
+                "exp_cat_wins": {
+                  "before": 93.3945,
+                  "after": 93.3775,
+                  "delta": -0.017,
+                  "delta_se": 0.0072
+                }
+              }
+            }
+          },
+          "market": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9925,
+                  "delta": 0.0,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.227,
+                  "delta": -0.013,
+                  "delta_se": 0.0063
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.2218,
+                  "delta": -0.1527,
+                  "delta_se": 0.0445
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.228,
+                  "delta": -0.012,
+                  "delta_se": 0.0063
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.2585,
+                  "delta": -0.116,
+                  "delta_se": 0.0446
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9935,
+                  "after": 0.9925,
+                  "delta": -0.001,
+                  "delta_se": 0.0007
+                },
+                "p_title": {
+                  "before": 0.228,
+                  "after": 0.227,
+                  "delta": -0.001,
+                  "delta_se": 0.0014
+                },
+                "exp_cat_wins": {
+                  "before": 93.2585,
+                  "after": 93.2218,
+                  "delta": -0.0367,
+                  "delta_se": 0.006
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.993,
+                  "delta": 0.0005,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2295,
+                  "delta": -0.0105,
+                  "delta_se": 0.0066
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0752,
+                  "delta": -0.2993,
+                  "delta_se": 0.0443
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.23,
+                  "delta": -0.01,
+                  "delta_se": 0.0065
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.1015,
+                  "delta": -0.273,
+                  "delta_se": 0.0442
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9935,
+                  "after": 0.993,
+                  "delta": -0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.23,
+                  "after": 0.2295,
+                  "delta": -0.0005,
+                  "delta_se": 0.0009
+                },
+                "exp_cat_wins": {
+                  "before": 93.1015,
+                  "after": 93.0752,
+                  "delta": -0.0262,
+                  "delta_se": 0.0054
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.994,
+                  "delta": 0.0015,
+                  "delta_se": 0.0013
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2435,
+                  "delta": 0.0035,
+                  "delta_se": 0.0046
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.3535,
+                  "delta": -0.021,
+                  "delta_se": 0.0317
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.994,
+                  "delta": 0.0015,
+                  "delta_se": 0.0013
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.243,
+                  "delta": 0.003,
+                  "delta_se": 0.0044
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.3585,
+                  "delta": -0.016,
+                  "delta_se": 0.0311
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.994,
+                  "after": 0.994,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.243,
+                  "after": 0.2435,
+                  "delta": 0.0005,
+                  "delta_se": 0.0013
+                },
+                "exp_cat_wins": {
+                  "before": 93.3585,
+                  "after": 93.3535,
+                  "delta": -0.005,
+                  "delta_se": 0.0069
+                }
+              }
+            }
+          },
+          "stress_preseason": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9745,
+                  "delta": -0.0015,
+                  "delta_se": 0.0019
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2645,
+                  "delta": 0.007,
+                  "delta_se": 0.0082
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.1465,
+                  "delta": -0.3947,
+                  "delta_se": 0.0537
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.974,
+                  "delta": -0.002,
+                  "delta_se": 0.002
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.268,
+                  "delta": 0.0105,
+                  "delta_se": 0.0082
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.1847,
+                  "delta": -0.3565,
+                  "delta_se": 0.0539
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.974,
+                  "after": 0.9745,
+                  "delta": 0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.268,
+                  "after": 0.2645,
+                  "delta": -0.0035,
+                  "delta_se": 0.0022
+                },
+                "exp_cat_wins": {
+                  "before": 92.1847,
+                  "after": 92.1465,
+                  "delta": -0.0382,
+                  "delta_se": 0.0114
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9725,
+                  "delta": -0.0035,
+                  "delta_se": 0.0024
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.263,
+                  "delta": 0.0055,
+                  "delta_se": 0.0083
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.2862,
+                  "delta": -0.255,
+                  "delta_se": 0.0593
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.973,
+                  "delta": -0.003,
+                  "delta_se": 0.0024
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.261,
+                  "delta": 0.0035,
+                  "delta_se": 0.0083
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.334,
+                  "delta": -0.2072,
+                  "delta_se": 0.0598
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.973,
+                  "after": 0.9725,
+                  "delta": -0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.261,
+                  "after": 0.263,
+                  "delta": 0.002,
+                  "delta_se": 0.0016
+                },
+                "exp_cat_wins": {
+                  "before": 92.334,
+                  "after": 92.2862,
+                  "delta": -0.0478,
+                  "delta_se": 0.0078
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.97,
+                  "delta": -0.006,
+                  "delta_se": 0.0021
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2545,
+                  "delta": -0.003,
+                  "delta_se": 0.0073
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.8533,
+                  "delta": -0.688,
+                  "delta_se": 0.045
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9695,
+                  "delta": -0.0065,
+                  "delta_se": 0.0021
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.257,
+                  "delta": -0.0005,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.8805,
+                  "delta": -0.6607,
+                  "delta_se": 0.0451
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9695,
+                  "after": 0.97,
+                  "delta": 0.0005,
+                  "delta_se": 0.0009
+                },
+                "p_title": {
+                  "before": 0.257,
+                  "after": 0.2545,
+                  "delta": -0.0025,
+                  "delta_se": 0.0015
+                },
+                "exp_cat_wins": {
+                  "before": 91.8805,
+                  "after": 91.8533,
+                  "delta": -0.0272,
+                  "delta_se": 0.0098
+                }
+              }
+            }
+          }
+        }
+      },
+      "season_verdict": "noise"
+    },
+    {
+      "add": "jordan-goodwin",
+      "add_name": "Jordan Goodwin",
+      "add_team": "PHO",
+      "add_positions": "PG|SG",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "quentin-grimes",
+      "drop_name": "Quentin Grimes",
+      "add_games": 1,
+      "add_starts": 1,
+      "drop_games_lost": 2,
+      "week_linear_gain": -0.0098,
+      "week_d_exp_cats": -0.0172,
+      "week_d_p_win": -0.0007,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": 0.443,
+      "week_mc": {
+        "n_sims": 4000,
+        "p_win_before": 0.9533,
+        "exp_cats_before": 6.444,
+        "d_exp_cats": -0.052,
+        "d_exp_cats_se": 0.008,
+        "d_p_win": -0.002,
+        "d_p_win_se": 0.0026
+      },
+      "season": {
+        "p_playoffs": {
+          "before": 0.991,
+          "after": 0.9915,
+          "delta": 0.0005,
+          "delta_se": 0.0017
+        },
+        "p_title": {
+          "before": 0.217,
+          "after": 0.2115,
+          "delta": -0.0055,
+          "delta_se": 0.0069
+        },
+        "exp_cat_wins": {
+          "before": 93.5282,
+          "after": 93.1552,
+          "delta": -0.373,
+          "delta_se": 0.0452
+        },
+        "primary_chain": "fa5",
+        "display_set": "blend",
+        "stint": [
+          "2026-12-25",
+          "2026-12-28"
+        ],
+        "stint_days": 3,
+        "chains": {
+          "fa0": {
+            "player_id": "derik-queen",
+            "name": "Derik Queen"
+          },
+          "fa5": {
+            "player_id": "robert-williams",
+            "name": "Robert Williams"
+          },
+          "replacement": {
+            "player_id": "__replacement_level__chain",
+            "name": "__replacement_level__chain"
+          }
+        },
+        "by_set": {
+          "blend": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9925,
+                  "delta": 0.0015,
+                  "delta_se": 0.0018
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.225,
+                  "delta": 0.008,
+                  "delta_se": 0.0066
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3328,
+                  "delta": -0.1955,
+                  "delta_se": 0.0418
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9925,
+                  "delta": 0.0015,
+                  "delta_se": 0.0018
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.226,
+                  "delta": 0.009,
+                  "delta_se": 0.0066
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.2982,
+                  "delta": -0.23,
+                  "delta_se": 0.0419
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9925,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.226,
+                  "after": 0.225,
+                  "delta": -0.001,
+                  "delta_se": 0.001
+                },
+                "exp_cat_wins": {
+                  "before": 93.2982,
+                  "after": 93.3328,
+                  "delta": 0.0345,
+                  "delta_se": 0.0067
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9915,
+                  "delta": 0.0005,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2115,
+                  "delta": -0.0055,
+                  "delta_se": 0.0069
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.1552,
+                  "delta": -0.373,
+                  "delta_se": 0.0452
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.991,
+                  "delta": 0.0,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.212,
+                  "delta": -0.005,
+                  "delta_se": 0.0069
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.1485,
+                  "delta": -0.3797,
+                  "delta_se": 0.0456
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9915,
+                  "delta": 0.0005,
+                  "delta_se": 0.0009
+                },
+                "p_title": {
+                  "before": 0.212,
+                  "after": 0.2115,
+                  "delta": -0.0005,
+                  "delta_se": 0.0018
+                },
+                "exp_cat_wins": {
+                  "before": 93.1485,
+                  "after": 93.1552,
+                  "delta": 0.0067,
+                  "delta_se": 0.0081
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.993,
+                  "delta": 0.002,
+                  "delta_se": 0.0012
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.217,
+                  "delta": 0.0,
+                  "delta_se": 0.0045
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3838,
+                  "delta": -0.1445,
+                  "delta_se": 0.0318
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.993,
+                  "delta": 0.002,
+                  "delta_se": 0.0012
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.218,
+                  "delta": 0.001,
+                  "delta_se": 0.0044
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3773,
+                  "delta": -0.151,
+                  "delta_se": 0.0315
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.993,
+                  "after": 0.993,
+                  "delta": 0.0,
+                  "delta_se": 0.0
+                },
+                "p_title": {
+                  "before": 0.218,
+                  "after": 0.217,
+                  "delta": -0.001,
+                  "delta_se": 0.0016
+                },
+                "exp_cat_wins": {
+                  "before": 93.3773,
+                  "after": 93.3838,
+                  "delta": 0.0065,
+                  "delta_se": 0.0094
+                }
+              }
+            }
+          },
+          "market": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.993,
+                  "delta": 0.0005,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2395,
+                  "delta": -0.0005,
+                  "delta_se": 0.0062
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.1445,
+                  "delta": -0.23,
+                  "delta_se": 0.0407
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.242,
+                  "delta": 0.002,
+                  "delta_se": 0.0062
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.135,
+                  "delta": -0.2395,
+                  "delta_se": 0.0406
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9935,
+                  "after": 0.993,
+                  "delta": -0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.242,
+                  "after": 0.2395,
+                  "delta": -0.0025,
+                  "delta_se": 0.0011
+                },
+                "exp_cat_wins": {
+                  "before": 93.135,
+                  "after": 93.1445,
+                  "delta": 0.0095,
+                  "delta_se": 0.0075
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9925,
+                  "delta": 0.0,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2305,
+                  "delta": -0.0095,
+                  "delta_se": 0.0067
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0577,
+                  "delta": -0.3167,
+                  "delta_se": 0.0447
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.23,
+                  "delta": -0.01,
+                  "delta_se": 0.0065
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0667,
+                  "delta": -0.3078,
+                  "delta_se": 0.045
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9935,
+                  "after": 0.9925,
+                  "delta": -0.001,
+                  "delta_se": 0.0007
+                },
+                "p_title": {
+                  "before": 0.23,
+                  "after": 0.2305,
+                  "delta": 0.0005,
+                  "delta_se": 0.0017
+                },
+                "exp_cat_wins": {
+                  "before": 93.0667,
+                  "after": 93.0577,
+                  "delta": -0.009,
+                  "delta_se": 0.0086
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0014
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2435,
+                  "delta": 0.0035,
+                  "delta_se": 0.0046
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.3407,
+                  "delta": -0.0338,
+                  "delta_se": 0.0322
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0014
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2435,
+                  "delta": 0.0035,
+                  "delta_se": 0.0044
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.3427,
+                  "delta": -0.0318,
+                  "delta_se": 0.0317
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9935,
+                  "after": 0.9935,
+                  "delta": 0.0,
+                  "delta_se": 0.0007
+                },
+                "p_title": {
+                  "before": 0.2435,
+                  "after": 0.2435,
+                  "delta": 0.0,
+                  "delta_se": 0.0017
+                },
+                "exp_cat_wins": {
+                  "before": 93.3427,
+                  "after": 93.3407,
+                  "delta": -0.002,
+                  "delta_se": 0.0091
+                }
+              }
+            }
+          },
+          "stress_preseason": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.976,
+                  "delta": 0.0,
+                  "delta_se": 0.0025
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2905,
+                  "delta": 0.033,
+                  "delta_se": 0.0082
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.4557,
+                  "delta": -0.0855,
+                  "delta_se": 0.0531
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9765,
+                  "delta": 0.0005,
+                  "delta_se": 0.0024
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2905,
+                  "delta": 0.033,
+                  "delta_se": 0.0082
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.4707,
+                  "delta": -0.0705,
+                  "delta_se": 0.0531
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9765,
+                  "after": 0.976,
+                  "delta": -0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.2905,
+                  "after": 0.2905,
+                  "delta": 0.0,
+                  "delta_se": 0.0017
+                },
+                "exp_cat_wins": {
+                  "before": 92.4707,
+                  "after": 92.4557,
+                  "delta": -0.015,
+                  "delta_se": 0.0088
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.972,
+                  "delta": -0.004,
+                  "delta_se": 0.0024
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.262,
+                  "delta": 0.0045,
+                  "delta_se": 0.0082
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.2585,
+                  "delta": -0.2828,
+                  "delta_se": 0.0599
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.974,
+                  "delta": -0.002,
+                  "delta_se": 0.0025
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.261,
+                  "delta": 0.0035,
+                  "delta_se": 0.0083
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.3367,
+                  "delta": -0.2045,
+                  "delta_se": 0.0607
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.974,
+                  "after": 0.972,
+                  "delta": -0.002,
+                  "delta_se": 0.0012
+                },
+                "p_title": {
+                  "before": 0.261,
+                  "after": 0.262,
+                  "delta": 0.001,
+                  "delta_se": 0.002
+                },
+                "exp_cat_wins": {
+                  "before": 92.3367,
+                  "after": 92.2585,
+                  "delta": -0.0783,
+                  "delta_se": 0.0112
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.969,
+                  "delta": -0.007,
+                  "delta_se": 0.0022
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.258,
+                  "delta": 0.0005,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.8273,
+                  "delta": -0.714,
+                  "delta_se": 0.0459
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.968,
+                  "delta": -0.008,
+                  "delta_se": 0.0022
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.256,
+                  "delta": -0.0015,
+                  "delta_se": 0.0075
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.8457,
+                  "delta": -0.6955,
+                  "delta_se": 0.0456
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.968,
+                  "after": 0.969,
+                  "delta": 0.001,
+                  "delta_se": 0.0007
+                },
+                "p_title": {
+                  "before": 0.256,
+                  "after": 0.258,
+                  "delta": 0.002,
+                  "delta_se": 0.0017
+                },
+                "exp_cat_wins": {
+                  "before": 91.8457,
+                  "after": 91.8273,
+                  "delta": -0.0185,
+                  "delta_se": 0.01
+                }
+              }
+            }
+          }
+        }
+      },
+      "season_verdict": "noise"
+    },
+    {
+      "add": "ryan-kalkbrenner",
+      "add_name": "Ryan Kalkbrenner",
+      "add_team": "CHO",
+      "add_positions": "C",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "quentin-grimes",
+      "drop_name": "Quentin Grimes",
+      "add_games": 2,
+      "add_starts": 1,
+      "drop_games_lost": 2,
+      "week_linear_gain": -0.065,
+      "week_d_exp_cats": -0.0821,
+      "week_d_p_win": -0.0034,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": 0.493,
+      "week_mc": {
+        "n_sims": 4000,
+        "p_win_before": 0.9533,
+        "exp_cats_before": 6.444,
+        "d_exp_cats": -0.105,
+        "d_exp_cats_se": 0.009,
+        "d_p_win": -0.0045,
+        "d_p_win_se": 0.0027
+      },
+      "season": {
+        "p_playoffs": {
+          "before": 0.991,
+          "after": 0.9905,
+          "delta": -0.0005,
+          "delta_se": 0.0015
+        },
+        "p_title": {
+          "before": 0.217,
+          "after": 0.2105,
+          "delta": -0.0065,
+          "delta_se": 0.0069
+        },
+        "exp_cat_wins": {
+          "before": 93.5282,
+          "after": 93.1683,
+          "delta": -0.36,
+          "delta_se": 0.0456
+        },
+        "primary_chain": "fa5",
+        "display_set": "blend",
+        "stint": [
+          "2026-12-25",
+          "2026-12-28"
+        ],
+        "stint_days": 3,
+        "chains": {
+          "fa0": {
+            "player_id": "derik-queen",
+            "name": "Derik Queen"
+          },
+          "fa5": {
+            "player_id": "robert-williams",
+            "name": "Robert Williams"
+          },
+          "replacement": {
+            "player_id": "__replacement_level__chain",
+            "name": "__replacement_level__chain"
+          }
+        },
+        "by_set": {
+          "blend": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.993,
+                  "delta": 0.002,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2265,
+                  "delta": 0.0095,
+                  "delta_se": 0.0065
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3448,
+                  "delta": -0.1835,
+                  "delta_se": 0.042
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9925,
+                  "delta": 0.0015,
+                  "delta_se": 0.0018
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.226,
+                  "delta": 0.009,
+                  "delta_se": 0.0066
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.2982,
+                  "delta": -0.23,
+                  "delta_se": 0.0419
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.993,
+                  "delta": 0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.226,
+                  "after": 0.2265,
+                  "delta": 0.0005,
+                  "delta_se": 0.0015
+                },
+                "exp_cat_wins": {
+                  "before": 93.2982,
+                  "after": 93.3448,
+                  "delta": 0.0465,
+                  "delta_se": 0.0076
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9905,
+                  "delta": -0.0005,
+                  "delta_se": 0.0015
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.2105,
+                  "delta": -0.0065,
+                  "delta_se": 0.0069
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.1683,
+                  "delta": -0.36,
+                  "delta_se": 0.0456
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.991,
+                  "delta": 0.0,
+                  "delta_se": 0.0016
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.212,
+                  "delta": -0.005,
+                  "delta_se": 0.0069
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.1485,
+                  "delta": -0.3797,
+                  "delta_se": 0.0456
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9905,
+                  "delta": -0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.212,
+                  "after": 0.2105,
+                  "delta": -0.0015,
+                  "delta_se": 0.0015
+                },
+                "exp_cat_wins": {
+                  "before": 93.1485,
+                  "after": 93.1683,
+                  "delta": 0.0198,
+                  "delta_se": 0.0068
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.9925,
+                  "delta": 0.0015,
+                  "delta_se": 0.0013
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.217,
+                  "delta": 0.0,
+                  "delta_se": 0.0045
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3918,
+                  "delta": -0.1365,
+                  "delta_se": 0.0324
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.991,
+                  "after": 0.993,
+                  "delta": 0.002,
+                  "delta_se": 0.0012
+                },
+                "p_title": {
+                  "before": 0.217,
+                  "after": 0.218,
+                  "delta": 0.001,
+                  "delta_se": 0.0044
+                },
+                "exp_cat_wins": {
+                  "before": 93.5282,
+                  "after": 93.3773,
+                  "delta": -0.151,
+                  "delta_se": 0.0315
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.993,
+                  "after": 0.9925,
+                  "delta": -0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.218,
+                  "after": 0.217,
+                  "delta": -0.001,
+                  "delta_se": 0.0017
+                },
+                "exp_cat_wins": {
+                  "before": 93.3773,
+                  "after": 93.3918,
+                  "delta": 0.0145,
+                  "delta_se": 0.0107
+                }
+              }
+            }
+          },
+          "market": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.993,
+                  "delta": 0.0005,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.24,
+                  "delta": 0.0,
+                  "delta_se": 0.0062
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.1605,
+                  "delta": -0.214,
+                  "delta_se": 0.041
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.242,
+                  "delta": 0.002,
+                  "delta_se": 0.0062
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.135,
+                  "delta": -0.2395,
+                  "delta_se": 0.0406
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9935,
+                  "after": 0.993,
+                  "delta": -0.0005,
+                  "delta_se": 0.0005
+                },
+                "p_title": {
+                  "before": 0.242,
+                  "after": 0.24,
+                  "delta": -0.002,
+                  "delta_se": 0.0014
+                },
+                "exp_cat_wins": {
+                  "before": 93.135,
+                  "after": 93.1605,
+                  "delta": 0.0255,
+                  "delta_se": 0.0085
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9925,
+                  "delta": 0.0,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.231,
+                  "delta": -0.009,
+                  "delta_se": 0.0066
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0715,
+                  "delta": -0.303,
+                  "delta_se": 0.0451
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0017
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.23,
+                  "delta": -0.01,
+                  "delta_se": 0.0065
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.0667,
+                  "delta": -0.3078,
+                  "delta_se": 0.045
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9935,
+                  "after": 0.9925,
+                  "delta": -0.001,
+                  "delta_se": 0.0007
+                },
+                "p_title": {
+                  "before": 0.23,
+                  "after": 0.231,
+                  "delta": 0.001,
+                  "delta_se": 0.0014
+                },
+                "exp_cat_wins": {
+                  "before": 93.0667,
+                  "after": 93.0715,
+                  "delta": 0.0047,
+                  "delta_se": 0.0076
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.995,
+                  "delta": 0.0025,
+                  "delta_se": 0.0013
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2425,
+                  "delta": 0.0025,
+                  "delta_se": 0.0047
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.3545,
+                  "delta": -0.02,
+                  "delta_se": 0.0326
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.9925,
+                  "after": 0.9935,
+                  "delta": 0.001,
+                  "delta_se": 0.0014
+                },
+                "p_title": {
+                  "before": 0.24,
+                  "after": 0.2435,
+                  "delta": 0.0035,
+                  "delta_se": 0.0044
+                },
+                "exp_cat_wins": {
+                  "before": 93.3745,
+                  "after": 93.3427,
+                  "delta": -0.0318,
+                  "delta_se": 0.0317
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9935,
+                  "after": 0.995,
+                  "delta": 0.0015,
+                  "delta_se": 0.0009
+                },
+                "p_title": {
+                  "before": 0.2435,
+                  "after": 0.2425,
+                  "delta": -0.001,
+                  "delta_se": 0.0019
+                },
+                "exp_cat_wins": {
+                  "before": 93.3427,
+                  "after": 93.3545,
+                  "delta": 0.0118,
+                  "delta_se": 0.0106
+                }
+              }
+            }
+          },
+          "stress_preseason": {
+            "fa0": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.977,
+                  "delta": 0.001,
+                  "delta_se": 0.0025
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.291,
+                  "delta": 0.0335,
+                  "delta_se": 0.0082
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.51,
+                  "delta": -0.0312,
+                  "delta_se": 0.0532
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9765,
+                  "delta": 0.0005,
+                  "delta_se": 0.0024
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2905,
+                  "delta": 0.033,
+                  "delta_se": 0.0082
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.4707,
+                  "delta": -0.0705,
+                  "delta_se": 0.0531
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.9765,
+                  "after": 0.977,
+                  "delta": 0.0005,
+                  "delta_se": 0.0009
+                },
+                "p_title": {
+                  "before": 0.2905,
+                  "after": 0.291,
+                  "delta": 0.0005,
+                  "delta_se": 0.0017
+                },
+                "exp_cat_wins": {
+                  "before": 92.4707,
+                  "after": 92.51,
+                  "delta": 0.0393,
+                  "delta_se": 0.0097
+                }
+              }
+            },
+            "fa5": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.974,
+                  "delta": -0.002,
+                  "delta_se": 0.0023
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.2595,
+                  "delta": 0.002,
+                  "delta_se": 0.0083
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.3148,
+                  "delta": -0.2265,
+                  "delta_se": 0.0601
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.974,
+                  "delta": -0.002,
+                  "delta_se": 0.0025
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.261,
+                  "delta": 0.0035,
+                  "delta_se": 0.0083
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 92.3367,
+                  "delta": -0.2045,
+                  "delta_se": 0.0607
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.974,
+                  "after": 0.974,
+                  "delta": 0.0,
+                  "delta_se": 0.001
+                },
+                "p_title": {
+                  "before": 0.261,
+                  "after": 0.2595,
+                  "delta": -0.0015,
+                  "delta_se": 0.0017
+                },
+                "exp_cat_wins": {
+                  "before": 92.3367,
+                  "after": 92.3148,
+                  "delta": -0.022,
+                  "delta_se": 0.0096
+                }
+              }
+            },
+            "replacement": {
+              "stream": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.9705,
+                  "delta": -0.0055,
+                  "delta_se": 0.0022
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.258,
+                  "delta": 0.0005,
+                  "delta_se": 0.0074
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.8842,
+                  "delta": -0.657,
+                  "delta_se": 0.0462
+                }
+              },
+              "direct": {
+                "p_playoffs": {
+                  "before": 0.976,
+                  "after": 0.968,
+                  "delta": -0.008,
+                  "delta_se": 0.0022
+                },
+                "p_title": {
+                  "before": 0.2575,
+                  "after": 0.256,
+                  "delta": -0.0015,
+                  "delta_se": 0.0075
+                },
+                "exp_cat_wins": {
+                  "before": 92.5413,
+                  "after": 91.8457,
+                  "delta": -0.6955,
+                  "delta_se": 0.0456
+                }
+              },
+              "stream_vs_direct": {
+                "p_playoffs": {
+                  "before": 0.968,
+                  "after": 0.9705,
+                  "delta": 0.0025,
+                  "delta_se": 0.0011
+                },
+                "p_title": {
+                  "before": 0.256,
+                  "after": 0.258,
+                  "delta": 0.002,
+                  "delta_se": 0.0019
+                },
+                "exp_cat_wins": {
+                  "before": 91.8457,
+                  "after": 91.8842,
+                  "delta": 0.0385,
+                  "delta_se": 0.0118
+                }
+              }
+            }
+          }
+        }
+      },
+      "season_verdict": "noise"
+    },
+    {
+      "add": "obi-toppin",
+      "add_name": "Obi Toppin",
+      "add_team": "IND",
+      "add_positions": "SF|PF",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "john-collins",
+      "drop_name": "John Collins",
+      "add_games": 2,
+      "add_starts": 2,
+      "drop_games_lost": 2,
+      "week_linear_gain": 0.025,
+      "week_d_exp_cats": 0.0249,
+      "week_d_p_win": 0.0004,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": -1.237
+    },
+    {
+      "add": "obi-toppin",
+      "add_name": "Obi Toppin",
+      "add_team": "IND",
+      "add_positions": "SF|PF",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "quentin-grimes",
+      "drop_name": "Quentin Grimes",
+      "add_games": 2,
+      "add_starts": 2,
+      "drop_games_lost": 2,
+      "week_linear_gain": 0.0252,
+      "week_d_exp_cats": 0.0239,
+      "week_d_p_win": -0.0,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": 0.035
+    },
+    {
+      "add": "donte-divincenzo",
+      "add_name": "Donte DiVincenzo",
+      "add_team": "MIN",
+      "add_positions": "SG|SF",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "quentin-grimes",
+      "drop_name": "Quentin Grimes",
+      "add_games": 2,
+      "add_starts": 2,
+      "drop_games_lost": 2,
+      "week_linear_gain": 0.0232,
+      "week_d_exp_cats": 0.0201,
+      "week_d_p_win": -0.0004,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": -2.221
+    },
+    {
+      "add": "sam-hauser",
+      "add_name": "Sam Hauser",
+      "add_team": "BOS",
+      "add_positions": "SF|PF",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "john-collins",
+      "drop_name": "John Collins",
+      "add_games": 1,
+      "add_starts": 1,
+      "drop_games_lost": 2,
+      "week_linear_gain": 0.0166,
+      "week_d_exp_cats": 0.0125,
+      "week_d_p_win": 0.0001,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": -1.624
+    },
+    {
+      "add": "max-strus",
+      "add_name": "Max Strus",
+      "add_team": "LAC",
+      "add_positions": "SF|PF",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "quentin-grimes",
+      "drop_name": "Quentin Grimes",
+      "add_games": 2,
+      "add_starts": 2,
+      "drop_games_lost": 2,
+      "week_linear_gain": 0.0126,
+      "week_d_exp_cats": 0.0124,
+      "week_d_p_win": -0.0009,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": -0.183
+    },
+    {
+      "add": "kenrich-williams",
+      "add_name": "Kenrich Williams",
+      "add_team": "OKC",
+      "add_positions": "PF|C",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "quentin-grimes",
+      "drop_name": "Quentin Grimes",
+      "add_games": 2,
+      "add_starts": 2,
+      "drop_games_lost": 2,
+      "week_linear_gain": 0.0106,
+      "week_d_exp_cats": 0.0118,
+      "week_d_p_win": -0.0009,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": 0.038
+    },
+    {
+      "add": "donte-divincenzo",
+      "add_name": "Donte DiVincenzo",
+      "add_team": "MIN",
+      "add_positions": "SG|SF",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "john-collins",
+      "drop_name": "John Collins",
+      "add_games": 2,
+      "add_starts": 2,
+      "drop_games_lost": 2,
+      "week_linear_gain": 0.0229,
+      "week_d_exp_cats": 0.0116,
+      "week_d_p_win": -0.0006,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": -3.494
+    },
+    {
+      "add": "sam-hauser",
+      "add_name": "Sam Hauser",
+      "add_team": "BOS",
+      "add_positions": "SF|PF",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "quentin-grimes",
+      "drop_name": "Quentin Grimes",
+      "add_games": 1,
+      "add_starts": 1,
+      "drop_games_lost": 2,
+      "week_linear_gain": 0.0168,
+      "week_d_exp_cats": 0.0108,
+      "week_d_p_win": -0.0006,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": -0.351
+    },
+    {
+      "add": "luguentz-dort",
+      "add_name": "Luguentz Dort",
+      "add_team": "ATL",
+      "add_positions": "SG|SF",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "quentin-grimes",
+      "drop_name": "Quentin Grimes",
+      "add_games": 2,
+      "add_starts": 2,
+      "drop_games_lost": 2,
+      "week_linear_gain": 0.0104,
+      "week_d_exp_cats": 0.0088,
+      "week_d_p_win": -0.0023,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": 0.053
+    },
+    {
+      "add": "kenrich-williams",
+      "add_name": "Kenrich Williams",
+      "add_team": "OKC",
+      "add_positions": "PF|C",
+      "add_status": null,
+      "ownership": "FA",
+      "waiver_source": "player",
+      "effective": "2026-12-25",
+      "drop": "john-collins",
+      "drop_name": "John Collins",
+      "add_games": 2,
+      "add_starts": 2,
+      "drop_games_lost": 2,
+      "week_linear_gain": 0.0104,
+      "week_d_exp_cats": 0.0084,
+      "week_d_p_win": -0.0008,
+      "adds_needed": {
+        "this_week": 1,
+        "next_week": 1,
+        "chain_claim_day": "2026-12-28"
+      },
+      "season_proxy_d_value": -1.235
+    }
+  ],
+  "recommend": [],
+  "recommendation": null,
+  "week_only": [],
+  "blocked": null,
+  "decision_rule": "recommend a pair only if its season stream chain (streamer for the stint, then the 6-th best realistic free agent) has \u0394P(playoffs) or \u0394P(title) > 2 paired SE and neither < -2 SE under every projection set, and the stream is not < -2 SE vs the direct move (the season sim includes this week); otherwise recommend nothing. Pairs whose only significant gain is this week's \u0394P(win) are listed in week_only with the season \u0394P(title) lower bound; a live run executes recommended and week_only pairs (policy.WEEK_ONLY_AUTONOMOUS), then reports.",
+  "params": {
+    "n_drops": 3,
+    "week_sims": 4000,
+    "season_sims": 2000,
+    "season_top": 8,
+    "top": 10,
+    "seed": 0,
+    "rest_share": 0.25,
+    "sig": 2.0,
+    "chain_k": 5,
+    "stint_days": null,
+    "waiver_lag": 1
+  },
+  "labels": {
+    "week_*": "model: lineup-0.2.0 analytic normal matchup model (fitted game noise and projection error; availability priors: rest_share, injury-tag priors); week_mc = its paired Monte Carlo (simulated)",
+    "season": "simulated: position-aware season sim (season-sim, PositionAwareSimulator), paired, 2000 sims, seed 0; the stream CHAIN: streamer for his stint only, then the (chain_k+1)-th best realistic free agent (fa0 / fa{k} / replacement level reported); direct = drop -> chain FA with no stream; \u00b1 = Monte Carlo SE only (excludes projection/model error); other teams never add/drop",
+    "chain_k": "PRIOR: other teams claim the best free agents first",
+    "projection_sets": "blend and market share OUR fitted availability model (games played); the stress set (espn-only-gp) uses ESPN's per-game stats AND ESPN's games (known ~+11 games/player optimistic), so it is the only set independent of our availability model. When the blend is in-season but the stress file was built from the PRESEASON base, it is renamed 'stress_preseason' and reported as a sensitivity only: it never votes in 'helps under every set' (it would mix preseason injuries/roles with current ones)",
+    "season_proxy_d_value": "valuation value(add) - value(drop): season G-score totals (screen only)",
+    "effective": "ASSUMPTION: free agent plays from today; waiver claim from its date + --waiver-lag; the claim may lose to a team higher in the rolling waiver order"
+  },
+  "inputs": {
+    "league_file": "/Users/harrisonku/dev/nba/data/manual/league_rosters_2026-27.json",
+    "roster_capture": "/Users/harrisonku/dev/nba/data/raw/yahoo/league_rosters_2026-12-25T2332Z.json",
+    "free_agents": "data/raw/yahoo/free_agents_2026-12-25T2332Z.json",
+    "projection_sets": {
+      "blend": {
+        "path": "/Users/harrisonku/dev/nba/data/processed/projections_2026_27.inseason.csv",
+        "sha256": "55c9ba77dca132eca7d9ffd1a7928b55026bfa0ae0c61442f57393169dfebb1f"
+      },
+      "market": {
+        "path": "/Users/harrisonku/dev/nba/var/projections_alt/market.inseason.csv",
+        "sha256": "8d9b03434012c4fda4a154ef65bf7f81c390c0b038b251cfc92f88b5d792ff11"
+      },
+      "stress_preseason": {
+        "path": "/Users/harrisonku/dev/nba/var/projections_alt/espn-only-gp.csv",
+        "sha256": "8436dc57540b1a32cd70d823a8bdc7c809ec0064a35e2bcbca1a0dcb0dddda40"
+      }
+    },
+    "free_agents_sha256": "1cf278eee49fabf71a28d0213ec5528c853a0ea7fb6b9e19f66d7f503fe8835b",
+    "schedule": "/Users/harrisonku/dev/nba/data/manual/league_schedule.json",
+    "projections": "/Users/harrisonku/dev/nba/data/processed/projections_2026_27.inseason.csv",
+    "projections_sha256": "55c9ba77dca132eca7d9ffd1a7928b55026bfa0ae0c61442f57393169dfebb1f"
+  },
+  "warnings": [
+    "1 free agent(s) not in projections, skipped: Russell Westbrook",
+    "stress projections /Users/harrisonku/dev/nba/var/projections_alt/espn-only-gp.csv were built from the preseason base while the blend is in-season: reported as 'stress_preseason' (sensitivity only), excluded from the 'helps under every set' rule",
+    "standings file ends at week 7 but week 8 is over: weeks 8-8 are re-simulated (run `fantasy league standings --write`)"
+  ],
+  "note": "Analysis only: never touches Yahoo. A live run executes recommended moves (txn ledger), then reports them."
+}

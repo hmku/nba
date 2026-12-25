@@ -404,3 +404,5 @@ Injury news for Q/GTD players often lands 30-90 min before tip-off, after the mo
    Collier +14 pp from UTA's game that was Final at 15:00): check the candidate's team still has a
    not-yet-started game this week (ESPN scoreboard) before executing; T-021 fixes the tool. Expected value is small (one day of
    games; a guess, not fitted), so keep it to these triggers.
+   Run the two tools side by side in the background, right after the capture: on 2026-12-25 they took 14 and 20 min (Mac CPU
+   saturated by other apps), so a late start can miss the 19:00-20:00 tips.
