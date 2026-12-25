@@ -1,0 +1,50 @@
+{
+  "ok": true,
+  "sim_version": "season-sim-0.11.0",
+  "team": 1,
+  "n_sims": 8000,
+  "seed": 1,
+  "add": [
+    {
+      "player_id": "sam-merrill",
+      "name": "Sam Merrill"
+    }
+  ],
+  "drop": [
+    {
+      "player_id": "quentin-grimes",
+      "name": "Quentin Grimes"
+    }
+  ],
+  "p_playoffs": {
+    "before": 0.9852,
+    "after": 0.9854,
+    "delta": 0.0001,
+    "delta_se": 0.001
+  },
+  "p_title": {
+    "before": 0.2424,
+    "after": 0.2288,
+    "delta": -0.0136,
+    "delta_se": 0.0031
+  },
+  "exp_cat_wins": {
+    "before": 92.9425,
+    "after": 92.9852,
+    "delta": 0.0428,
+    "delta_se": 0.0217
+  },
+  "compute_seconds": 42.99,
+  "notes": [
+    "before: assumes the roster cap releases Aaron Wiggins from ~2027-02-14 (in 36% of sims)",
+    "before: assumes the roster cap releases Quentin Grimes from ~2027-01-20 (in 85% of sims)",
+    "after: assumes the roster cap releases Sam Merrill from ~2027-02-08 (in 41% of sims)",
+    "after: assumes the roster cap releases Aaron Wiggins from ~2027-01-22 (in 77% of sims)"
+  ],
+  "warnings": [
+    "standings file ends at week 7 but week 8 is over: weeks 8-8 are re-simulated (run `fantasy league standings --write`)",
+    "roster cap (season-sim-0.8.0): teams [1, 2, 3, 5, 6, 7, 8, 9, 10, 11] carry more than 13 players; the surplus (lowest per-game value, not Out) is released when an IL player returns (docs/research/il_replacement.md)",
+    "roster cap (season-sim-0.8.0): teams [1, 2, 3, 5, 6, 7, 8, 9, 10, 11] carry more than 13 players; the surplus (lowest per-game value, not Out) is released when an IL player returns (docs/research/il_replacement.md)"
+  ],
+  "run_id": null
+}
