@@ -238,6 +238,9 @@ is interested in X; details private"). A thread message
   2 other seeds: it fails the rule. For every `week_only` pair you would execute, re-run `inseason stream --drop <x> --season-sims 6000 --season-top 7
   --seed 1|2 --no-alt` (in parallel, ~4 min; the default shortlist may omit the pair) and pool all seeds by 1/SE²; execute only if the
   pooled ΔP(playoffs) and ΔP(title) are both > −2 SE.
+- **Splitting the scan when the Mac is busy (2026-12-26):** one `inseason stream --drop <x> --season-top 4 --top 200` per drop candidate, in parallel, is faster,
+  but each run shortlists half by week gain and half by season proxy, so pairs a single `--season-top 8` run would check can be missed (Dort, Grant).
+  Follow up with one `--season-top 8 --no-alt` run on any drop that has candidates. Saturdays often produce `week_only` pairs: a dropped player's Friday game is already banked.
 - **Yahoo ids in payloads** (approvals, txns) are copied from today's capture or the player's `href` on Yahoo, never typed
   from memory (2026-10-24: a Champagnie approval got Jalen Williams's id 6702; had to file a corrected one).
 - Streams/trades: `fantasy inseason stream|trade|trade-scan` (inseason-0.3.0, quant-reviewed): realistic chain (stream stint then k-th FA), base includes the best free move, realistic refill, schedule-neutral delta, three projection sets (blend/market/stress), seed-averaged. Present only `helps` verdicts as recommendations and execute them; execute `week_only` pairs too (since 2026-12-20, §4); `speculative` = mention as an idea.
