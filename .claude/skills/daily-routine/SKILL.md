@@ -238,6 +238,9 @@ is interested in X; details private"). A thread message
   2 other seeds: it fails the rule. For every `week_only` pair you would execute, re-run `inseason stream --drop <x> --season-sims 6000 --season-top 7
   --seed 1|2 --no-alt` (in parallel, ~4 min; the default shortlist may omit the pair) and pool all seeds by 1/SE²; execute only if the
   pooled ΔP(playoffs) and ΔP(title) are both > −2 SE.
+  **Also confirm on the market projections (learned 2026-12-27):** `--no-alt` tests the blend only. Huerter for Leonard (IL) passed it (ΔP(title) −0.35 ± 0.26 pp
+  pooled), but `sim compare --projections var/projections_alt/market.inseason.csv` (3 seeds × 8000) gave −2.9 ± 0.2 pp. If the market set is < −2 SE, don't execute; report it.
+  Be extra careful when the pair drops a long-term IL star: it can't be undone, and with an open active spot the drop isn't needed for the add.
 - **`week_only` is tested on ΔP(win the week), not Δcats (2026-12-27):** once the week is nearly decided (P(win) 99 %) no pair can qualify, even at
   +0.09 ± 0.01 cats with flat season odds. An empty `week_only` list = don't execute; mention the pair in the log. Whether category gains should count is the user's call (T-040, USER_TODO).
 - **Near-tied `week_only` pairs:** compare their season effects head to head (`sim compare`, 3 seeds × 8000) before choosing by week gain alone (12-26: Toppin over Dort for +0.03 cats, −0.44 ± 0.15 pp P(title)).
