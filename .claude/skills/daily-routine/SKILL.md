@@ -211,7 +211,7 @@ is interested in X; details private"). A thread message
   It does not know our adds either: pass `--adds-used <N>` (adds made this matchup week, from the week's daily logs /
   `fantasy txn list`; default 0 — on 2026-11-22 it reported 0/6 when 1 was used).
 - **Open spot from an IL move is temporary (learned 2026-10-24):** after moving an O player to IL, `inseason stream`
-  pairs with `drop: (none: open spot)` show huge season deltas (+13-15 pp P(playoffs)) because the season sim keeps the
+  pairs with `drop: (none: open spot)` show misleading season deltas in either direction (2026-12-27: Merrill −1.6 ± 0.6 pp P(title), verdict `hurts`, because the chain keeps the 6th-best FA and the roster cap later releases a better player), often huge (+13-15 pp P(playoffs)) because the season sim keeps the
   extra player all season after the IL player returns. Never quote that number: use `fantasy sim compare --add X --drop
   <who you'd drop on his return>` for the season effect and the stream tool's week ΔE[cats] (`week_mc.d_exp_cats` ± `d_exp_cats_se`) for the extra games now.
 - **A Q/P player in IL blocks every add (learned 2026-11-01):** once an IL player's tag softens from O to Q, Yahoo refuses
