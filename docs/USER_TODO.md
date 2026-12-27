@@ -4,6 +4,9 @@ _Maintained by the lead agent. Agents: add items here when something needs the u
 Draft done 2026-10-19. Pre-draft sections below are history; post-draft items are at the end.
 
 ## Can do from your phone now
+- [ ] **Should week-only pickups count category gains? (2026-12-27, T-040)** The tool only counts a better chance of *winning the week*, so it recommends nothing once a week is
+      decided, though the standings count every category. Example: Merrill for Collins on 12-27, +0.09 ± 0.01 categories, season odds flat (simulated). Yes = we'd make such moves; it needs a small tool change.
+- [ ] **Quit and reopen Chrome and VS Code on the Mac (2026-12-27)**: old windows use about 8 of 10 CPU cores, so each scan takes 15-25 min and the tip-off checks can run late.
 - [x] **Sign Yahoo's Fantasy API agreement if you applied for it (2026-12-20)** — done: Docusign "Completed" email 2026-12-21 01:16Z (daily run 12-21; not opened): a Docusign reminder (12-19) says your Yahoo Fantasy Sports API
       application was accepted and a "Personal Use Agreement" awaits signature. Check that you recognise the request before opening it; agents never sign or follow the link.
 - [ ] **Keep the Claude desktop app signed in and the Mac awake (2026-12-10)**: the daily routine did not run on the mornings of

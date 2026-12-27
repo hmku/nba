@@ -39,7 +39,7 @@ and verifies lineups (pre-authorised), executes tool-recommended adds/drops with
    row in `data/manual/still_out_2026_27.csv` now runs to 2027-02-25: keep him in IL until cleared. Mon 12-14 + Tue 12-15 lineups set in advance. No daily run on the mornings of 12-08..12-10
    (`sign_in_required`, USER_TODO); each morning run now also sets tomorrow's lineup (daily-routine §2). NBA schedule
    refetched 12-03 and 12-10 (Cup-week games are added late); the games-count gap vs Yahoo's strip is still T-032.
-   Ratio bench 12-13 expired without a yes. Season sim: see Latest run above.
+   Ratio bench 12-13 expired without a yes. Week 9 day 6: 6-3 vs Yeet, 6.34 ± 0.01 exp. cats (12-27 morning, simulated); latest sim `sim-20261227122502-9254c2`: 98.5 / 24.5.
    One weak `model_gap` (Grayson Allen, 2.5 SE, single seed): watch for a repeat. Open model tasks: T-028, T-031, T-034..T-039.
    **Weekly audit 12-21:** `docs/research/weekly_audit_2026-12-21.md`. T-033 fixed (season-sim-0.11.0); T-025 league offset built
    (`update-projections --league-offset`) but not adopted. Next model tasks: T-037 (sim still under-confident at team level), T-039
