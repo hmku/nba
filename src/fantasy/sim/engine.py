@@ -75,6 +75,12 @@ numbers for everyone else):
    A player out now who has played this season returns by the fitted game-by-game hazards given the games he has
    missed in a row (`cal.RETURN_HAZARD`); the rest of his missed share is spread over the days after his return, so
    gp is kept. Players who have not played yet, `out_for_season` and preseason files keep the one day-0 spell of step 2.
+8. Healthy start (option `healthy_start`, off by default, T-034; sim_calibration.md section 10): in season, a player who is healthy NOW (status healthy, played
+   his team's last game: `missed_streak` 0) is not in a spell today. Same spells and rests as step 2 (so gp is still his
+   share of the remaining games in every sim), but each spell starts uniformly over the days from `today` on instead of on
+   a circle that may already cover today; a start too late for the spell to fit is moved to the last day it fits, so
+   the late window, not the days just after today, carries the absences. No new parameter and no extra random numbers.
+   Everybody else (listed out, gtd, missed his team's last game, 0 games played, preseason files, `today` None): unchanged.
 """
 
 from __future__ import annotations
@@ -131,6 +137,10 @@ class SimParams:
     # availability (priors)
     rest_share: float = 0.25  # share of missed games that are scattered one-game absences
     two_spell_prob: float = 0.5
+    # in season, a player who is healthy today starts healthy; his spells come later (step 8, T-034). BUILT, NOT ADOPTED: availability
+    # and weekly totals fit better, but the week 1-9 Brier scores did not improve (docs/research/sim_calibration.md section 10).
+    # False: he is in a spell today with probability (1 - rest_share)(1 - gp/82). If switched on, refit stream_usage (0.055)
+    healthy_start: bool = False
     use_playoff_mult: bool = True  # projections' playoff_mult (availability in playoff weeks), if present
     default_gp_sd: float = 12.0
     # lineup / streaming
@@ -367,6 +377,27 @@ class SeasonSimulator:
         still_out = np.cumprod(1 - np.array(cal.RETURN_HAZARD[row])[k])  # P(not back by his team's game 1, 2, ...)
         return days[(rng.random(self.p.n_sims)[:, None] < still_out[None, :]).sum(axis=1)].astype(float)
 
+    def _healthy_now(self, pid: str, status: str) -> bool:
+        """In season, not on any injury list and in his team's last game: he is not in an absence spell today. Players
+        who are gtd or missed the last game without being listed out are not (about as available as gp/82 says, section 10)."""
+        if not self.p.healthy_start or self.today is None or status not in ("", "healthy") or pid not in self.proj.index:
+            return False
+        row = self.proj.loc[pid]
+        played, streak = (pd.to_numeric(row.get(c, np.nan), errors="coerce") for c in ("games_played", "missed_streak"))
+        return bool(played > 0 and streak == 0)  # missing columns (preseason file) -> nan -> False
+
+    @staticmethod
+    def _spells_after(now: float, end: float, u1: np.ndarray, u2: np.ndarray, L1: np.ndarray, L2: np.ndarray
+                      ) -> tuple[np.ndarray, np.ndarray]:
+        """Start days of two disjoint spells of lengths L1, L2 inside [now, end], for a player healthy at `now`. Positions
+        are drawn in healthy time (the days left when the spells are cut out, G = end - now - L1 - L2): uniform on
+        [0, G + L1 + L2], capped at G, i.e. the chance to go down is the same on every day; a capped one ends at `end`."""
+        ahead = end - now
+        healthy = np.maximum(ahead - L1 - L2, 0.0)
+        x1, x2 = np.minimum(u1 * ahead, healthy), np.minimum(u2 * ahead, healthy)
+        first = x1 <= x2
+        return now + x1 + np.where(first, 0.0, L2), now + x2 + np.where(first, L1, 0.0)
+
     def _player_arrays(self, pids: list[str]) -> dict[str, np.ndarray]:
         """Per-player season means with season-level error (N, P, S), health (N, P+1, D)."""
         N, P, D = self.p.n_sims, len(pids), len(self.fdays)
@@ -453,6 +484,10 @@ class SeasonSimulator:
                 spell_after = (1 - self.p.rest_share) * q2 * left
                 h2 = 1 - (1 - self.p.rest_share) * q2
                 r_iid = np.clip(1 - (1 - q2) / np.maximum(h2, 1e-9), 0, 1)
+            starts_healthy = not current and not yahoo_out and self._healthy_now(pid, status)
+            now = float(self.today or 0) if starts_healthy else 0.0
+            if starts_healthy:
+                spell_len = spell_len * (Tw - now) / Tw  # gp is the share of the games from today on
             L1, L2 = spell_len * u, spell_len * (1 - u)
             c = 0.0 if out_now else rng.random(N) * Tw
             if yahoo_out:  # draw consumed above so his other draws match a run without the Yahoo status
@@ -460,8 +495,11 @@ class SeasonSimulator:
                 # Out on Yahoo = out for a while: the day-0 spell lasts at least il_min_spell_days (the same "Out"
                 # proxy IL replacement uses; prior). Adds at most that many missed days when his draw was shorter.
                 L1 = np.maximum(L1, min(self.p.il_min_spell_days, Tw))
-            g = rng.random(N) * np.maximum(Tw - (L1 + L2), 0)
+            u_gap = rng.random(N)
+            g = u_gap * np.maximum(Tw - (L1 + L2), 0)
             a1, a2 = c, np.mod(c + L1 + g, Tw)
+            if starts_healthy:  # no circle: both spells start after today and end inside the window (same two uniforms)
+                a1, a2 = self._spells_after(now, Tw, c / Tw, np.where(two, u_gap, 1.0), L1, L2)
             if current:  # day-0 spell [0, back); the later spell sits on the circle of the remaining days [back, Tw)
                 a1, L1, L2 = np.zeros(N), back, spell_after
                 a2 = back + rng.random(N) * left

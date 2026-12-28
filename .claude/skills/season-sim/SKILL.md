@@ -64,6 +64,8 @@ for experiments.
 - `weekly_matchups` starts at the current week, simulated in full: mid-week, the week outlook is the lineup plan's, not the sim's.
 - Odds from before 2026-12-14 (0.9.0 and older) ignore results: don't compare them with newer ones. Since season-sim-0.11.0 (2026-12-21) the
   projection error shrinks with games played, so favourites' odds rise (ours 96.6/23.2 -> 98.0/24.8 on the same inputs): don't compare with 0.10.0 either.
+- Known bias (T-034, sim_calibration.md section 10): a healthy player's next weeks have too many missed games (0.77 simulated vs 0.92 actual);
+  `stream_usage` 0.22 offsets the team total. The fix `SimParams(healthy_start=True, stream_usage=0.055)` is built but off: Brier did not improve.
 
 ## Caveats to state when reporting
 1. **Optimistic for my team**: same projections as the optimizer; opponents drafted by ADP and never

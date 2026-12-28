@@ -1,5 +1,7 @@
 """Calibrated simulator constants (docs/research/sim_calibration.md). Game noise: tests/test_noise.py."""
 
+from datetime import timedelta
+
 import numpy as np
 import pytest
 
@@ -9,7 +11,7 @@ from fantasy.model.lines import STATS, load_projections
 from fantasy.model.noise import game_var_matrix
 from fantasy.sim import calibration as cal
 from fantasy.sim.context import build_context
-from fantasy.sim.engine import FACTOR_STATS, SimParams
+from fantasy.sim.engine import FACTOR_STATS, SeasonSimulator, SimParams
 from fantasy.sim.league import LeagueState, complete_rosters
 from fantasy.sim.schedule import uniform_schedule
 
@@ -226,3 +228,70 @@ def test_zero_games_mid_season_keeps_preseason_error(ctx):
     assert _inseason_sim(ctx, 30.0, df=df, n_sims=1)._games_played(pid) is None
     day0 = _inseason_df(ctx, 0.0)
     assert _inseason_sim(ctx, 0.0, df=day0, n_sims=1)._games_played(day0.index[0]) == 0.0
+
+
+# ---------------------------------------------------------------- healthy start (option, T-034; sim_calibration.md section 10)
+def _avail(ctx, on, as_of, n=8000, out_now=(), **cols):
+    """Simulated health of one player (N, days) for an in-season row `cols`, and the simulator."""
+    pid = ctx.values.index[0]
+    df = ctx.proj.df.copy()
+    row = {"gp": 55.0, "gp_sd": 12.0, "status": "healthy", "games_played": 20, "missed_streak": 0, **cols}
+    for c, v in row.items():
+        if v is not None:  # None = leave the column out (preseason file)
+            df[c] = df[c].astype(object) if c in df else None
+            df.loc[pid, c] = v
+    sim = SeasonSimulator(df, ctx.values, ctx.replacement, ctx.settings, ctx.nba, ctx.calendar, ctx.matchups,
+                          SimParams(n_sims=n, seed=0, healthy_start=on, use_playoff_mult=False), as_of=as_of)
+    sim._out_now = {pid} if out_now else set()
+    arr = sim._player_arrays([pid])
+    return sim, arr
+
+
+def _games(ctx, sim):
+    return np.flatnonzero(sim.plays[sim.team_row["TST"]])
+
+
+@pytest.mark.parametrize("gp", [35.0, 55.0, 75.0])
+@pytest.mark.parametrize("day", [0, 30])
+def test_healthy_start_keeps_the_share_and_moves_absences_later(ctx, gp, day):
+    as_of = ctx.calendar[0].start + timedelta(day)
+    sim, old = _avail(ctx, False, as_of, gp=gp)
+    _, new = _avail(ctx, True, as_of, gp=gp)
+    assert sim.today == day
+    g = _games(ctx, sim)
+    g = g[g >= day]
+    h0, h1 = old["health"][:, 0][:, g], new["health"][:, 0][:, g]
+    assert h1.mean() == pytest.approx(gp / 82, abs=0.015)  # gp = share of the games from today on
+    assert h1.sum(1).std() / len(g) == pytest.approx(12 / 82, abs=0.03)  # its spread is not inflated
+    rest_only = 1 - 0.25 * (1 - gp / 82)
+    assert h0[:, 0].mean() == pytest.approx(gp / 82, abs=0.03)
+    # not in a spell today: the next game is missed (almost) only through a one-game rest
+    assert h0[:, 0].mean() + 0.6 * (rest_only - gp / 82) < h1[:, 0].mean() < rest_only + 0.03
+    assert h1[:, -10:].mean() < h1[:, :5].mean() - 0.5 * (rest_only - gp / 82)  # and he pays for it later
+    assert np.array_equal(old["mu"], new["mu"])  # same random numbers for everything else
+
+
+def test_healthy_start_is_off_by_default_and_leaves_everybody_else_alone(ctx):
+    assert SimParams().healthy_start is False  # built, not adopted (section 10)
+    d = ctx.calendar[0].start + timedelta(7)
+    same = [dict(status="out", missed_streak=3), dict(status="out", games_played=0), dict(status="out_for_season"), dict(status="gtd"),
+            dict(missed_streak=2), dict(games_played=0), dict(games_played=None, missed_streak=None), dict(out_now=True)]
+    for kw in same:
+        a, b = (_avail(ctx, on, d, n=200, **kw)[1] for on in (False, True))
+        assert all(np.array_equal(a[k], b[k]) for k in a), kw
+    a, b = (_avail(ctx, on, None, n=200)[1] for on in (False, True))  # preseason / draft time: no `as_of`
+    assert all(np.array_equal(a[k], b[k]) for k in a)
+    a, b = (_avail(ctx, on, d, n=200)[1] for on in (False, True))
+    assert not np.array_equal(a["health"], b["health"])
+
+
+def test_spells_after_today_are_disjoint_and_inside_the_window():
+    rng = np.random.default_rng(0)
+    n, now, end = 20000, 5.0, 100.0
+    tot = rng.random(n) * 90
+    L1 = tot * rng.random(n)
+    L2 = tot - L1
+    s1, s2 = SeasonSimulator._spells_after(now, end, rng.random(n), rng.random(n), L1, L2)
+    for s, L in ((s1, L1), (s2, L2)):
+        assert (s >= now).all() and (s + L <= end + 1e-9).all()
+    assert (np.minimum(s1 + L1, s2 + L2) <= np.maximum(s1, s2) + 1e-9).all()

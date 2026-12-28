@@ -537,6 +537,69 @@ players' AST/TOV/3PM; streaming volume), not the simulator's: T-025 (league offs
   them off by default). Population-prior rows (players without a projection) and unknown/replacement ids keep k = 1
   (their error is not the fitted population's). Week 1 (preseason file) is unchanged by design.
 
+## 10. Healthy players start healthy: built, NOT adopted (2026-12-28, T-034)
+**Answer.** Confirmed: the sim makes a player who is healthy today miss far too many games in the next weeks. A parameter-free
+fix (`SimParams.healthy_start`) corrects the timing and fits weekly totals better, but the matchup and category Brier scores on weeks
+1-9 got slightly worse (inside the noise), so by the adoption rule ("only if error does not worsen") the default stays
+off. `season-sim-0.11.0` and `STREAM_USAGE` 0.22 are unchanged.
+
+**1. Measurement (fitted; `scripts/sim_calibration/healthy_availability.py` -> `report_healthy_availability.json`).** Share of players
+who play their team's k-th game from today, given they played its last one; ≥ 15 projected mpg, weekly as-of dates, window to the
+fantasy-season end; SE = bootstrap over players. s = projected share (gp/82) = what the sim uses at every k. 2024-26:
+production updater re-run on past seasons, 9,574 player-dates, 447 players. 2026-27: committed morning files, 2,568, 414.
+
+| team game k from today | 1 | 2-3 | 4-6 | 7-10 | 11-15 | 16-20 | 21-30 | 31-40 | 41-60 |
+|---|---|---|---|---|---|---|---|---|---|
+| 2024-26 actual (SE .004-.011) | .911 | .870 | .836 | .806 | .783 | .767 | .751 | .729 | .706 |
+| 2024-26 s (sim 0.11.0) | .747 | .747 | .747 | .746 | .744 | .741 | .739 | .735 | .733 |
+| 2026-27 actual (SE .006-.018) | .928 | .883 | .855 | .817 | .789 | .771 | .756 | | |
+| 2026-27 s (sim 0.11.0) | .733 | .732 | .732 | .732 | .730 | .729 | .729 | | |
+
+- Same shape in all four bands of s (< .65 to ≥ .82) and in both past seasons.
+- s itself is ~3 pp too low for these players over the rest of the season (2024-26). That is the projection's gp, not timing; not fixed here.
+- Not every "not out" player is healthy (2026-27, next game): gtd 55% (n = 105; s .68), healthy but missed the last game
+  40% (n = 269; s .48). Neither has the healthy curve, so the option applies only to status healthy + `missed_streak` 0.
+
+**2. Form.** Same Beta share, rests and one/two spells, so his missed share is still exactly q in every sim. Only the placement
+changes: each spell starts uniformly over the days left (constant chance of going down) instead of on a circle that may
+already cover today; a start too late to fit is moved to the last day that fits. Same random numbers. The family "start uniform on
+[0, G + κL], capped at G" (G healthy days, L spell days) was fitted on 2024-26: after removing the mean gap, κ = 1 (this form)
+is best (RMS over the k bins 0.004; circle 0.059; κ = 0, the circle conditioned on healthy today, 0.034). Out of sample on 2026-27: 0.014 vs
+circle 0.059 (κ = 0-0.5: 0.007-0.008, but only k ≤ 30 is observed). Not using the mean gap, κ = 1.25-1.5 is marginally better (0.029 vs 0.030).
+Unchanged: listed-out players (hazards), gtd, 0 games played, `out_for_season`, preseason files, `today` None.
+
+**3. Backtest (weeks 1-9, 54 matchups, 108 team-weeks, 10,000 sims, same random numbers;
+`scripts/sim_calibration/healthy_start_backtest.py` -> `report_healthy_start_2026-12-27.json`).** Refit `STREAM_USAGE` with the option on:
+**0.055 (SE 0.018 by week; weeks 1-4 0.072, 5-9 0.043), in sample** (same weeks as the scores). The table uses 0.06.
+
+| | 0.11.0 (usage 0.22) | healthy_start, usage 0.06 | paired Δ (SE by matchup; negative = better) |
+|---|---|---|---|
+| matchup Brier (n = 54) | 0.1694 | 0.1696 | +0.0002 (0.0067) |
+| category Brier (n = 486) | 0.1866 | 0.1882 | +0.0016 (0.0028) |
+| expected cats won, squared error | 2.422 | 2.500 | +0.078 (0.097) |
+| category slope (SE) / matchup slope | 1.24 (0.12) / 1.67 | 1.05 (0.11) / 1.45 | |
+| weekly totals, Gaussian log loss (secondary) | | | −0.035 (0.014) |
+| weekly totals, squared error in old sds (secondary) | | | −0.064 (0.023) |
+| games per team-week: actual − sim; squared error (secondary) | −0.12 (0.35) | −0.07 (0.32) | −1.73 (0.86) |
+| mean z FG% / FT% / 3PM / PTS / REB | −.47 / .03 / .26 / .22 / .03 | −.48 / −.03 / .17 / .03 / −.09 | |
+| mean z AST / STL / BLK / TOV | .43 / .16 / −.22 / .51 | .24 / .10 / −.26 / .37 | |
+| var z FG% / FT% / 3PM / PTS / REB | .75 / .95 / .83 / .73 / .73 | .76 / .98 / .92 / 1.03 / 1.00 | |
+| var z AST / STL / BLK / TOV / games | .79 / 1.20 / .78 / 1.04 / 1.08 | .99 / 1.34 / .83 / 1.31 / 2.04 | |
+
+SEs: mean z 0.08-0.11, var z 0.10-0.16. Usage 0 to 0.22 gives the same Brier scores (±0.0002). The secondary scores were added after a first look at the Brier scores.
+- **Hypothesis: mostly supported.** Over-missing explains the PTS/REB/AST excess variance, the category slope, all of the PTS bias, and
+  part of AST, TOV and 3PM. It does not explain FG% or BLK.
+- **New problem:** the team-week games sd becomes too small (var z 1.08 → 2.04): missed lineup days, manager activity and the
+  real spread of streaming are not simulated; the extra injuries had been standing in for them.
+- Rostered players, weeks 2-9, share of team games played in the week: healthy and played last game 0.924 actual vs 0.766 (old) / 0.874
+  (option), 1,107 player-weeks, SE 0.005. Listed out with games played: 0.245 vs 0.212 (SE 0.027), so `RETURN_HAZARD` needs no refit.
+- Season odds on the 2026-12-28 inputs (10k sims): my P(playoffs) 98.1% and P(title) 22.1% with and without it (SE 0.4 pp); largest P(title)
+  change of any team −1.5 pp.
+
+**Limits.** 54 matchups cannot resolve a Brier change of 0.002: this is "not shown to help", not "shown to hurt". The history has no injury
+feed ("healthy" = played the last game). **To revisit**: add the missing team-level games variance, then
+re-test on new weeks; adopting means `healthy_start=True`, `STREAM_USAGE` refitted (0.055 now) and a version bump.
+
 ## Limitations
 - The season error is fitted to the baseline method, not the blend (section 1 caveat). Rookies and players with
   less than one prior season are excluded from the fit; the simulator gives them their mpg tier's error, which
