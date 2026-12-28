@@ -19,8 +19,8 @@ READ (Muse, read-only on Yahoo) -> THINK (this skill, Claude) -> APPROVE (user, 
 
 Status legend used below: **BUILT** = exists on main; **PLANNED** = designed in `docs/research/league_loop.md`,
 not built. Never claim a PLANNED piece works. (`fantasy intel` landed 2026-10-18, `docs/handoffs/2026-10-18-muse-intel.md`;
-the migration that makes intel private, `20261019120000_private_league_intel.sql`, is still a pending user action in
-`docs/USER_TODO.md` - until it is applied don't ask Muse for chat digests.)
+the migration that makes intel private, `20261019120000_private_league_intel.sql`, was applied 2026-10-20,
+so chat digests are private.)
 
 ## 0. Cadence (suggestions, not verified requirements)
 | When (ET) | Why | Who |
@@ -44,7 +44,7 @@ snapshots really are. A cloud scheduled task is created with the `create_trigger
 | Rosters from Yahoo (local browser capture) | `scripts/yahoo/capture_rosters.js` -> `fantasy league import-capture --kind rosters` -> `fantasy league sync --capture .. [--write]` | BUILT (T-004; runbook `docs/runbooks/roster_sync.md`; run by the `daily-routine` skill) |
 | Rest-of-season player values | `fantasy values build --json`, `fantasy data top` | BUILT (season-long, not schedule-aware) |
 | Muse snapshot -> `rosters.json` converter (cloud path without a browser) | `fantasy intel export-league` | PLANNED (Yahoo's real schedule is already in `data/manual/league_schedule.json`) |
-| Daily lineup optimizer | `fantasy lineup plan --date D [--week] --json` | BUILT (`lineup-0.4.1`, T-005; needs a same-day roster capture) |
+| Daily lineup optimizer | `fantasy lineup plan --date D [--week] --json` | BUILT (`lineup-0.4.2`, T-005; needs a same-day roster capture) |
 | Streaming ranker | `fantasy inseason stream [--date D] [--free-agents capture] --json` | BUILT (`inseason-0.3.x`, matchup-weighted vs the real opponent; legacy window ranker `--window-only D1..D2`) |
 | Trade evaluation (both sides, paired) | `fantasy inseason trade --partner N --give .. --get .. --json` | BUILT (`inseason-0.3.x`; league-wide scan `fantasy inseason trade-scan`, T-008) |
 | Conservative run (market projections) | `fantasy data alt-projections --blend market --out var/projections_alt/market.csv` + `sim ... --projections` | BUILT (`docs/research/conservative_sim.md`) |

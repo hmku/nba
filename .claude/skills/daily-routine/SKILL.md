@@ -45,7 +45,7 @@ Also read `docs/STATUS.md` (priorities may have changed) and any `CLAUDE.local.m
 since the last run (new versions in commit messages, e.g. season-sim / lineup) must be mentioned in the final message.
 **Muse may have edited the lineup (learned 2026-12-12):** after a missed run Muse's posts report a "step 2c fallback" under
 which it swaps lineup slots on Yahoo itself (12-08 Wiggins in for Podziemski; 12-09 01:37 ET the reverse for 12-10). `docs/integrations/muse.md`
-forbids Muse lineup edits (whether the user wants it is an open USER_TODO question), so after any gap read its posts for "SWAP MADE" before explaining a Yahoo state that isn't our plan.
+forbids Muse lineup edits (whether the user wants it is an open USER_TODO question). It also happened with our runs working (2026-12-27 13:38 ET, "step 2b": Collins into C for Reid, just before Collins was ruled out). So every run, read its posts for "SWAP MADE" before explaining a Yahoo state that isn't our plan.
 An approval or a "yes" found here applies only to the exact move it names; anything ambiguous goes back to the user.
 **Advisor suggestions** (`advisor_suggestions`, from the user's read-only GPT advisor; `docs/integrations/advisor.md`): triage
 each new one — reproduce its evidence with the stated command before believing it; then adopt (within your authority:
@@ -130,7 +130,9 @@ is interested in X; details private"). A thread message
    Finish with `fantasy review backlog --json` = `[]`; if not (e.g. Yahoo read failed), say so in the log.
    - **Bank the week** (season-sim-0.10.0): `fantasy league standings --write` (Muse's Yahoo standings, checked; add `--rest` in
      the cloud) and commit `data/manual/league_standings_2026-27.json`. If it warns that the finished week is missing, the next
-     run retries; until then the sim re-plays that week and says so. Run it before any season sim or `inseason` tool.
+     run retries; until then the sim re-plays that week and says so. A retry only helps if Muse has posted a NEW snapshot: read the `rejected` reasons in
+     `fantasy league standings --json` and put them in the log. Yahoo posts a week ~4 AM ET Monday, so a Sunday-evening snapshot covers only
+     the week before (12-28 02:24Z was the first to cover week 8, and its records were garbled: 442 wins v 422 losses). Run it before any season sim or `inseason` tool.
 
 ## 2. THINK
 - Lineup: `fantasy lineup plan --date $D --week --save --json` (`--save` stores the plan for the dashboard's Lineup tab; `saved.run_id` = lp-…; a re-run after `--locked`/news saves a new version only if content changed; when you set a future day in advance, also `fantasy lineup plan --date <that day> --save --current-slots <file.json>` — a PATH to `{player_id: slot}` read from that day's Yahoo page, not inline JSON (inline crashed with "File name too long", 2026-11-24); without it the plan exits `stale_capture`) (lineup-0.3.0: exact position-aware assignment, matchup-weighted
@@ -188,7 +190,7 @@ is interested in X; details private"). A thread message
   Respect the 6 adds/week limit and waiver timing (players marked `W (date)` are waiver claims, 2-day waivers).
 - **Minutes opportunities** (after `update-projections` (1.6) and the news triage (1.4b), so injuries, news and
   model A are fresh): `fantasy inseason opportunity --date $D --free-agents data/raw/yahoo/free_agents_$D.json --json`
-  (opportunity-0.1.1, 1-3 min; `docs/research/opportunity_detector.md`). It flags free agents with an observed
+  (opportunity-0.1.1, 1-3 min, 14-25 when the Mac is saturated; `docs/research/opportunity_detector.md`). It flags free agents with an observed
   minutes jump (model A vs preseason; no adjustment beyond model A) or with minutes vacated by an Out ≥ 28-mpg
   teammate (driver, source and date in `drivers[].sources`; the only signal with fitted information beyond model A,
   +1.4 ± 0.4 mpg). It gives the opportunity mpg × window and the calibrated window value vs my weakest player. For
@@ -249,7 +251,7 @@ is interested in X; details private"). A thread message
   Follow up with one `--season-top 8 --no-alt` run on any drop that has candidates. Saturdays often produce `week_only` pairs: a dropped player's Friday game is already banked.
 - **Yahoo ids in payloads** (approvals, txns) are copied from today's capture or the player's `href` on Yahoo, never typed
   from memory (2026-10-24: a Champagnie approval got Jalen Williams's id 6702; had to file a corrected one).
-- Streams/trades: `fantasy inseason stream|trade|trade-scan` (inseason-0.3.0, quant-reviewed): realistic chain (stream stint then k-th FA), base includes the best free move, realistic refill, schedule-neutral delta, three projection sets (blend/market/stress), seed-averaged. Present only `helps` verdicts as recommendations and execute them; execute `week_only` pairs too (since 2026-12-20, §4); `speculative` = mention as an idea.
+- Streams/trades: `fantasy inseason stream|trade|trade-scan` (inseason-0.3.0, quant-reviewed): realistic chain (stream stint then k-th FA), base includes the best free move, realistic refill, schedule-neutral delta, three projection sets (blend/market/stress), seed-averaged. Present only `helps` verdicts as recommendations and execute them; execute `week_only` pairs too (since 2026-12-20, §4) once confirmed as above (pooled seeds + market set); `speculative` = mention as an idea.
 - **Persist today's verdicts** (input to tomorrow's league-moves review): save the JSON of every candidate evaluation
   you ran to `data/processed/verdicts/<tool>_$D.json` (`opportunity`, `stream`, `trade-scan`, `compare-<player>`;
   e.g. `fantasy inseason opportunity ... --json | tee data/processed/verdicts/opportunity_$D.json`) and commit them.
@@ -335,7 +337,8 @@ lineup plan, type `lineup`) to the dashboard's **Inbox** tab: write an advice JS
 sentences, ≤ 4 short rationale bullets, ≤ 3 changes, ≤ 4 risks, ≤ 6 metrics with ≤ 3 `key: true`; `why_now.changed[].kind` ∈ news|model|roster|schedule|league|other ("information" is rejected, 2026-11-25); examples in `data/advice/`) and `fantasy advise post --file <file> --json`; update status later with
 `fantasy advise status <advice_id> done|rejected|expired --note "..."`. **Execute** a `helps` move right away — and a `week_only` move (this week's gain beyond 2 SE, season ΔP(playoffs) and ΔP(title) both > −2 SE) is executed too (user decision 2026-12-20, `policy.WEEK_ONLY_AUTONOMOUS`); its card says "week-only" with the week ΔE[cats] ± SE and the season deltas — (agent-run §6,
 re-reading Yahoo first), then post its card with `"requires_user_yes": false`, status `done` and the verification in the
-note, plus `fantasy intel post` with `--details '{"advice_id": "<advice_id>"}'` so it shows in the Inbox feed. A move
+note, plus `fantasy intel post` with `--details '{"advice_id": "<advice_id>"}'` so it shows in the Inbox feed (the card's `advice_id`, not the `adv-…` run id that
+`advise post` also returns; mixed up 2026-12-24). A move
 that failed or wasn't executed: card status `idea`/`expired` with why. If the user later says to undo a move, do it.
 **Timing (learned 2026-10-23):** Yahoo refuses an add/drop once either player's game has started that day — POST
 `/nba/44495/11/addplayer` returns error #174 "A player has already played and is no longer editable for today" (the

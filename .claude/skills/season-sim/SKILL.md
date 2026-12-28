@@ -62,7 +62,8 @@ for experiments.
 - A player listed out returns by fitted hazards given his missed games (not a news return date). After Mar 7 (playoffs) the sim warns:
   finished playoff rounds are not banked, so don't use P(title) then.
 - `weekly_matchups` starts at the current week, simulated in full: mid-week, the week outlook is the lineup plan's, not the sim's.
-- Odds from before 2026-12-14 (0.9.0 and older) ignore results: don't compare them with newer ones.
+- Odds from before 2026-12-14 (0.9.0 and older) ignore results: don't compare them with newer ones. Since season-sim-0.11.0 (2026-12-21) the
+  projection error shrinks with games played, so favourites' odds rise (ours 96.6/23.2 -> 98.0/24.8 on the same inputs): don't compare with 0.10.0 either.
 
 ## Caveats to state when reporting
 1. **Optimistic for my team**: same projections as the optimizer; opponents drafted by ADP and never
@@ -88,8 +89,8 @@ for experiments.
 ## Post-draft league (done 2026-10-20; re-run after roster changes)
 - Rosters: `fantasy sim export-league --draft-id nba.l.44495-2026 --names-file data/manual/league_team_names.json --out data/manual/league_rosters_2026-27.json`
   (needs the draft in the DB: SQL, or in a cloud session copy `drafts` + `draft_picks` from REST into a scratch SQLite;
-  reports `unknown_players`). After waivers/trades the draft no longer equals the rosters: build the file from a Muse
-  `rosters` snapshot instead (converter: PLANNED).
+  reports `unknown_players`). After waivers/trades the draft no longer equals the rosters: the daily routine keeps the file
+  current with `fantasy league sync --write` (daily-routine §1.1); don't re-export it from the draft.
 - Schedule: `data/manual/league_schedule.json` (Yahoo's real pairings weeks 1-17 + dates weeks 1-20, from
   `fantasy sim import-schedule --yahoo-capture data/raw/yahoo/league_schedule_2026-10-20.json`) is picked up automatically.
   Team sides may also be Yahoo team names; weeks without pairings stay an assumed round robin (`matchup_schedule.assumed_weeks`).
