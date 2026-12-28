@@ -12,6 +12,7 @@ lines, add = candidate / drop = my lowest-value healthy player. Pure logic lives
 from __future__ import annotations
 
 import json
+from collections.abc import Collection
 from dataclasses import replace
 from datetime import date, timedelta
 from pathlib import Path
@@ -206,9 +207,19 @@ def _fa_record(pid: str, df: pd.DataFrame, fas: dict):
     return FreeAgent(pid, str(r["name"]), str(r["team"]), tuple(parse_positions(r["positions"])), None, None, "none")
 
 
+def _move(c: dict, df: pd.DataFrame, fas: dict, d0: date, waiver_lag: int, started: Collection[str], drop: str,
+          games) -> tuple[date, float]:
+    """(first day the add/drop can take effect, his opportunity window from then): a move blocked today because a game has
+    started loses today's game from the window if his team plays today."""
+    fa = _fa_record(c["player_id"], df, fas)
+    eff = fa.move_day(d0, waiver_lag, started, str(df.at[drop, "team"]) if drop in df.index else None)
+    lost = eff > fa.available_from(d0, waiver_lag) and any(d == d0 and c["team"] in (v, h) for d, v, h in games)
+    return eff, max(0.0, float(c["window_games"]) - float(lost))
+
+
 def build_week_fn(cands: list[dict], raw_df: pd.DataFrame, settings, lg, me_id: int, drop: str, sched: Path, nba,
                   fas: dict, d0: date, week_sims: int, seed: int, raw_league: dict, roster_cap: Path | None,
-                  warnings: list[str], waiver_lag: int = 1):
+                  warnings: list[str], waiver_lag: int = 1, started: Collection[str] = ()):
     """This week's paired matchup Monte Carlo (the stream tool's model) with each candidate on a WEEK line: the
     opportunity minutes for his first `window_games` games this week only, model B after (opportunity.week_mpg)."""
     from fantasy.inseason.opportunity import scaled_lines, week_mpg
@@ -230,9 +241,9 @@ def build_week_fn(cands: list[dict], raw_df: pd.DataFrame, settings, lg, me_id: 
     targets, week_info = {}, {}
     for c in cands:
         pid = c["player_id"]
-        eff = _fa_record(pid, raw_df, fas).available_from(d0, waiver_lag)
+        eff, window = _move(c, raw_df, fas, d0, waiver_lag, started, drop, nba.games)
         g = sum(1 for d, v, h in nba.games if eff <= d <= fw.end and c["team"] in (v, h))
-        targets[pid] = week_mpg(float(raw_df.at[pid, "mpg"]), float(c["opp_mpg"]), float(c["window_games"]), g)
+        targets[pid] = week_mpg(float(raw_df.at[pid, "mpg"]), float(c["opp_mpg"]), window, g)
         week_info[pid] = {"week_games": g, "week_mpg": round(targets[pid], 2)}
     wproj = _as_projset(scaled_lines(raw_df, targets), "opportunity-week")
     wdf = wproj.df
@@ -250,7 +261,7 @@ def build_week_fn(cands: list[dict], raw_df: pd.DataFrame, settings, lg, me_id: 
     params = StreamParams(week_sims=week_sims, season_sims=0, season_top=2 * len(flist) + 2, top=0, seed=seed,
                           waiver_lag=waiver_lag)
     rep = scan_streams(wdf, settings, nba, me, opp, flist, days, generic_per_game_values(wproj, settings),
-                       vals["value"], params, [drop])
+                       vals["value"], params, [drop], started=started)
     rows = {r["add"]: r for r in rep["pairs"] if r["drop"] == drop}
 
     def fn(c: dict) -> dict | None:
@@ -268,7 +279,7 @@ def build_week_fn(cands: list[dict], raw_df: pd.DataFrame, settings, lg, me_id: 
 def build_season_fn(cands: list[dict], window_raw: pd.DataFrame, base_raw: pd.DataFrame, settings, lg, me_id: int,
                     drop: str, sched: Path, nba, fas: dict, d0: date, season_sims: int, seed: int,
                     market_csv: Path | None, taken: set[str], warnings: list[str], chain_k: int = 5,
-                    waiver_lag: int = 1):
+                    waiver_lag: int = 1, started: Collection[str] = ()):
     """Season effect of the opportunity as a STREAM CHAIN (the stream tool's `make_stream_season_eval`, position-aware):
     drop -> candidate on his WINDOW line from his effective day until the day after his ceil(window)-th game
     (opportunity.stint_end_day), then the (chain_k+1)-th best realistic free agent for the rest of the season; under
@@ -307,8 +318,8 @@ def build_season_fn(cands: list[dict], window_raw: pd.DataFrame, base_raw: pd.Da
 
     def fn(c: dict) -> dict:
         pid = c["player_id"]
-        eff = _fa_record(pid, window_raw, fas).available_from(d0, waiver_lag)
-        end = stint_end_day(c["team"], eff, float(c["window_games"]), nba.games)
+        eff, window = _move(c, window_raw, fas, d0, waiver_lag, started, drop, nba.games)
+        end = stint_end_day(c["team"], eff, window, nba.games)
         ev = make_stream_season_eval(sims, lg, me_id, [p for p in pool if p != pid], end - timedelta(days=1),
                                      chain_k, (end - eff).days, names=names, bases=bases)
         return ev(pid, drop, eff)
@@ -320,7 +331,8 @@ def build_season_fn(cands: list[dict], window_raw: pd.DataFrame, base_raw: pd.Da
 def run(d0: date, free_agents: Path | None = None, top: int = 15, eval_top: int = 5, projections: Path | None = None,
         league_file: Path | None = None, out: Path | None = None, news_file: Path | None = None,
         include_rostered: bool = False, season_sims: int = 2000, week_sims: int = 4000, seed: int = 0,
-        market: Path | None = None, params: OpportunityParams | None = None) -> dict[str, Any]:
+        market: Path | None = None, params: OpportunityParams | None = None,
+        started: Collection[str] = ()) -> dict[str, Any]:
     from fantasy.data.injuries import parse_espn
     from fantasy.data.provenance import RAW_DIR, REPO_ROOT, read_provenance, sha256_file
     from fantasy.inseason.freeagents import load_free_agents
@@ -472,9 +484,9 @@ def run(d0: date, free_agents: Path | None = None, top: int = 15, eval_top: int 
     mk = market or REPO_ROOT / "var" / "projections_alt" / "market.inseason.csv"
     if ev_c and (season_sims > 0 or week_sims > 0):
         wfn = build_week_fn(ev_c, raw_df, st, lg, me_id, drop, LEAGUE_SCHEDULE_PATH, nba, fas, d0, week_sims, seed,
-                            raw_league, newest_capture(), warnings)
+                            raw_league, newest_capture(), warnings, started=started)
         sfn = build_season_fn(ev_c, window_raw, raw_df, st, lg, me_id, drop, LEAGUE_SCHEDULE_PATH, nba, fas, d0,
-                              season_sims, seed, mk, set(owner), warnings)
+                              season_sims, seed, mk, set(owner), warnings, started=started)
         ev = evaluate(ev_c, wfn, sfn)
         for c in ev_c:
             c["evaluation"] = ev[c["player_id"]]
@@ -557,7 +569,7 @@ def unprojected_risers(box: pd.DataFrame, projected: set[str], rostered: set[str
     """Box-score players with no projection row and on no roster whose minutes are rising sharply: last-3 mpg >=
     min_last3 and (no earlier games, or last-3 minus earlier mpg >= min_rise). Thresholds are PRIORS; a reading list
     for the agent, not a model."""
-    out = []
+    out: list[dict] = []
     if box is None or box.empty:
         return out
     for pid, r in box.iterrows():

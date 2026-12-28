@@ -35,7 +35,7 @@ in IL while all active spots are full leaves no room for a healthy add; 0.3.2 li
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from datetime import date, timedelta
 
@@ -260,8 +260,12 @@ def scan_streams(
     acc_opp: dict | None = None,
     season_eval: SeasonEval | None = None,
     adds_used: int = 0,
+    started: Collection[str] = (),
 ) -> dict:
-    """Rank (add, drop) pairs for the rest of this matchup week (days[0] = today); season sims for a shortlist."""
+    """Rank (add, drop) pairs for the rest of this matchup week (days[0] = today); season sims for a shortlist.
+    `started`: teams whose game on days[0] has tipped off: a pair with either player
+    on one can only be moved from days[1] (Yahoo error #174). Shortlisted pairs whose add has no day left this week and no
+    `stint_days` get season_verdict "no_stint" (the chain would skip him, so its result says nothing about him)."""
     params = params or StreamParams()
     df = proj_df
     cats = settings.cats
@@ -290,6 +294,7 @@ def scan_streams(
         il_left = min(n_il_ok - int(x.il_eligible), slots.n_il)
         return roster_cap - (len(me_players) - 1 - il_left) > 0
 
+    team_of = {p.player_id: p.team for p in me_players}
     no_room = {p.player_id for p in me_players if not frees_spot(p)}
     if drops is None:
         drops = sorted((p for p in mine if p not in no_room), key=lambda p: float(val.get(p, -99.0)))[: params.n_drops]
@@ -303,11 +308,11 @@ def scan_streams(
     for fa in free_agents:
         if fa.is_out or fa.player_id in mine or fa.player_id not in df.index or fa.team is None:
             continue
-        eff = fa.available_from(days[0], params.waiver_lag)
-        k = next((i for i, d in enumerate(days) if d >= eff), D)
         rp = RosterPlayer(fa.player_id, fa.name, fa.positions, fa.team, fa.status, None,
                           float(df.loc[fa.player_id, "gp"]))
         for dr in drop_opts:
+            eff = fa.move_day(days[0], params.waiver_lag, started, team_of.get(dr) if dr else None)
+            k = next((i for i, d in enumerate(days) if d >= eff), D)
             players = [*me_players, rp]
             cut = {fa.player_id: (k, D)}
             if dr is not None:
@@ -346,6 +351,9 @@ def scan_streams(
             r["week_mc"] = mc_delta(me, base.X, alt, X1, opp_tot, cats, params.week_sims, params.seed)
     if season_eval is not None:
         for r in short:
+            if params.stint_days is None and date.fromisoformat(r["effective"]) > days[-1]:
+                r["season_verdict"] = "no_stint"
+                continue
             r["season"] = season_eval(r["add"], r["drop"], date.fromisoformat(r["effective"]))
             r["season_verdict"] = stream_verdict(r["season"], params.sig)
     remaining = settings.max_weekly_adds - adds_used

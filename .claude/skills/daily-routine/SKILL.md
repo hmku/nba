@@ -419,9 +419,9 @@ Injury news for Q/GTD players often lands 30-90 min before tip-off, after the mo
    was newly ruled Out today (the opportunity detector's only fitted signal). Then capture free agents (§1.2) and run
    `fantasy inseason opportunity --date $D ...` / `fantasy inseason stream --accumulated <morning totals>`; a `helps`
    verdict is executed per §4 before the earlier tip-off of the two players (Yahoo #174), then reported in the Inbox.
-   **The stream tool counts an add's games on `--date` even if they already tipped or are Final** (2026-10-31 18:30:
-   Collier +14 pp from UTA's game that was Final at 15:00): check the candidate's team still has a
-   not-yet-started game this week (ESPN scoreboard) before executing; T-021 fixes the tool. Expected value is small (one day of
+   **Pass `--started <teams>` to both** (inseason-0.3.4, T-021): every team whose game today has tipped off or is Final on the
+   ESPN scoreboard, e.g. `--started UTA,POR`, or `--started none`. A pair with either player on one is evaluated from tomorrow (#174); `no_stint` = he has no day left this week. Without it an add is credited with a game he can no longer play
+   for us (2026-10-31: Collier +14 pp from a Final game); after noon ET the tools warn when it is missing. Expected value is small (one day of
    games; a guess, not fitted), so keep it to these triggers.
    Run the two tools side by side in the background, right after the capture: on 2026-12-25 they took 14 and 20 min (Mac CPU
    saturated by other apps), so a late start can miss the 19:00-20:00 tips.

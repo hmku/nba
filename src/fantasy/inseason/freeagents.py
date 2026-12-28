@@ -8,7 +8,8 @@ which is applied to every player (source recorded in `waiver_source`).
 
 Timing rules (league 44495 settings, `data/manual/league_settings.json`; Yahoo semantics are an ASSUMPTION, not
 verified on a processed claim yet):
-* free agent ("FA"): added today, plays from today (`weekly_deadline = daily_today`) if his game has not started.
+* free agent ("FA"): added today, plays from today (`weekly_deadline = daily_today`) if his game has not started
+  (`move_day`; the CLI option `--started` lists the teams whose game has, T-021).
 * waiver ("W (Mon D)"): a claim is processed on that date; the player plays from that date + `lag_days` (default 1 in
   the stream scan: plays the next day). The dropped player stays on my roster (and plays) until the claim processes.
   Waiver order is a continual rolling list, so the claim is not guaranteed (another team may claim first).
@@ -19,6 +20,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Collection
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -50,6 +52,12 @@ class FreeAgent:
         """First day he can play for me: today (free agent) or the waiver date + `lag_days` (ASSUMPTION: the claim
         processes on the waiver date and he plays from the next day, lag 1, per the 2026-10-20 note)."""
         return max(today, self.waiver_until + timedelta(days=lag_days)) if self.waiver_until else today
+
+    def move_day(self, today: date, lag_days: int = 0, started: Collection[str] = (), drop_team: str | None = None) -> date:
+        """`available_from` for one (add, drop) pair: tomorrow when it would be today but either player's game today has
+        already started (Yahoo error #174 refuses the whole add/drop, 2026-10-23). `started`: bbref team codes (T-021)."""
+        d = self.available_from(today, lag_days)
+        return today + timedelta(days=1) if d == today and {self.team, drop_team} & set(started) else d
 
     @property
     def ownership(self) -> str:

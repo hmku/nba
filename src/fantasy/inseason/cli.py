@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -20,6 +20,37 @@ DraftOpt = Annotated[str | None, typer.Option("--draft-id", envvar="FANTASY_DRAF
 TeamOpt = Annotated[int | None, typer.Option("--team", help="Team id (default: my team)")]
 ProjOpt = Annotated[Path | None, typer.Option("--projections", help="Projections CSV (default data/processed)")]
 NbaOpt = Annotated[Path | None, typer.Option("--nba-schedule", help="NBA games CSV (default data/raw/bbref_schedule)")]
+StartedOpt = Annotated[str, typer.Option("--started", help="Teams whose game TODAY has already started or finished, "
+                                         "comma-separated (e.g. UTA,POR), or 'none': add/drops with either player on one move to tomorrow (Yahoo #174)")]
+
+
+def parse_started(text: str, as_json: bool, d0: date, nba_schedule: Path | None = None) -> frozenset[str] | None:
+    """`--started` as bbref team codes; None = option not given (unknown), empty = the caller checked: none."""
+    from fantasy.lineup.players import normalize_team
+    from fantasy.sim.schedule import load_nba_schedule
+
+    if not text.strip():
+        return None
+    if text.strip().lower() == "none":
+        return frozenset()
+    teams = {normalize_team(t) for t in text.split(",") if t.strip()}
+    nba = load_nba_schedule(nba_schedule)
+    playing: set[Any] = {t for d, v, h in nba.games if d == d0 for t in (v, h)} if nba else teams
+    if bad := sorted(str(t) for t in teams - playing):
+        fail(f"--started: no game on {d0} for: {', '.join(bad)} (playing: {', '.join(sorted(playing)) or 'nobody'})",
+             as_json, exit_code=2)
+    return frozenset(t for t in teams if t)
+
+
+def started_warning(d0: date, started: frozenset[str] | None, now: datetime | None = None) -> list[str]:
+    """Reminder when `--started` was not given on an afternoon/evening run for today (first tips are ~12:00 ET)."""
+    from fantasy.data.boxscores import ET
+
+    now = now or datetime.now(ET)
+    if started is None and now.date() == d0 and now.hour >= 12:
+        return ["--started not given and it is past noon ET: an add whose game today has already started still counts it "
+                "(pass the started teams from the ESPN scoreboard, or --started none)"]
+    return []
 
 
 def _league(league_file: Path | None, draft_id: str | None, as_json: bool):
@@ -202,6 +233,7 @@ def stream_cmd(
     market_projections: MarketOpt = None, stress_projections: StressOpt = None, no_alt: NoAltOpt = False,
     waiver_lag: Annotated[int, typer.Option("--waiver-lag", help="ASSUMPTION: a waiver player plays from his waiver "
                                             "date + this many days (1: claim processes on the date, plays next day)")] = 1,
+    started: StartedOpt = "",
     window_only: Annotated[str, typer.Option("--window-only", help="Legacy inseason-0.1.0 ranker: START..END window, "
                                              "opponent-agnostic G-scores, no season check")] = "",
     projections: ProjOpt = None, nba_schedule: NbaOpt = None, as_json: JsonOpt = False,
@@ -223,8 +255,11 @@ def stream_cmd(
     from fantasy.sim.schedule import LEAGUE_SCHEDULE_PATH, load_nba_schedule, load_schedule_json
 
     if window_only:
+        if started.strip():
+            fail("--started is not supported with --window-only", as_json, exit_code=2)
         return _legacy_stream(window_only, league_file, team, free_agents, drop, top, projections, nba_schedule, as_json)
     d0 = date.fromisoformat(day) if day else date.today()
+    tipped = parse_started(started, as_json, d0, nba_schedule)
     lf = league_file or LEAGUE_FILE
     lg = from_json(lf)
     raw_league = json.loads(Path(lf).read_text())
@@ -287,8 +322,8 @@ def stream_cmd(
     acc = json.loads(accumulated.read_text()) if accumulated else {}
     days = _days(d0.isoformat(), fw.end.isoformat())
     rep = scan_streams(proj.df, st, nba, me, opp, fas, days, generic_per_game_values(proj, st), ctx.values["value"],
-                       params, drops, acc.get("me"), acc.get("opp"), season_eval, adds_used)
-    warnings = w1 + w2 + w3 + pre_warn
+                       params, drops, acc.get("me"), acc.get("opp"), season_eval, adds_used, tipped or ())
+    warnings = w1 + w2 + w3 + pre_warn + started_warning(d0, tipped)
     if bad := rep["roster"]["infeasible_drops"]:
         warnings.append(f"not evaluated, dropping them frees no active roster spot: {', '.join(bad)}")
     if d0 > fw.start and accumulated is None:
@@ -306,10 +341,10 @@ def stream_cmd(
             "chain_k": "PRIOR: other teams claim the best free agents first",
             "projection_sets": SETS_NOTE,
             "season_proxy_d_value": "valuation value(add) - value(drop): season G-score totals (screen only)",
-            "effective": "ASSUMPTION: free agent plays from today; waiver claim from its date + --waiver-lag; the claim "
+            "effective": "ASSUMPTION: free agent plays from today (tomorrow if either player is on a --started team); waiver claim from its date + --waiver-lag; the claim "
                          "may lose to a team higher in the rolling waiver order"},
         "inputs": {"league_file": str(lf), "roster_capture": str(cap) if cap else None, "free_agents": str(fa_path),
-                   "projection_sets": sets_info,
+                   "started": None if tipped is None else sorted(tipped), "projection_sets": sets_info,
                    "free_agents_sha256": sha256_file(Path(fa_path)), "schedule": str(sched),
                    "projections": proj.path, "projections_sha256": proj.sha256},
         "warnings": warnings + ctx.warnings,
@@ -705,6 +740,7 @@ def opportunity_cmd(
                                                             "market.inseason.csv)")] = None,
     out: Annotated[Path | None, typer.Option("--out", help="Season override CSV (default var/opportunity/"
                                              "opportunity_<date>.csv; the window file is <out>.window.csv)")] = None,
+    started: StartedOpt = "",
     league_file: LeagueOpt = None, projections: ProjOpt = None, as_json: JsonOpt = False,
 ) -> None:
     """Minutes-opportunity detector (opportunity-0.1.0): free agents whose minutes are about to jump (an observed
@@ -714,10 +750,14 @@ def opportunity_cmd(
     from fantasy.inseason.opportunity_run import run, text_report
 
     d0 = date.fromisoformat(day) if day else date.today()
+    tipped = parse_started(started, as_json, d0)
     try:
         res = run(d0, free_agents=free_agents, top=top, eval_top=eval_top, projections=projections,
                   league_file=league_file, out=out, news_file=news_file, include_rostered=include_rostered,
-                  season_sims=season_sims, week_sims=week_sims, seed=seed, market=market_projections)
+                  season_sims=season_sims, week_sims=week_sims, seed=seed, market=market_projections,
+                  started=tipped or ())
     except (FileNotFoundError, ValueError) as e:
         fail(str(e), as_json)
+    res.setdefault("inputs", {})["started"] = None if tipped is None else sorted(tipped)
+    res["warnings"] = [*res.get("warnings", []), *started_warning(d0, tipped)]
     emit(res, as_json, text_report(res))

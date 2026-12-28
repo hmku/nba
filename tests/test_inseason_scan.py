@@ -197,6 +197,99 @@ def test_scan_streams_il_drop_needs_a_free_active_spot(ctx, proj_path):
     assert None in {r["drop"] for r in scan([*me[1:], *il])["pairs"]}  # open active spot: no drop needed
 
 
+def test_scan_streams_started_games_do_not_count(ctx, proj_path):
+    """T-021 (2026-10-31): Collier's UTA@POR was Final, yet the evening scan credited him with that game."""
+    df, ids = ctx.proj.df, list(ctx.values.index)
+    me = _players(ids[1:27:2], df, "AAA")
+    opp = _players(ids[2:27:2], df, "BBB")
+    d0 = date(2026, 11, 2)
+    days = [d0 + timedelta(i) for i in range(3)]
+    nba = NBASchedule(games=[(d, a, b) for d in days for a, b in (("AAA", "BBB"), ("CCC", "DDD"))], source="t")
+    pos = parse_positions(df.loc[ids[0], "positions"])
+    fas = [FreeAgent(ids[0], "Good", "CCC", pos, None, None, "player"),
+           FreeAgent(ids[30], "Waiver", "CCC", pos, None, days[1], "player")]
+    generic = generic_per_game_values(load_projections(proj_path), ctx.settings)
+
+    def scan(started=(), window=days):
+        rep = scan_streams(df, ctx.settings, nba, me, opp, fas, window, generic, ctx.values["value"],
+                           StreamParams(week_sims=0, season_top=0, waiver_lag=0), season_eval=None, started=started)
+        return {a: next(r for r in rep["pairs"] if r["add"] == a) for a in (ids[0], ids[30])}
+
+    base, late = scan(), scan({"CCC", "DDD"})
+    good, waiver = ids[0], ids[30]
+    assert (base[good]["add_games"], base[good]["drop_games_lost"], base[good]["effective"]) == (3, 3, days[0].isoformat())
+    # Yahoo #174: with either player's game started the whole move waits for tomorrow
+    assert (late[good]["add_games"], late[good]["drop_games_lost"], late[good]["effective"]) == (2, 2, days[1].isoformat())
+    assert late[good]["week_d_exp_cats"] < base[good]["week_d_exp_cats"]
+    assert late[waiver] == base[waiver]  # moves on a later day anyway
+    assert scan({"AAA", "BBB"})[good] == late[good]  # only the drop's game has started: same
+
+
+def test_scan_streams_started_open_spot_and_no_day_left(ctx, proj_path):
+    df, ids = ctx.proj.df, list(ctx.values.index)
+    me, opp = _players(ids[1:25:2], df, "AAA"), _players(ids[2:27:2], df, "BBB")  # 12 players: one open spot
+    days = [date(2026, 11, 2) + timedelta(i) for i in range(2)]
+    nba = NBASchedule(games=[(d, a, b) for d in days for a, b in (("AAA", "BBB"), ("CCC", "DDD"))], source="t")
+    fas = [FreeAgent(ids[0], "Good", "CCC", parse_positions(df.loc[ids[0], "positions"]), None, None, "player")]
+    generic = generic_per_game_values(load_projections(proj_path), ctx.settings)
+    calls = []
+
+    def helps(add, drop, eff):
+        calls.append(eff)
+        d = {"delta": 0.03, "delta_se": 0.005}
+        return {"p_playoffs": d, "p_title": d, "exp_cat_wins": d}
+
+    def scan(window, started):
+        calls.clear()
+        return scan_streams(df, ctx.settings, nba, me, opp, fas, window, generic, ctx.values["value"],
+                            StreamParams(week_sims=0, season_top=8), season_eval=helps, started=started)
+
+    spot = next(r for r in scan(days, {"AAA"})["pairs"] if r["drop"] is None)
+    assert spot["add_games"] == 2 and spot["effective"] == days[0].isoformat()  # no drop: only the add's game matters
+    rep = scan(days, {"CCC"})
+    assert set(calls) == {days[1]} and rep["recommend"]
+    # last day of the week and his game is on: he never plays for me this week, so the chain result is not about him
+    rep = scan(days[:1], {"CCC"})
+    assert not calls and rep["recommend"] == [] and rep["week_only"] == []
+    assert {r["season_verdict"] for r in rep["pairs"]} == {"no_stint"}
+
+
+def test_opportunity_move_day_and_window(ctx):
+    from fantasy.inseason.opportunity_run import _move
+
+    d0 = date(2026, 11, 2)
+    df = ctx.proj.df.copy()
+    a, drop = list(ctx.values.index[:2])
+    df.loc[a, "team"], df.loc[drop, "team"] = "CCC", "AAA"
+    c = {"player_id": a, "team": "CCC", "window_games": 3.0}
+    today, other = [(d0, "CCC", "DDD")], [(d0, "AAA", "BBB")]
+    assert _move(c, df, {}, d0, 1, (), drop, today) == (d0, 3.0)
+    assert _move(c, df, {}, d0, 1, {"CCC"}, drop, today) == (d0 + timedelta(days=1), 2.0)
+    assert _move(c, df, {}, d0, 1, {"AAA"}, drop, today) == (d0 + timedelta(days=1), 2.0)
+    assert _move(c, df, {}, d0, 1, {"AAA"}, drop, other) == (d0 + timedelta(days=1), 3.0)  # his team is off today
+
+
+def test_parse_started_and_warning(tmp_path):
+    from datetime import datetime
+
+    import typer
+
+    from fantasy.data.boxscores import ET
+    from fantasy.inseason.cli import parse_started, started_warning
+
+    d0 = date(2026, 12, 28)
+    csv = tmp_path / "nba.csv"
+    csv.write_text("date,visitor,home\n2026-12-28,UTA,PHO\n2026-12-28,GSW,LAL\n2026-12-29,POR,BRK\n")
+    assert parse_started("", False, d0) is None and parse_started("none", False, d0) == frozenset()
+    assert parse_started("UTA, PHX,gs", False, d0, csv) == {"UTA", "PHO", "GSW"}
+    for bad in ("UTH", "UTA;LAL", "POR"):  # typo, separator, not playing today
+        with pytest.raises(typer.Exit):
+            parse_started(bad, False, d0, csv)
+    noon, morning = datetime(2026, 12, 28, 18, 30, tzinfo=ET), datetime(2026, 12, 28, 7, 0, tzinfo=ET)
+    assert started_warning(d0, None, noon) and not started_warning(d0, None, morning)
+    assert not started_warning(d0, frozenset(), noon) and not started_warning(d0, None, noon + timedelta(days=1))
+
+
 # ---------------------------------------------------------------- trade scan
 def test_enumerate_and_fa_refill():
     lg = LeagueState(rosters={1: list("abc"), 2: list("def"), 3: list("ghi")}, my_team=1, source="t")

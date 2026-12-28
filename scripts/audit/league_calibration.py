@@ -14,7 +14,7 @@ import json
 import os
 import subprocess
 import sys
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
@@ -34,6 +34,7 @@ from common import (
 )
 from scipy.stats import chi2
 
+SIM_WORKERS = 5  # parallel week-start sims
 SIGN = {c: (-1.0 if c == "tov" else 1.0) for c in CATS}
 
 
@@ -116,6 +117,14 @@ def season_table(res: Any, league: Any) -> dict:
     return {int(r["team"]): r for r in league_table(res, league)}
 
 
+def _sim_job(job: tuple) -> tuple:
+    """One simulation in a worker process: (mode, week, week_preds per requested week, season table | None, warnings, s)."""
+    mode, week, lf, pf, sims, streaming, as_of, wanted, table = job
+    league, res = _sim(lf, pf, sims, streaming, as_of)
+    return (mode, week, [week_preds(res, wk, mus) for wk, mus in wanted], season_table(res, league) if table else None,
+            res.warnings[:5], res.seconds)
+
+
 def run_sims(ctx: AuditContext) -> dict | None:
     """Week-start sims (cached in out/preds.json keyed by shas + sims)."""
     cache = ctx.out / "preds.json"
@@ -129,6 +138,7 @@ def run_sims(ctx: AuditContext) -> dict | None:
     inp = ctx.out / "inputs"
     inp.mkdir(parents=True, exist_ok=True)
     out: dict[str, Any] = {"key": key, "stream": {}, "nostream": {}, "postdraft": {}, "asof": {}}
+    jobs: list[tuple] = []
     for w in ctx.weeks:
         if not (w.sha and w.proj_path and git_exists(w.sha, ctx.rosters_path)):
             ctx.warnings.append(f"week {w.week}: no rosters/projections at week start; skipped in calibration")
@@ -136,21 +146,29 @@ def run_sims(ctx: AuditContext) -> dict | None:
         lf, pf = inp / f"rosters_w{w.week}.json", inp / f"proj_w{w.week}.csv"
         lf.write_text(git_text(w.sha, ctx.rosters_path))
         pf.write_text(git_text(w.sha, w.proj_path))
+        first = w is ctx.weeks[0]
         for mode in ("stream", "nostream"):
-            league, res = _sim(lf, pf, ctx.sims, mode == "stream", w.start)
-            out[mode][str(w.week)] = {"sha": w.sha, "proj": w.proj_path, **week_preds(res, w.week, w.matchups),
-                                      "warnings": res.warnings[:5]}
-            if mode == "stream" and w is ctx.weeks[0]:
-                out["postdraft"] = {"sha": w.sha, "table": season_table(res, league),
-                                    "weeks": {str(v.week): week_preds(res, v.week, v.matchups)["matchups"]
-                                              for v in ctx.weeks}}
-            print(f"  sim week {w.week} {mode} @ {w.sha}: {res.seconds:.0f}s", file=sys.stderr)
+            post = [(v.week, v.matchups) for v in ctx.weeks] if first and mode == "stream" else []
+            jobs.append((mode, w.week, lf, pf, ctx.sims, mode == "stream", w.start, [(w.week, w.matchups), *post],
+                         bool(post)))
     if git_exists(ctx.asof_sha, ctx.rosters_path):
         lf, pf = inp / "rosters_asof.json", inp / "proj_asof.csv"
         lf.write_text(git_text(ctx.asof_sha, ctx.rosters_path))
         pf.write_text(git_text(ctx.asof_sha, ctx.ins_path if git_exists(ctx.asof_sha, ctx.ins_path) else ctx.proj_path))
-        league, res = _sim(lf, pf, ctx.sims, True, ctx.through + timedelta(days=1))
-        out["asof"] = {"sha": ctx.asof_sha, "table": season_table(res, league)}
+        jobs.append(("asof", 0, lf, pf, ctx.sims, True, ctx.through + timedelta(days=1), [], True))
+    weeks = {w.week: w for w in ctx.weeks}
+    # independent seeded sims: same numbers as one after another. Workers capped so the Mac stays usable.
+    with ProcessPoolExecutor(max_workers=min(SIM_WORKERS, max(1, (os.cpu_count() or 2) // 2))) as ex:
+        for mode, week, preds, table, warns, secs in ex.map(_sim_job, jobs):
+            if mode == "asof":
+                out["asof"] = {"sha": ctx.asof_sha, "table": table}
+                continue
+            w = weeks[week]
+            out[mode][str(week)] = {"sha": w.sha, "proj": w.proj_path, **preds[0], "warnings": warns}
+            if table is not None:
+                out["postdraft"] = {"sha": w.sha, "table": table,
+                                    "weeks": {str(v.week): p["matchups"] for v, p in zip(ctx.weeks, preds[1:], strict=True)}}
+            print(f"  sim week {week} {mode} @ {w.sha}: {secs:.0f}s", file=sys.stderr)
     cache.write_text(json.dumps(out, default=float))
     return json.loads(cache.read_text())
 

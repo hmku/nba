@@ -35,6 +35,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass, field
+from datetime import date, timedelta
 
 import numpy as np
 import pandas as pd
@@ -342,11 +343,9 @@ def week_mpg(base_mpg: float, opp_mpg: float, window_games: float, week_games: i
     return float((w * opp_mpg + (week_games - w) * base_mpg) / week_games)
 
 
-def stint_end_day(team: str, eff, window_games: float, games: Sequence[tuple]) -> object:
+def stint_end_day(team: str, eff: date, window_games: float, games: Sequence[tuple]) -> date:
     """First day AFTER the window: the day after his team's ceil(window_games)-th game on/after `eff` (games =
     (date, visitor, home) rows); if fewer games remain, the day after the last one."""
-    from datetime import timedelta
-
     days = sorted({d for d, v, h in games if d >= eff and team in (v, h)})
     if not days:
         return eff
