@@ -16,6 +16,7 @@ from fantasy.league.standings import (
     ET,
     STANDINGS_PATH,
     StandingsError,
+    capture_snapshots,
     import_snapshots,
     load_standings,
     save_standings,
@@ -29,6 +30,7 @@ def standings_cmd(
     use_rest: Annotated[bool, typer.Option("--rest", help="Read snapshots over HTTPS (cloud sessions)")] = False,
     state: Annotated[Path, typer.Option("--state", help="League state (team names by slot)")] = DEFAULT_STATE,
     path: Annotated[Path, typer.Option("--file", help="Standings file")] = STANDINGS_PATH,
+    capture: Annotated[Path | None, typer.Option("--capture", help="Our own browser read (format: standings.capture_snapshots)")] = None,
     as_json: JsonOpt = False,
 ) -> None:
     """Category W-L-T after each completed week, from Muse's Yahoo standings snapshots (checked: names, totals, every
@@ -46,6 +48,8 @@ def standings_cmd(
     finally:
         src.close()
     try:
+        if capture:
+            snaps = [*snaps, *capture_snapshots(json.loads(capture.read_text()), before, names)]
         res = import_snapshots(snaps, names, sched, len(settings.cats), before)
     except StandingsError as e:
         fail(str(e), as_json)

@@ -104,6 +104,37 @@ def check_week(cur: WeekStandings, prev: WeekStandings | None, schedule: Matchup
         raise StandingsError(f"week {cur.week}: the schedule has no matchup for teams {sorted(set(cur.records) - seen)}")
 
 
+def capture_snapshots(raw: dict[str, Any], existing: Iterable[WeekStandings], names: dict[int, str]) -> list[dict[str, Any]]:
+    """Our own browser read -> snapshot dicts for `import_snapshots`, one per week after the last stored one.
+
+    raw = {"captured_at": ISO, "standings": {team: "W-L-T"}, "results": {"8": [[team, wins, wins, team], ...], ...}}.
+    Yahoo shows only the current cumulative records, so missed weeks are rebuilt from their final matchup scores
+    (ties = 9 - wins) and the result must reproduce the page's cumulative records exactly."""
+    ids = {_norm(n): t for t, n in names.items()}
+    stored = sorted(existing, key=lambda w: w.week)
+    total = {t: (0, 0, 0) for t in names} if not stored else dict(stored[-1].records)
+    out: list[dict[str, Any]] = []
+    try:
+        shown = {ids[_norm(n)]: parse_record(r) for n, r in raw["standings"].items()}
+        for wk in sorted(raw["results"], key=int):
+            if stored and int(wk) <= stored[-1].week:
+                continue
+            for a, wa, wb, b in raw["results"][wk]:
+                for t, w, lo in ((ids[_norm(a)], wa, wb), (ids[_norm(b)], wb, wa)):
+                    old = total[t]
+                    total[t] = (old[0] + w, old[1] + lo, old[2] + 9 - w - lo)
+            out.append({"snapshot_id": f"capture w{wk}", "observed_at": raw["captured_at"],
+                        "source": f"browser capture {raw['captured_at']}",
+                        "payload": {"teams": [{"team_name": names[t], "record": "-".join(map(str, r))}
+                                              for t, r in total.items()]}})
+    except KeyError as e:
+        raise StandingsError(f"capture: unknown team or missing field {e}") from e
+    if total != shown:
+        raise StandingsError(f"capture: stored weeks + results do not give the standings shown: "
+                             f"{ {t: (total[t], shown.get(t)) for t in total if total[t] != shown.get(t)} }")
+    return out
+
+
 def from_snapshot(snap: dict[str, Any], names: dict[int, str], num_cats: int) -> WeekStandings:
     """A Muse `standings` snapshot -> WeekStandings (checks 1 of the module docstring)."""
     ids = {_norm(n): t for t, n in names.items()}
@@ -118,7 +149,7 @@ def from_snapshot(snap: dict[str, Any], names: dict[int, str], num_cats: int) ->
     if set(records) != set(names):
         raise StandingsError(f"missing teams {sorted(set(names) - set(records))}")
     return WeekStandings(week=check_totals(records, num_cats), records=records, observed_at=str(snap.get("observed_at")),
-                         source=f"muse snapshot {snap.get('snapshot_id')}")
+                         source=str(snap.get("source") or f"muse snapshot {snap.get('snapshot_id')}"))
 
 
 def import_snapshots(snaps: Iterable[dict[str, Any]], names: dict[int, str], schedule: MatchupSchedule, num_cats: int,
@@ -172,6 +203,6 @@ def load_standings(path: Path | None = None) -> list[WeekStandings]:
 def save_standings(weeks: list[WeekStandings], path: Path | None = None) -> Path:
     path = path or STANDINGS_PATH
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"source": "Yahoo standings page via Muse snapshots; checked by fantasy.league.standings",
+    path.write_text(json.dumps({"source": "Yahoo standings page (Muse snapshots or our browser capture); checked by fantasy.league.standings",
                                 "weeks": [w.to_json() for w in weeks]}, indent=1) + "\n")
     return path

@@ -67,6 +67,18 @@ def test_stored_weeks_survive_a_bad_read_and_roundtrip(tmp_path):
     assert S.import_snapshots([wrong], NAMES, SCHED, 9, stored).weeks == stored
 
 
+def test_browser_capture_rebuilds_missed_weeks_and_must_match_the_page():
+    stored = S.import_snapshots([snap(W1, "2026-10-26T12:00:00+00:00")], NAMES, SCHED, 9).weeks
+    raw = {"captured_at": "2026-11-02T12:00:00+00:00", "standings": {NAMES[t]: r for t, r in W2.items()},
+           "results": {"2": [["Me", 5, 4, "Three"], ["Its Two", 7, 2, "Four"]]}}
+    res = S.import_snapshots(S.capture_snapshots(raw, stored, NAMES), NAMES, SCHED, 9, stored)
+    assert [w.week for w in res.weeks] == [1, 2] and res.weeks[1].records[1] == (11, 7, 0)
+    assert "browser capture" in res.weeks[1].source
+    raw["results"]["2"][0] = ["Me", 6, 3, "Three"]
+    with pytest.raises(S.StandingsError, match="do not give"):
+        S.capture_snapshots(raw, stored, NAMES)
+
+
 # ---------------------------------------------------------------- simulator
 TEAMS = list(range(1, 13))
 

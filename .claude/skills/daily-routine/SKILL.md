@@ -128,11 +128,13 @@ is interested in X; details private"). A thread message
    labels: scores/stats observed; over/under z = model (fitted noise, under-states weekly variance ~15-45% for PTS/FGA/REB);
    expected games = prior-based estimate. Schema: `docs/research/dashboard_data.md` §8.
    Finish with `fantasy review backlog --json` = `[]`; if not (e.g. Yahoo read failed), say so in the log.
-   - **Bank the week** (season-sim-0.10.0): `fantasy league standings --write` (Muse's Yahoo standings, checked; add `--rest` in
-     the cloud) and commit `data/manual/league_standings_2026-27.json`. If it warns that the finished week is missing, the next
-     run retries; until then the sim re-plays that week and says so. A retry only helps if Muse has posted a NEW snapshot: read the `rejected` reasons in
-     `fantasy league standings --json` and put them in the log. Yahoo posts a week ~4 AM ET Monday, so a Sunday-evening snapshot covers only
-     the week before (12-28 02:24Z was the first to cover week 8, and its records were garbled: 442 wins v 422 losses). Run it before any season sim or `inseason` tool.
+   - **Bank the week** (season-sim-0.10.0): `fantasy league standings --write` (Muse's Yahoo standings, checked; add `--rest` in the cloud) and commit
+     `data/manual/league_standings_2026-27.json`. If it warns that a finished week is missing, **read Yahoo ourselves** (since 2026-12-28; Muse's reads were
+     garbled two weeks running): records from `/nba/44495/standings` (rendered page; its raw HTML has no tables) and each missing week's six scores from
+     `/nba/44495?matchup_week=<N>&module=matchups&lhst=matchups`, saved as `data/raw/yahoo/standings_$D.json`
+     (`{captured_at, standings: {team: "W-L-T"}, results: {"<N>": [[team, wins, wins, team], ...]}}`), then
+     `fantasy league standings --capture <file> --write --json`. It refuses unless stored weeks + results equal the records shown. Yahoo posts a
+     week ~4 AM ET Monday. Run it before any season sim or `inseason` tool (they read the banked weeks).
 
 ## 2. THINK
 - Lineup: `fantasy lineup plan --date $D --week --save --json` (`--save` stores the plan for the dashboard's Lineup tab; `saved.run_id` = lp-…; a re-run after `--locked`/news saves a new version only if content changed; when you set a future day in advance, also `fantasy lineup plan --date <that day> --save --current-slots <file.json>` — a PATH to `{player_id: slot}` read from that day's Yahoo page, not inline JSON (inline crashed with "File name too long", 2026-11-24); without it the plan exits `stale_capture`) (lineup-0.3.0: exact position-aware assignment, matchup-weighted
@@ -245,6 +247,11 @@ is interested in X; details private"). A thread message
   Be extra careful when the pair drops a long-term IL star: it can't be undone, and with an open active spot the drop isn't needed for the add.
 - **`week_only` is tested on ΔP(win the week), not Δcats (2026-12-27):** once the week is nearly decided (P(win) 99 %) no pair can qualify, even at
   +0.09 ± 0.01 cats with flat season odds. An empty `week_only` list = don't execute; mention the pair in the log. Whether category gains should count is the user's call (T-040, USER_TODO).
+- **Read the Adds/Drops counts on Yahoo's add page before submitting (learned 2026-12-28):** Kalkbrenner showed 96 adds v 1,986 drops. He was starting only because
+  Diabaté and Reid were out, and both could return in his next game; no tool warned. Many more drops than adds = find the reason first. If neither player
+  has a game today, wait for the news: it costs almost nothing.
+- **`sim compare` can reward a player for being released (2026-12-28):** read `notes`. Dunn for Toppin gained P(title) while the sim released Dunn by mid-January in
+  96 % of sims, which kept better players. Don't call that a season-long gain.
 - **Near-tied `week_only` pairs:** compare their season effects head to head (`sim compare`, 3 seeds × 8000) before choosing by week gain alone (12-26: Toppin over Dort for +0.03 cats, −0.44 ± 0.15 pp P(title)).
 - **Splitting the scan when the Mac is busy (2026-12-26):** one `inseason stream --drop <x> --season-top 4 --top 200` per drop candidate, in parallel, is faster,
   but each run shortlists half by week gain and half by season proxy, so pairs a single `--season-top 8` run would check can be missed (Dort, Grant).
