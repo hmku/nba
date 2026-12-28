@@ -499,7 +499,7 @@ class SeasonSimulator:
             g = u_gap * np.maximum(Tw - (L1 + L2), 0)
             a1, a2 = c, np.mod(c + L1 + g, Tw)
             if starts_healthy:  # no circle: both spells start after today and end inside the window (same two uniforms)
-                a1, a2 = self._spells_after(now, Tw, c / Tw, np.where(two, u_gap, 1.0), L1, L2)
+                a1, a2 = self._spells_after(now, Tw, np.asarray(c) / Tw, np.where(two, u_gap, 1.0), L1, L2)
             if current:  # day-0 spell [0, back); the later spell sits on the circle of the remaining days [back, Tw)
                 a1, L1, L2 = np.zeros(N), back, spell_after
                 a2 = back + rng.random(N) * left

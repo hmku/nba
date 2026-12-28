@@ -5,7 +5,7 @@
 Projections still run high league-wide (FG% −1.1 ± 0.2 pp at week start), but rostered players are close (PTS −0.16 ± 0.25). A league-offset fix was built and **not adopted**.
 We are on expectation: 6-2, 44-28 in categories, 6.0 matchup wins vs 6.28 expected. Rivals' pickups: no edge beyond noise.
 
-Previous: [2026-12-14](weekly_audit_2026-12-14.md). Full output: `data/processed/audit/2026-12-20/report.md`.
+Previous: [2026-12-14](weekly_audit_2026-12-14.md). Next: [2026-12-28](weekly_audit_2026-12-28.md). Full output: `data/processed/audit/2026-12-20/report.md`.
 
 ## Standings after week 8
 Reconstructed from box scores × captured lineups. 8 of 48 matchups are Yahoo-final. Yahoo's week-8 standings did not import because Muse's snapshot named a team "Ed's Team".

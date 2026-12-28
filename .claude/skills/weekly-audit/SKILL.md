@@ -34,6 +34,8 @@ say which), projection bias per stat (rate vs minutes split; vs ESPN and the nor
 (tier, rookies, overrides, team changes, team-minutes), availability, minutes gainers/losers, team rotation shifts,
 over/under-performers, in-season shrinkage sanity, unprojected-player coverage, matchup + category calibration
 (Brier, reliability, slope, z mean/var), per-team over/under-performance vs the post-draft sim.
+Runs ~2 min (sims in 5 processes, `SIM_WORKERS`). Run the season-long moves table (§2 with `--start 2026-10-21`), pytest in 4 file groups,
+mypy and vulture in parallel, not one after another.
 If the script breaks, fix it (it's ours) rather than hand-computing.
 
 ## 2. Rival moves review (what are other managers getting right?)
