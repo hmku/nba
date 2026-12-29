@@ -253,6 +253,10 @@ is interested in X; details private"). A thread message
 - **`sim compare` can reward a player for being released (2026-12-28):** read `notes`. Dunn for Toppin gained P(title) while the sim released Dunn by mid-January in
   96 % of sims, which kept better players. Don't call that a season-long gain.
 - **Near-tied `week_only` pairs:** compare their season effects head to head (`sim compare`, 3 seeds × 8000) before choosing by week gain alone (12-26: Toppin over Dort for +0.03 cats, −0.44 ± 0.15 pp P(title)).
+- **Compare stream verdicts only between pairs with the same follow-up free agent (2026-12-29):** the season chain hands the spot to the `fa5` player after the stint
+  (`season.chains`). Harris and Caruso for Toppin showed +0.5 ± 0.2 pp P(title) with Risacher as `fa5`; Grimes, Kalkbrenner, Hayes and Huerter all showed about −1.6 pp with Harris as `fa5`.
+  So part of the verdict is the follow-up player, not the add. Held all season, Harris is −1.2 ± 0.2 and Caruso −1.9 ± 0.2 pp (`sim compare`, market set): the market check decides.
+- **zsh does not split `$VAR` into words (2026-12-29):** options kept in one shell variable reach `fantasy` as a single argument ("No such option"). Write them out, and check the `.err` files.
 - **Splitting the scan when the Mac is busy (2026-12-26):** one `inseason stream --drop <x> --season-top 4 --top 200` per drop candidate, in parallel, is faster,
   but each run shortlists half by week gain and half by season proxy, so pairs a single `--season-top 8` run would check can be missed (Dort, Grant).
   Follow up with one `--season-top 8 --no-alt` run on any drop that has candidates. Saturdays often produce `week_only` pairs: a dropped player's Friday game is already banked.

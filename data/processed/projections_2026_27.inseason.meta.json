@@ -1,7 +1,7 @@
 {
   "model_version": "ros-proj-0.6.0+ros-avail-0.4+stat-shrink-0.1+minutes-0.2.0+pop-prior-0.1",
-  "as_of": "2026-12-28",
-  "git_sha": "4935d91",
+  "as_of": "2026-12-29",
+  "git_sha": "1af4ad7",
   "output": "/Users/harrisonku/dev/nba/data/processed/projections_2026_27.inseason.csv",
   "prior": "/Users/harrisonku/dev/nba/data/processed/projections_2026_27.csv",
   "prior_sha256": "0fe6a97fd49b1245ef3bc8d443eb50022ee50fea677ba3feaacf6bc1d3ec91ca",
@@ -102,7 +102,7 @@
   },
   "population_prior": {
     "version": "pop-prior-0.1",
-    "summary": "population rows: 110 (top by mpg: aday-mara 25.7, allen-graves 24.4, morez-johnson-jr 24.2, bennett-stirtz 24.1, trey-lyles 22.6)",
+    "summary": "population rows: 110 (top by mpg: aday-mara 25.7, morez-johnson-jr 24.2, bennett-stirtz 24.1, allen-graves 23.3, trey-lyles 22.8)",
     "prior": {
       "mpg": 14.9,
       "fga": 0.3047,
@@ -242,14 +242,14 @@
     "players": 46,
     "games": 1.0
   },
-  "status": "injury feed fetched 2026-12-28",
+  "status": "injury feed fetched 2026-12-29",
   "playoff_share": {
-    "remaining_schedule": 0.2056,
+    "remaining_schedule": 0.2081,
     "season_schedule": 0.1252,
-    "remaining_used": 0.2463,
+    "remaining_used": 0.2493,
     "season_used": 0.15
   },
-  "latest_box_score_date": "2026-12-27",
+  "latest_box_score_date": "2026-12-28",
   "warnings": [
     "43 projected players never in a box score although their team played >= 3 games (injured, waived or an id mismatch?): aaron-holiday, adama-alpha-bal, amir-coffey, andersson-garcia, bez-mbeng, bruce-brown, cameron-payne, cody-martin, cole-anthony, dangelo-russell, daquan-jeffries, dariq-whitehead, dejon-jarreau, drew-eubanks, dwight-powell"
   ],
@@ -260,21 +260,23 @@
     },
     {
       "path": "/Users/harrisonku/dev/nba/data/raw/espn_boxscores/player_games_2027.csv.gz",
-      "sha256": "4fcd16c952ab14834e2863aa92443aa499125747589319c30f8bb21d0bf15d3c"
+      "sha256": "63a64f457c60c7a252358dec09af46a54374c4282ba6fe0ed33934876f98d1d7"
     },
     {
       "path": "/Users/harrisonku/dev/nba/data/raw/espn_boxscores/team_games_2027.csv.gz",
-      "sha256": "4489af2803c417c3005dd36644f0d426663366cdde3ba24941321ee07bf36d20"
+      "sha256": "91704452e9ee66ae57c1834a169cd420fa79e8fc2dbd6282fe6a5afe3889c007"
     },
     {
       "path": "/Users/harrisonku/dev/nba/data/manual/player_overrides_2026_27.csv",
       "sha256": "b9317c8b5a86330c661c6201f56f19de83c75d6e8ec3cb6a82d79a0759b2122f"
     }
   ],
-  "sha256": "59d7a67e6c2d1cfcaba0466f738fa98e5fcd6c9597f5d5f9da5b21a23afb661c",
+  "sha256": "b6120fbfe388e725916ab63f4f1a9cd9d92a3cdbb24502148906dec1aff2dcdf",
   "low_confidence": {
     "rule": "|gp - gp_preseason| > 4 (either direction) after 1-5 team games: check the reason (injury news, waived/not with team, coach's decision, a star returning) before acting; early moves are damped by k/5 (a prior) but history mixes undeclared injuries into early absences",
-    "players": []
+    "players": [
+      "tyreke-key"
+    ]
   },
   "movers": [
     {
@@ -285,18 +287,18 @@
       "team_games": 32
     },
     {
-      "player_id": "donte-divincenzo",
-      "gp_preseason": 13.7,
-      "gp": 60.7,
-      "played": 1,
-      "team_games": 33
-    },
-    {
       "player_id": "kon-knueppel",
       "gp_preseason": 68.7,
       "gp": 22.1,
       "played": 1,
       "team_games": 31
+    },
+    {
+      "player_id": "donte-divincenzo",
+      "gp_preseason": 13.7,
+      "gp": 60.3,
+      "played": 2,
+      "team_games": 34
     },
     {
       "player_id": "nicolas-batum",
@@ -327,18 +329,18 @@
       "team_games": 31
     },
     {
-      "player_id": "guerschon-yabusele",
+      "player_id": "jonas-valanciunas",
       "gp_preseason": 51.1,
       "gp": 7.6,
       "played": 0,
       "team_games": 31
     },
     {
-      "player_id": "jonas-valanciunas",
+      "player_id": "guerschon-yabusele",
       "gp_preseason": 51.1,
-      "gp": 8.0,
+      "gp": 7.6,
       "played": 0,
-      "team_games": 30
+      "team_games": 31
     },
     {
       "player_id": "mouhamed-gueye",

@@ -40,8 +40,26 @@ YAHOO_DIR = RAW_DIR / "yahoo"
 
 
 def newest_capture(directory: Path = YAHOO_DIR) -> Path | None:
+    """Newest roster capture by its own ``captured_at``, not by file name.
+
+    The morning file ``league_rosters_<ET date>.json`` sorts before last night's ``..._<UTC date>T0156Z.json`` of the
+    same date, so a name sort returned the older read (found 2026-12-29).
+    """
     files = sorted(directory.glob("league_rosters_*.json"))
-    return files[-1] if files else None
+    if not files:
+        return None
+
+    def day(p: Path) -> str:
+        return p.stem.removeprefix("league_rosters_")[:10]
+
+    def captured(p: Path) -> str:
+        try:
+            return str(json.loads(p.read_text()).get("captured_at") or "")
+        except (OSError, ValueError, AttributeError):
+            return ""
+
+    last = max(day(p) for p in files)
+    return max((p for p in files if day(p) == last), key=lambda p: (captured(p), p.name))
 
 
 def _fail(msg: str, as_json: bool, code: str = "error", exit_code: int = EXIT_ERROR, **extra: Any) -> NoReturn:
