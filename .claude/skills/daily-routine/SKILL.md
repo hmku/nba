@@ -185,7 +185,9 @@ is interested in X; details private"). A thread message
   Tue 12-15 and benched Jokić/Champagnie on a game day. After setting tomorrow, re-read the day after; if it now differs from
   its own plan, plan and set that day too (last edited day = latest date). In practice this cascades to Sunday
   (2026-12-15: Wed..Sun each needed 2-3 swaps after setting Wed, ~20 min); stop at the week's last day and say in the log
-  that next Monday still carries Sunday's copy.
+  that next Monday still carries Sunday's copy. Faster (2026-12-30, 4 days in ~5 min): refs stay with their slot rows after a swap, so put a day's
+  swaps in one `browser_batch`; between the two clicks and after each swap run a JS check that THROWS unless the right row is `swapactive`, the planned row is a
+  `swaptarget`, and the no-store server read shows the new slots. A throw stops the batch. Chain the plans: each day's `--current-slots` = the previous day's `target_slots`.
 - Adds/drops/streams: candidates from the FA capture; evaluate each with paired simulations
   (`fantasy sim compare --league-file data/manual/league_rosters_2026-27.json --add <fa> --drop <mine> --json`: `delta` ± `delta_se`; |delta| < 2·SE = noise; without `--league-file` it uses draft-time rosters and refuses FAs a team drafted then dropped, e.g. Hartenstein 2026-10-26) and, `fantasy inseason stream`
   (below).
@@ -252,6 +254,10 @@ is interested in X; details private"). A thread message
   has a game today, wait for the news: it costs almost nothing.
 - **`sim compare` can reward a player for being released (2026-12-28):** read `notes`. Dunn for Toppin gained P(title) while the sim released Dunn by mid-January in
   96 % of sims, which kept better players. Don't call that a season-long gain.
+- **Stress a claim's minutes before filing (2026-12-30):** C. Johnson for Toppin beat 2 SE on both sets at his projected 27.1 mpg, but at a recent-form 23.5 mpg the gain was
+  mostly the roster-cap release (`--no-roster-cap`: +0.31 / −0.05 ± 0.2 pp). Re-run with mpg and per-game stats scaled to his recent minutes (scratch CSV via `--projections`), with and
+  without the cap. If it fails, wait for news while the waiver window is open. An add released in ~95 % of sims (Sensabaugh +0.8 pp) is the size of the artifact.
+- **Parallel sims on macOS (2026-12-30):** `xargs -I{}` rejects commands over 255 bytes. Write one `.sh` per job and run `ls dir/*.sh | xargs -n1 -P 6 sh`; 18 compares took ~2 min.
 - **Near-tied `week_only` pairs:** compare their season effects head to head (`sim compare`, 3 seeds × 8000) before choosing by week gain alone (12-26: Toppin over Dort for +0.03 cats, −0.44 ± 0.15 pp P(title)).
 - **Compare stream verdicts only between pairs with the same follow-up free agent (2026-12-29):** the season chain hands the spot to the `fa5` player after the stint
   (`season.chains`). Harris and Caruso for Toppin showed +0.5 ± 0.2 pp P(title) with Risacher as `fa5`; Grimes, Kalkbrenner, Hayes and Huerter all showed about −1.6 pp with Harris as `fa5`.
