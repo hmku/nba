@@ -31,12 +31,12 @@ and verifies lineups (pre-authorised), executes tool-recommended adds/drops with
 1. Daily: scheduled task `fantasy-daily` (07:00 ET; first unattended run 2026-10-20) + tip-off checks (daily-routine §6). Watch its logs (`docs/daily/`) and fix friction.
 2. **Roster (2026-12-28 07:40 ET, 16 players, no free spot):** active Goodwin, VanVleet, Podziemski, Brunson, Champagnie, Toppin, Bailey, Jokić, Clingan, Ware, Reid (O, knee),
    Bridges, Fears; IL Collins (O, ankle), Leonard (O), A. Wiggins (O). All 13 active spots are full.
-   - **Moves since 12-20:** 12-20 +Collins, +Grimes; 12-23 −Queen, Brunson activated; 12-26 +Toppin −Grimes (`week_only`); 12-27 Collins to IL; 12-28 +Goodwin (open spot).
+   - **Moves since 12-20:** 12-20 +Collins, +Grimes; 12-23 −Queen, Brunson activated; 12-26 +Toppin −Grimes (`week_only`); 12-27 Collins to IL; 12-28 +Goodwin (open spot); 12-30 18:43 ET +Huerter −Toppin.
    - **Leonard:** knee surgery, out until at least the All-Star break (Marc Stein via Rotowire 12-17; ESPN return date 2027-02-26). His row in
      `data/manual/still_out_2026_27.csv` runs to 2027-02-25: keep him in IL until cleared; his return forces a drop.
    - **Results:** week 5 5-4, week 6 7-2, week 7 7-2, week 8 4-5 (`wr-w8-5398e227fcaf`). week 9 6-3 (`wr-w9-76d3a4ece7e4`). Week 10 vs Pledge:
      4.49 ± 0.01 exp. cats on Monday morning (simulated, Monte Carlo SE only). Wednesday morning: 4-5, 4.71 ± 0.01.
-   - **Open (deadline Thu 12-31 night ET):** waiver claim C. Johnson (or Jenkins) for Toppin, held on minutes doubt; see `docs/daily/2026-12-30.md`.
+   - **Open (deadline Thu 12-31 night ET):** waiver claim C. Johnson (or Jenkins), held on minutes doubt; Toppin is gone (12-30 evening), so pick the drop again; see `docs/daily/2026-12-30.md`.
    - **Standings:** banked through week 9 from our own browser read (`fantasy league standings --capture`, 2026-12-28): 50-31-0, 2nd; Ed's leads at 54-25-2.
    - Games-count gap vs Yahoo's strip is still T-032.
    One weak `model_gap` (Grayson Allen, 2.5 SE, single seed): watch for a repeat. Open model tasks: T-028, T-031, T-034..T-039; T-040 (`week_only` and category gains) waits for the user (USER_TODO).
