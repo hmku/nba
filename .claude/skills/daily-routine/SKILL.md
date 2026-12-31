@@ -385,6 +385,9 @@ waived player run `fantasy sim compare --add X --drop <planned drop> --sims 8000
 **Drop-only page (learned 2026-12-23, Queen for Brunson's IL return):** `/nba/44495/11/dropplayer` works with a healthy player still in IL. Click the
 "—" button on his row (`data-check-box-value` = Yahoo id), check that the submit button reads "Drop <player>", `txn mark submitted`, click; the
 team page confirms "You have successfully dropped …". The drop left the other slots alone; the IL activation after it copied today's slots onto later days.
+**A drop can reset later days too (2026-12-31):** dropping Collins (IL) copied today's slots over Fri-Mon before any lineup click. After ANY drop, add or IL move, re-read and restore every later day.
+**Starter newly out for weeks with IL full (2026-12-31, Podziemski):** the tag alone (O) hides the length; read the news. Run `fetch-injuries` + `update-projections` BEFORE the stream scan (the first scan
+still had him `gtd`), scan IL drops as well as active ones, then: drop the IL player → starter to IL → add with "don't drop anyone" → fill the slot → restore later days (all done in ~4 min).
 **Ids:** logs, advice and chat must cite FULL approval/txn ids. `fantasy approval show` and `fantasy txn show` do not resolve the
 8-hex short form (`apr-254c02ee` -> not_found).
 
