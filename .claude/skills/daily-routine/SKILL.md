@@ -257,6 +257,9 @@ is interested in X; details private"). A thread message
 - **Stress a claim's minutes before filing (2026-12-30):** C. Johnson for Toppin beat 2 SE on both sets at his projected 27.1 mpg, but at a recent-form 23.5 mpg the gain was
   mostly the roster-cap release (`--no-roster-cap`: +0.31 / −0.05 ± 0.2 pp). Re-run with mpg and per-game stats scaled to his recent minutes (scratch CSV via `--projections`), with and
   without the cap. If it fails, wait for news while the waiver window is open. An add released in ~95 % of sims (Sensabaugh +0.8 pp) is the size of the artifact.
+  The market set is no confirmation for a player whose row is identical in both files (Jenkins 2026-12-31, `bbref_baseline` only): compare the two rows first.
+- **Cheapest decisive check first (2026-12-31):** for a `week_only` pair run the market `sim compare` (3 seeds × 8000 in parallel, ~30 s) alongside the 6000-sim stream seeds (minutes); a market
+  result < −2 SE already decides "don't execute". Start the stream scan as one background job per drop candidate right after the captures: the single run took ~7 min.
 - **Parallel sims on macOS (2026-12-30):** `xargs -I{}` rejects commands over 255 bytes. Write one `.sh` per job and run `ls dir/*.sh | xargs -n1 -P 6 sh`; 18 compares took ~2 min.
 - **Near-tied `week_only` pairs:** compare their season effects head to head (`sim compare`, 3 seeds × 8000) before choosing by week gain alone (12-26: Toppin over Dort for +0.03 cats, −0.44 ± 0.15 pp P(title)).
 - **Compare stream verdicts only between pairs with the same follow-up free agent (2026-12-29):** the season chain hands the spot to the `fa5` player after the stint
