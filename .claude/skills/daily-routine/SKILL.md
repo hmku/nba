@@ -445,5 +445,10 @@ Injury news for Q/GTD players often lands 30-90 min before tip-off, after the mo
    ESPN scoreboard, e.g. `--started UTA,POR`, or `--started none`. A pair with either player on one is evaluated from tomorrow (#174); `no_stint` = he has no day left this week. Without it an add is credited with a game he can no longer play
    for us (2026-10-31: Collier +14 pp from a Final game); after noon ET the tools warn when it is missing. Expected value is small (one day of
    games; a guess, not fitted), so keep it to these triggers.
+   **Options differ (2027-01-01):** `inseason opportunity` has no `--roster`, `--accumulated` or `--adds-used` (it exits at once, and a loop waiting for its
+   output hangs): pass only `--free-agents`, `--started`, and check the `.err` file right after starting it. Run the stream scans one job per drop
+   candidate (`--season-top 4`): six in parallel took under 2 min, opportunity about 2.5 min.
+   **Weekday games that tip before 18:30 (holidays) get no tip-off check (2027-01-01):** Champagnie was ruled out (rest) at 12:32 ET for a 17:00 tip, seen only
+   at 18:31 with his slot locked. In the morning run, say so in the log when one of my starters tips before 18:30 on a weekday.
    Run the two tools side by side in the background, right after the capture: on 2026-12-25 they took 14 and 20 min (Mac CPU
    saturated by other apps), so a late start can miss the 19:00-20:00 tips.
