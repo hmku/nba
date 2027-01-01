@@ -4,6 +4,8 @@ _Maintained by the lead agent. Agents: add items here when something needs the u
 Draft done 2026-10-19. Pre-draft sections below are history; post-draft items are at the end.
 
 ## Can do from your phone now
+- [ ] **Reconnect the Yahoo notification inbox (2027-01-01)**: none of the Gmail accounts now connected to Claude is the inbox you set for Yahoo emails on 2026-10-20, so the daily
+      email check may miss trade offers and waiver results. Reconnect that inbox, or tell Claude which one Yahoo writes to now.
 - [ ] **Should week-only pickups count category gains? (2026-12-27, T-040)** The tool only counts a better chance of *winning the week*, so it recommends nothing once a week is
       decided, though the standings count every category. Example: Merrill for Collins on 12-27, +0.09 ± 0.01 categories, season odds flat (simulated). Yes = we'd make such moves; it needs a small tool change.
 - [ ] **Quit and reopen Chrome and VS Code on the Mac (2026-12-27)**: old windows use about 8 of 10 CPU cores, so each scan takes 15-25 min and the tip-off checks can run late.
