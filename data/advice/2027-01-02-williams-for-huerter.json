@@ -1,0 +1,69 @@
+{
+ "summary": {
+  "type": "add_drop",
+  "title": "Not made: Kenrich Williams for Kevin Huerter",
+  "status": "idea",
+  "headline": "It helps this week but probably costs title odds.",
+  "week": 10,
+  "verdict": "Not executed. The season cost shows once the simulator stops assuming Williams is released within days.",
+  "requires_user_yes": false,
+  "metrics": [
+   {
+    "label": "Week 10 exp. cats",
+    "value": 0.17,
+    "se": 0.01,
+    "unit": "cats",
+    "evidence": "simulated",
+    "key": true
+   },
+   {
+    "label": "P(title), usual roster-cap rule",
+    "value": -0.0005,
+    "se": 0.0019,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   },
+   {
+    "label": "P(title), no forced release",
+    "value": -0.0181,
+    "se": 0.0021,
+    "unit": "prob",
+    "evidence": "simulated",
+    "key": true
+   }
+  ],
+  "risks": [
+   "Yahoo would probably refuse any add while Bailey is questionable in IL."
+  ],
+  "links": [
+   {
+    "label": "Daily log",
+    "path": "docs/daily/2027-01-02.md"
+   }
+  ],
+  "rationale": [
+   "- Williams plays tonight and Sunday; Huerter plays only Sunday.",
+   "- Title figures use the market projections; the true cost is likely between the two."
+  ],
+  "why_now": {
+   "before": "Friday's scans did not recommend Williams.",
+   "changed": [
+    {
+     "text": "Huerter has one game left this week, Williams two.",
+     "kind": "schedule"
+    }
+   ],
+   "evidence": [
+    "Week 10 exp. cats"
+   ]
+  }
+ },
+ "params": {
+  "add": "kenrich-williams",
+  "drop": "kevin-huerter"
+ },
+ "inputs": {
+  "sim": "sim-20270102121931-7a2b97"
+ }
+}
